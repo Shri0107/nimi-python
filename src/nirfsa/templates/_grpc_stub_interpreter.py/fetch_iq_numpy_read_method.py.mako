@@ -12,6 +12,10 @@
     is_i16 = full_func_name.endswith('_i16')
     is_f32 = full_func_name.endswith('_f32')
     numpy_dtype = 'numpy.complex64' if is_f32 else 'numpy.complex128'
+    numpy_float_dtype = 'numpy.float32' if is_f32 else 'numpy.float64'
+    use_interleaved = config.get('use_interleaved_iq_grpc', False) and not is_i16
+    if use_interleaved:
+        grpc_name += 'InterleavedIQ'
     samples_divisor = ' // 2' if is_i16 else ''
 %>\
 
@@ -30,6 +34,10 @@
             for i, x in enumerate(response.data[rec * samples_per_record:(rec + 1) * samples_per_record]):
                 iq_data_arrays[rec, 2 * i] = x.real
                 iq_data_arrays[rec, 2 * i + 1] = x.imaginary
+%   elif use_interleaved:
+        data_flat = numpy.array(response.data, dtype=${numpy_float_dtype}).view(${numpy_dtype})
+        for rec in range(number_of_records):
+            iq_data_arrays[rec] = data_flat[rec * samples_per_record:(rec + 1) * samples_per_record]
 %   else:
         data_flat = numpy.array([complex(x.real, x.imaginary) for x in response.data], dtype=${numpy_dtype})
         for rec in range(number_of_records):
@@ -45,6 +53,8 @@
         for i, x in enumerate(response.data):
             iq_data_array[2 * i] = x.real
             iq_data_array[2 * i + 1] = x.imaginary
+%   elif use_interleaved:
+        iq_data_array[:] = numpy.array(response.data, dtype=${numpy_float_dtype}).view(${numpy_dtype})
 %   else:
         iq_data_array[:] = numpy.array([complex(x.real, x.imaginary) for x in response.data], dtype=${numpy_dtype})
 %   endif

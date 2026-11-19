@@ -14,10 +14,15 @@
     capture_response = 'response = ' if return_statement else ''
     included_in_proto = f.get('included_in_proto', True)
     numpy_complex_params = helper.filter_parameters(f['parameters'], helper.ParameterUsageOptions.COMPLEX_NUMBER_PARAMETERS)
+    interleaved_types = {'NIComplexNumber[]', 'NIComplexNumberF32[]'}
+    use_interleaved = config.get('use_interleaved_iq_grpc', False) and any(p['original_type'] in interleaved_types for p in numpy_complex_params)
+    if use_interleaved:
+        grpc_name += 'InterleavedIQ'
     for param in numpy_complex_params:
+        suffix = '_proto' if use_interleaved and param['original_type'] in interleaved_types else '_list'
         grpc_request_args = grpc_request_args.replace(
             param['grpc_name'] + '=' + param['python_name'],
-            param['grpc_name'] + '=' + param['python_name'] + '_list'
+            param['grpc_name'] + '=' + param['python_name'] + suffix
         )
 %>\
 
@@ -26,7 +31,11 @@
 %   if numpy_complex_params:
         # Use ravel() so that gRPC always receives a flat numpy array, regardless of input dimensions.
 %     for param in numpy_complex_params:
-%       if param['original_type'] == 'NIComplexNumber[]':
+%       if use_interleaved and param['original_type'] == 'NIComplexNumber[]':
+        ${param['python_name']}_proto = numpy.ascontiguousarray(${param['python_name']}, dtype=numpy.complex128).ravel().view(numpy.float64)
+%       elif use_interleaved and param['original_type'] == 'NIComplexNumberF32[]':
+        ${param['python_name']}_proto = numpy.ascontiguousarray(${param['python_name']}, dtype=numpy.complex64).ravel().view(numpy.float32)
+%       elif param['original_type'] == 'NIComplexNumber[]':
         ${param['python_name']}_list = [
             grpc_complex_types.NIComplexNumber(real=val.real, imaginary=val.imag)
             for val in ${param['python_name']}.ravel()

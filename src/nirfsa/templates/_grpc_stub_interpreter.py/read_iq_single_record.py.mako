@@ -9,7 +9,8 @@
 
     full_func_name = f['interpreter_name'] + method_template['method_python_name_suffix']
     param_names_method = helper.get_params_snippet(f, helper.ParameterUsageOptions.INTERPRETER_NUMPY_INTO_METHOD_DECLARATION)
-    grpc_name = f.get('grpc_name', f['name'])
+    use_interleaved = config.get('use_interleaved_iq_grpc', False)
+    grpc_name = f.get('grpc_name', f['name']) + ('InterleavedIQ' if use_interleaved else '')
 %>\
 
     def ${full_func_name}(${param_names_method}):  # noqa: N802
@@ -18,6 +19,10 @@
             self._client.${grpc_name},
             grpc_types.${grpc_name}Request(vi=self._vi, channel_list=channel_list, timeout=timeout, data_array_size=len(iq_data_array)),
         )
+% if use_interleaved:
+        iq_data_array[:] = numpy.array(response.data, dtype=numpy.float64).view(numpy.complex128)
+% else:
         iq_data_array[:] = numpy.array([complex(x.real, x.imaginary) for x in response.data], dtype=numpy.complex128)
+% endif
         r = response.wfm_info
         return waveform_info.WaveformInfo(absolute_initial_x=r.absolute_initial_x, relative_initial_x=r.relative_initial_x, x_increment=r.x_increment, actual_samples=r.actual_samples, offset=r.offset, gain=r.gain)

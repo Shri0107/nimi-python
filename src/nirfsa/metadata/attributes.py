@@ -428,34 +428,34 @@ attributes = {
         'access': 'read-write',
         'codegen_method': 'public',
         'documentation': {
-            'description': 'Specifies the Reference Clock source.\n\n----\n**Note**\nFor the PXIe-5694, if your application requires an external LO source, set this attribute to NIRFSA_VAL_NONE_STR.\n\n----\n\n**Default Values**:\n\n**PXIe-5694**: NIRFSA_VAL_REF_IN_STR\n\n**All other devices**: NIRFSA_VAL_ONBOARD_CLOCK_STR\n\n**Supported Devices**: PXI-5600, PXIe-5601/5603/5605/5606 (external digitizer mode), PXIe-5644/5645/5646, PXI-5661, PXIe-5663/5663E/5665/5667/5668, PXIe-5694, PXIe-5820/5830/5831/5832/5840/5841/5842/5860\n\n**High-Level Functions**:\n\n- nirfsa_ConfigureRefClock\n\n**Defined Values**:',
+            'description': 'Specifies the Reference Clock source.\n\n----\n**Note**\nFor the PXIe-5694, if your application requires an external LO source, set this attribute to NIRFSA_VAL_NONE.\n\n----\n\n**Default Values**:\n\n**PXIe-5694**: NIRFSA_VAL_REF_IN\n\n**All other devices**: NIRFSA_VAL_ONBOARD_CLOCK\n\n**Supported Devices**: PXI-5600, PXIe-5601/5603/5605/5606 (external digitizer mode), PXIe-5644/5645/5646, PXI-5661, PXIe-5663/5663E/5665/5667/5668, PXIe-5694, PXIe-5820/5830/5831/5832/5840/5841/5842/5860\n\n**High-Level Functions**:\n\n- nirfsa_ConfigureRefClock\n\n**Defined Values**:',
             'table_body': [
                 [
                     'NIRFSA_VAL_NONE_STR',
                     'No Reference Clock is required for the current device configuration. This value is valid only for the PXIe-5694 or the PXIe-5668.'
                 ],
                 [
-                    'NIRFSA_VAL_ONBOARD_CLOCK_STR',
+                    'NIRFSA_VAL_ONBOARD_CLOCK',
                     '**PXI-5661 **NI-RFSA locks the NI-RFSA device to the PXI-5600 RF downconverter onboard clock.**PXIe-5663/5663E **NI-RFSA locks the PXIe-5663/5663E to the PXI/PXIe-5652 LO source onboard clock. Connect the REF OUT2 connector (if it exists) on the PXI/PXIe-5652 to the CLK IN terminal on the PXIe-5622. On versions of the PXIe-5663/5663E that lack a REF OUT2 connector on the PXI/PXIe-5652, connect the REF IN/OUT connector on the PXI/PXIe-5652 to the CLK IN terminal on the PXI5622.**PXIe-5665 **NI-RFSA locks the PXIe-5665 to the PXIe-5653 LO source onboard clock. Connect the 100 MHz REF OUT terminal on the PXIe-5653 to the CLK IN terminal on the PXIe-5622.**PXIe-5667 **NI-RFSA locks the PXIe-5667 to the PXIe-5653 LO source onboard clock. Connect the 100 MHz REF OUT terminal on the PXIe-5653 to the CLK IN terminal on the PXIe-5622, and connect the 10 MHZ REF OUT terminal on the PXIe-5653 to the REF/LO IN connector on the PXIe-5694.**PXIe-5668 **Lock the PXIe-5668 to the PXIe-5653 LO SOURCE onboard clock. Connect the LO2 OUT connector on the PXIe-5606 to the CLK IN connector on the PXIe-5624.**PXIe-5830/5831 **For the PXIe-5830, connect the PXIe-5820 REF IN connector to the PXIe-3621 REF OUT connector. For the PXIe-5831/5832, connect the PXIe-5820 REF IN connector to the PXIe-3622 REF OUT connector.**PXIe-5831/5832 with PXIe-5653 **Connect the PXIe-5820 REF IN connector to the PXIe-3622 REF OUT connector. Connect the PXIe-5653 REF OUT (10 MHz) connector to the PXIe-3622 REF IN connector.**PXIe-5644/5645/5646, PXIe-5820/5840/5841 **Lock the NI-RFSA device to its onboard clock.**PXIe-5841 with PXIe-5655 **Lock to the PXIe-5655 onboard clock. Connect the REF OUT connector on the PXIe-5655 to the PXIe-5841 REF IN connector.**PXIe-5842 **Lock to the PXIe-5655 onboard clock. Cables between modules are required as shown in the User Manual for the instrument.**PXIe-5860 **Lock to the PXIe-5860 onboard clock.'
                 ],
                 [
-                    'NIRFSA_VAL_REF_IN_STR',
+                    'NIRFSA_VAL_REF_IN',
                     '**PXI-5661 **NI-RFSA locks the NI-RFSA device to the signal at the external FREQ REF IN connector on the PXI-5600**PXIe-5663/5663E **Connect the external signal to the PXI/PXIe-5652 REF IN/OUT connector. Connect the REF OUT2 connector (if it exists) on the PXI/PXIe-5652 to the CLK IN terminal on the PXIe-5622. On versions of the PXIe-5663/5663E that lack a REF OUT2 connector on the PXI/PXIe-5652, this configuration can only be used in external digitizer mode.**PXIe-5665 **Connect the external signal to the PXIe-5653 REF IN connector. Connect the 100 MHz REF OUT terminal on the PXIe-5653 to the CLK IN terminal on the PXIe-5622. If your external clock signal frequency is set to a frequency other than 10 MHz, set the NIRFSA_ATTR_REF_CLOCK_RATE attribute according to the frequency of your external clock signal.**PXIe-5667 **Connect the external signal to the PXIe-5653 REF IN connector. Connect the 100 MHz REF OUT terminal on the PXIe-5653 to the CLK IN terminal on the PXIe-5622, and connect the 10 MHZ REF OUT terminal on the PXIe-5653 to the REF/LO IN connector on the PXIe-5694. If your external clock signal frequency is set to a frequency other than 10 MHz, set the NIRFSA_ATTR_REF_CLOCK_RATE attribute according to the frequency of your external clock signal.**PXIe-5668 **Connect the external signal to the PXIe-5653 REF IN connector. Connect the LO2 OUT on the PXIe-5606 to the CLK IN connector on the PXIe-5622. If your external clock signal frequency is set to a frequency other than 10 MHz, set the **clock rate** parameter according to the frequency of your external clock signal.**PXIe-5694 **Connect the Reference Clock signal to the REF/LO IN connector on the PXIe-5694 front panel.**PXIe-5644/5645/5646, PXIe-5820/5840/5841 **Lock the NI-RFSA device to the signal at the external REF IN connector.**PXIe-5830/5831 **For the PXIe-5830, connect the PXIe-5820 REF IN connector to the PXIe-3621 REF OUT connector. For the PXIe-5831, connect the PXIe-5820 REF IN connector to the PXIe-3622 REF OUT connector. For the PXIe-5830, lock the external signal to the PXIe-3621 REF IN connector. For the PXIe-5831/5832, lock the external signal to the PXIe-3622 REF IN connector.**PXIe-5831/5832 with PXIe-5653 **Connect the PXIe-5820 REF IN connector to the PXIe-3622 REF OUT connector. Connect the PXIe-5653 REF OUT (10 MHz) connector to the PXIe-3622 REF IN connector. Lock the external signal to the PXIe-5653 REF IN connector.**PXIe-5841 with PXIe-5655 **Lock to the signal at the REF IN connector on the associated PXIe-5655. Connect the REF OUT connector on the PXIe-5655 to the PXIe-5841 REF IN connector. **PXIe-5842 **Lock to the signal at the REF IN connector on the associated PXIe-5655. Cables between modules are required as shown in the User Manual for the instrument. PXIe-5860 Lock to the signal at the REF IN connector on the PXIe-5860.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_CLK_STR',
+                    'NIRFSA_VAL_PXI_CLK',
                     '**PXI-5661 **NI-RFSA locks the NI-RFSA device to the PXI backplane clock using the PXI-5600. You must connect the PXI 10 MHz connector to the REF IN connector on the PXI-5600 front panel to use this option. **PXIe-5668 **Lock the PXIe-5653 to the PXI backplane clock. Connect the PXIe-5606 LO2 OUT to the LO2 IN connector on the PXIe-5624.**PXIe-5644/5645/5646, PXIe-5663/5663E/5665/5667, PXIe-5694, PXIe-5820/5830/5831/5831/5832 with PXIe-5653/5840/5840 with PXIe-5653/5841/5841 with PXIe-5655/5842/5860 **Lock the device to the PXI backplane clock.'
                 ],
                 [
-                    'NIRFSA_VAL_CLK_IN_STR',
+                    'NIRFSA_VAL_CLK_IN',
                     '**PXI-5661 **This configuration does not apply to the PXI-5661.**PXIe-5663/5663E **NI-RFSA locks the PXIe-5663/5663E to an external 10 MHz signal. Connect the external signal to the CLK IN connector on the PXIe-5622, and connect the PXIe-5622 CLK OUT connector to the FREQ REF IN connector on the PXI/PXIe-5652.**PXIe-5665 **NI-RFSA locks the PXIe-5665 to an external 100 MHz signal. Connect the external signal to the CLK IN connector on the PXIe-5622, and connect the PXIe-5622 CLK OUT connector to the REF IN connector on the PXIe-5653. Set the NIRFSA_ATTR_REF_CLOCK_RATE attribute to 100 MHz.**PXIe-5667 **NI-RFSA locks the PXIe-5667 to an external 100 MHz signal. Connect the external signal to the CLK IN connector on the PXIe-5622, and connect the PXIe-5622 CLK OUT connector to the REF IN connector on the PXIe-5653. Connect the 10 MHZ REF OUT terminal on the PXIe-5653 to the REF/LO IN connector on the PXIe-5694. Set the NIRFSA_ATTR_REF_CLOCK_RATE attribute to 100 MHz.**PXIe-5668 **Lock the PXIe-5668 to an external 100 MHz signal. Connect the external signal to the CLK IN connector on the PXIe-5624, and connect the PXIe-5624 CLK OUT connector to the REF IN connector on the PXIe-5653. Set the **clock rate** parameter to 100 MHz.**PXIe-5644/5645/5646, PXIe-5820/5830/5831/5831/5832 with PXIe-5653/5840/5840 with PXIe-5653/5841/5841 with PXIe-5655/5842/5860 **This configuration does not apply.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_CLK_MASTER_STR',
+                    'NIRFSA_VAL_PXI_CLK_MASTER',
                     '**PXIe-5831/5832 with PXIe-5653 **NI-RFSA configures the PXIe-5653 to export the Reference clock and configures the PXIe-5820 and PXIe-3622 to use PXI_Clk as the Reference Clock source. Connect the PXIe-5653 REF OUT (10 MHz) connector to the PXI chassis REF IN connector.**PXI-5661, PXIe-5663/5663E/5665/5667/5668, PXIe-5644/5645/5646, PXIe-5820/5840/5841/5841 with PXIe-5655 /5842/5860**This configuration does not apply.'
                 ],
                 [
-                    'NIRFSA_VAL_REF_IN_2_STR',
+                    'NIRFSA_VAL_REF_IN_2',
                     '**PXI-5661, PXIe-5663/5663E/5665/5667/5668, PXIe-5644/5645/5646, PXIe-5820/5830/5831/5831/5832 with PXIe-5653/5840/5841/5841 with PXIe-5655 **This configuration does not apply.'
                 ]
             ],
@@ -464,7 +464,7 @@ attributes = {
                 'Description'
             ]
         },
-        'enum': 'ReferenceClockSource',
+        'enum': 'RefClockSource',
         'lv_property': 'Clocking:Ref Clock Source',
         'name': 'REF_CLOCK_SOURCE',
         'type': 'ViString'
@@ -473,7 +473,7 @@ attributes = {
         'access': 'read-write',
         'codegen_method': 'public',
         'documentation': {
-            'description': 'Specifies the Reference Clock rate, in Hz, of the signal present at the REF IN or CLK IN connector. \n\nThis attribute is only valid when the NIRFSA_ATTR_REF_CLOCK_SOURCE attribute is set to NIRFSA_VAL_CLK_IN, NIRFSA_VAL_REF_IN, or NIRFSA_VAL_REF_IN_2_STR.\n\n**Valid Values**:\n\n**PXIe-5644/5645/5646, PXIe-5601/5663/5663E, PXIe-5694, PXIe-5820/5830/5831/5832/5840/5841**: 10 MHz\n\n**PXIe-5603/5605/5665/5667/5668**: 5 MHz to 100 MHz, in increments of 1 MHz\n\n**PXIe-5841 with PXIe-5655, PXIe-5842**: 10 MHz, 100 MHz, 270 MHz, and 3.84 MHz  *y*, where *y* is 4, 8, 16, 24, 25, or 32.\n\n**PXIe-5860**: 10 MHz, 100 MHz\n\n**Default Value**: 10 MHz\n\n**Supported Devices**: PXI-5600, PXIe-5601/5603/5605/5606 (external digitizer mode), PXIe-5644/5645/5646, PXI-5661, PXIe-5663/5663E/5665/5667/5668, PXIe-5820/5830/5831/5832/5840/5841/5842/5860\n\n**High-Level Functions**:\n\n- nirfsa_ConfigureRefClock'
+            'description': 'Specifies the Reference Clock rate, in Hz, of the signal present at the REF IN or CLK IN connector. \n\nThis attribute is only valid when the NIRFSA_ATTR_REF_CLOCK_SOURCE attribute is set to NIRFSA_VAL_CLK_IN, NIRFSA_VAL_REF_IN, or NIRFSA_VAL_REF_IN_2.\n\n**Valid Values**:\n\n**PXIe-5644/5645/5646, PXIe-5601/5663/5663E, PXIe-5694, PXIe-5820/5830/5831/5832/5840/5841**: 10 MHz\n\n**PXIe-5603/5605/5665/5667/5668**: 5 MHz to 100 MHz, in increments of 1 MHz\n\n**PXIe-5841 with PXIe-5655, PXIe-5842**: 10 MHz, 100 MHz, 270 MHz, and 3.84 MHz  *y*, where *y* is 4, 8, 16, 24, 25, or 32.\n\n**PXIe-5860**: 10 MHz, 100 MHz\n\n**Default Value**: 10 MHz\n\n**Supported Devices**: PXI-5600, PXIe-5601/5603/5605/5606 (external digitizer mode), PXIe-5644/5645/5646, PXI-5661, PXIe-5663/5663E/5665/5667/5668, PXIe-5820/5830/5831/5832/5840/5841/5842/5860\n\n**High-Level Functions**:\n\n- nirfsa_ConfigureRefClock'
         },
         'lv_property': 'Clocking:Ref Clock Rate',
         'name': 'REF_CLOCK_RATE',
@@ -483,26 +483,26 @@ attributes = {
         'access': 'read-write',
         'codegen_method': 'public',
         'documentation': {
-            'description': 'Specifies the source of the Sample Clock timebase, which is the timebase used to control waveform sampling.\n\n**Default Value**: NIRFSA_VAL_ONBOARD_CLOCK_STR\n\n**Supported Devices**: PXI-5661, PXIe-5663/5663E/5665/5667/5668\n\n**Defined Values**:',
+            'description': 'Specifies the source of the Sample Clock timebase, which is the timebase used to control waveform sampling.\n\n**Default Value**: NIRFSA_VAL_ONBOARD_CLOCK\n\n**Supported Devices**: PXI-5661, PXIe-5663/5663E/5665/5667/5668\n\n**Defined Values**:',
             'table_body': [
                 [
-                    'NIRFSA_VAL_ONBOARD_CLOCK_STR',
+                    'NIRFSA_VAL_ONBOARD_CLOCK',
                     'The digitizer uses its onboard clock as the Sample Clock timebase.'
                 ],
                 [
-                    'NIRFSA_VAL_CLK_IN_STR',
+                    'NIRFSA_VAL_CLK_IN',
                     'The digitizer uses the signal present on the CLK IN connector as the Sample Clock timebase.'
                 ],
                 [
-                    'NIRFSA_VAL_LO_REF_CLK_STR',
+                    'NIRFSA_VAL_LO_REF_CLK',
                     'The digitizer uses the signal generated on the 100 MHz REF OUT terminal on the PXIe-5653 as the Sample Clock timebase. This value is supported only for the PXIe-5665.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_STAR_STR',
+                    'NIRFSA_VAL_PXI_STAR',
                     'The digitizer uses the signal present at the PXI star trigger line as the Sample Clock timebase. This value is not supported for the PXIe-5668.'
                 ],
                 [
-                    'NIRFSA_VAL_DOWNCONVERTER_LO2_OUT_STR',
+                    'NIRFSA_VAL_DOWNCONVERTER_LO2_OUT',
                     'The digitizer uses the signal present on the LO2 OUT connector on the downconverter as the Sample Clock timebase. This value is supported only for the PXIe-5668.'
                 ]
             ],
@@ -511,7 +511,7 @@ attributes = {
                 'Description'
             ]
         },
-        'enum': 'DigitizerSampleClockTimebaseSource',
+        'enum': 'DigitizerTimebaseSource',
         'lv_property': 'Clocking:Digitizer Sample Clock Timebase Source',
         'name': 'DIGITIZER_SAMPLE_CLOCK_TIMEBASE_SOURCE',
         'type': 'ViString'
@@ -520,7 +520,7 @@ attributes = {
         'access': 'read-write',
         'codegen_method': 'public',
         'documentation': {
-            'description': 'Specifies the frequency, in hertz (Hz), of the external clock used as the timebase source if you set the NIRFSA_ATTR_DIGITIZER_SAMPLE_CLOCK_TIMEBASE_SOURCE attribute to an external source, such as NIRFSA_VAL_CLK_IN, NIRFSA_VAL_LO_REF_CLK_STR, or NIRFSA_VAL_DOWNCONVERTER_LO2_OUT_STR\n\n**PXI-5661**If this attribute is set to a value less than 60 MHz, signals at frequencies just above the 20 MHz passband of the downconverter may be aliased back into the passband. This aliasing occurs because the IF frequency of the downconverter is 15 MHz, and the upper end of the passband is 25 MHz. At sampling rates below 60 MHz, the Nyquist frequency is close to the end of the passband and creates aliases that are not filtered effectively by the downconverter.\n\n**Units**: hertz (Hz)\n\n**Supported Devices**: PXIe-5644/5645/5646, PXI-5661, PXIe-5663/5663E/5665/5667/5668\n\n**Valid and Default Values**:',
+            'description': 'Specifies the frequency, in hertz (Hz), of the external clock used as the timebase source if you set the NIRFSA_ATTR_DIGITIZER_SAMPLE_CLOCK_TIMEBASE_SOURCE attribute to an external source, such as NIRFSA_VAL_CLK_IN, NIRFSA_VAL_LO_REF_CLK, or NIRFSA_VAL_DOWNCONVERTER_LO2_OUT\n\n**PXI-5661**If this attribute is set to a value less than 60 MHz, signals at frequencies just above the 20 MHz passband of the downconverter may be aliased back into the passband. This aliasing occurs because the IF frequency of the downconverter is 15 MHz, and the upper end of the passband is 25 MHz. At sampling rates below 60 MHz, the Nyquist frequency is close to the end of the passband and creates aliases that are not filtered effectively by the downconverter.\n\n**Units**: hertz (Hz)\n\n**Supported Devices**: PXIe-5644/5645/5646, PXI-5661, PXIe-5663/5663E/5665/5667/5668\n\n**Valid and Default Values**:',
             'table_body': [
                 [
                     'PXI-5661',
@@ -572,7 +572,7 @@ attributes = {
                 'Description'
             ]
         },
-        'enum': 'StartTriggerType',
+        'enum': 'GeneralTriggerType',
         'lv_property': 'Triggers:Start:Type',
         'name': 'START_TRIGGER_TYPE',
         'type': 'ViInt32'
@@ -644,7 +644,7 @@ attributes = {
                     'The trigger is received on the PXI star trigger line. This value is not valid for the PXIe-5644/5645/5646.'
                 ],
                 [
-                    'NIRFSA_VAL_PXIE_DSTARB_STR',
+                    'NIRFSA_VAL_PXIE_DSTARB',
                     'The trigger is received on the PXIe DStar B trigger line. This value is valid on only the PXIe-5820/5830/5831/5832/5840/5841.'
                 ],
                 [
@@ -680,7 +680,7 @@ attributes = {
                     'The trigger is received on PFI7 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_TIMER_EVENT_STR',
+                    'NIRFSA_VAL_TIMER_EVENT',
                     'The trigger is received from the Timer Event. This value is valid on only the PXIe-5820/5830/5831/5832/5840/5841, and for digital edge Advance Triggers on the PXIe-5663E/5665.'
                 ]
             ],
@@ -689,6 +689,7 @@ attributes = {
                 'Description'
             ]
         },
+        'grpc_enum': 'TriggerSource',
         'lv_property': 'Triggers:Start:Digital Edge:Source',
         'name': 'DIGITAL_EDGE_START_TRIGGER_SOURCE',
         'type': 'ViString'
@@ -728,99 +729,99 @@ attributes = {
             'description': 'Specifies the destination terminal for the exported Start Trigger.\n\n**Default Value**: "" (empty string)\n\n**Supported Devices**: PXIe-5644/5645/5646, PXI-5661, PXIe-5663/5663E/5665/5667/5668, PXIe-5820/5830/5831/5832/5840/5841/5842/5860\n\n**High-Level Functions**:\n\n- nirfsa_ExportSignal\n\n**Defined Values**:',
             'table_body': [
                 [
-                    'NIRFSA_VAL_DO_NOT_EXPORT_STR',
+                    'NIRFSA_VAL_DO_NOT_EXPORT',
                     'The signal is not exported.'
                 ],
                 [
-                    'NIRFSA_VAL_CLK_OUT_STR',
+                    'NIRFSA_VAL_CLK_OUT',
                     'Export the clock on the CLK OUT terminal on the IF digitizer. This value is not valid for the PXIe-5644/5645/5646 or PXIe-5820/5830/5831/5832/5840/5841.'
                 ],
                 [
-                    'NIRFSA_VAL_REF_OUT_STR',
+                    'NIRFSA_VAL_REF_OUT',
                     'Export the clock on the REF IN/OUT terminal on the PXI/PXIe-5652, the REF OUT terminals on the PXIe-5653, or the REF OUT terminal on the PXIe-5644/5645/5646, PXIe-5694, or PXIe-5820/5830/5831/5832/5840/5841.'
                 ],
                 [
-                    'NIRFSA_VAL_REF_OUT2_STR',
+                    'NIRFSA_VAL_REF_OUT2',
                     'Export the clock on the REF OUT2 terminal on the PXIe-5652. This value is valid only for the PXIe-5663E.'
                 ],
                 [
-                    'NIRFSA_VAL_PFI0_STR',
+                    'NIRFSA_VAL_PFI0',
                     'The trigger is received on PFI 0. For the PXIe-5841 with PXIe-5655, the trigger is received on the PXIe-5841 PFI 0.'
                 ],
                 [
-                    'NIRFSA_VAL_PFI1_STR',
+                    'NIRFSA_VAL_PFI1',
                     'The trigger is received on PFI 1.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG0_STR',
+                    'NIRFSA_VAL_PXI_TRIG0',
                     'The trigger is received on PXI trigger line 0.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG1_STR',
+                    'NIRFSA_VAL_PXI_TRIG1',
                     'The trigger is received on PXI trigger line 1.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG2_STR',
+                    'NIRFSA_VAL_PXI_TRIG2',
                     'The trigger is received on PXI trigger line 2.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG3_STR',
+                    'NIRFSA_VAL_PXI_TRIG3',
                     'The trigger is received on PXI trigger line 3.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG4_STR',
+                    'NIRFSA_VAL_PXI_TRIG4',
                     'The trigger is received on PXI trigger line 4.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG5_STR',
+                    'NIRFSA_VAL_PXI_TRIG5',
                     'The trigger is received on PXI trigger line 5.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG6_STR',
+                    'NIRFSA_VAL_PXI_TRIG6',
                     'The trigger is received on PXI trigger line 6.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG7_STR',
+                    'NIRFSA_VAL_PXI_TRIG7',
                     'The trigger is received on PXI trigger line 7.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_STAR_STR',
+                    'NIRFSA_VAL_PXI_STAR',
                     'The trigger is received on the PXI star trigger line. This value is not valid for the PXIe-5644/5645/5646.'
                 ],
                 [
-                    'NIRFSA_VAL_PXIE_DSTARC_STR',
+                    'NIRFSA_VAL_PXIE_DSTARC',
                     'The trigger is received on the PXIe DStar C trigger line. This value is valid on only the PXIe-5820/5830/5831/5832/5840/5841.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI0_STR',
+                    'NIRFSA_VAL_DIO_PFI0',
                     'The trigger is received on PFI0 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI1_STR',
+                    'NIRFSA_VAL_DIO_PFI1',
                     'The trigger is received on PFI1 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI2_STR',
+                    'NIRFSA_VAL_DIO_PFI2',
                     'The trigger is received on PFI2 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI3_STR',
+                    'NIRFSA_VAL_DIO_PFI3',
                     'The trigger is received on PFI3 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI4_STR',
+                    'NIRFSA_VAL_DIO_PFI4',
                     'The trigger is received on PFI4 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI5_STR',
+                    'NIRFSA_VAL_DIO_PFI5',
                     'The trigger is received on PFI5 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI6_STR',
+                    'NIRFSA_VAL_DIO_PFI6',
                     'The trigger is received on PFI6 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI7_STR',
+                    'NIRFSA_VAL_DIO_PFI7',
                     'The trigger is received on PFI7 from the front panel DIO terminal.'
                 ]
             ],
@@ -829,7 +830,7 @@ attributes = {
                 'Description'
             ]
         },
-        'enum': 'ExportOutputTerminal',
+        'enum': 'ExportTerminal',
         'lv_property': 'Triggers:Start:Export:Output Terminal',
         'name': 'EXPORTED_START_TRIGGER_OUTPUT_TERMINAL',
         'type': 'ViString'
@@ -938,7 +939,7 @@ attributes = {
                     'The trigger is received on the PXI star trigger line. This value is not valid for the PXIe-5644/5645/5646.'
                 ],
                 [
-                    'NIRFSA_VAL_PXIE_DSTARB_STR',
+                    'NIRFSA_VAL_PXIE_DSTARB',
                     'The trigger is received on the PXIe DStar B trigger line. This value is valid on only the PXIe-5820/5830/5831/5832/5840/5841.'
                 ],
                 [
@@ -974,7 +975,7 @@ attributes = {
                     'The trigger is received on PFI7 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_TIMER_EVENT_STR',
+                    'NIRFSA_VAL_TIMER_EVENT',
                     'The trigger is received from the Timer Event. This value is valid on only the PXIe-5820/5830/5831/5832/5840/5841, and for digital edge Advance Triggers on the PXIe-5663E/5665.'
                 ]
             ],
@@ -983,6 +984,7 @@ attributes = {
                 'Description'
             ]
         },
+        'grpc_enum': 'TriggerSource',
         'lv_property': 'Triggers:Ref:Digital Edge:Source',
         'name': 'DIGITAL_EDGE_REF_TRIGGER_SOURCE',
         'type': 'ViString'
@@ -1019,99 +1021,99 @@ attributes = {
             'description': 'Specifies the destination terminal for the exported Reference Trigger.\n\n**Default Value**: "" (empty string)\n\n**Supported Devices**: PXIe-5644/5645/5646, PXI-5661, PXIe-5663/5663E/5665/5667/5668, PXIe-5820/5830/5831/5832/5840/5841/5842/5860\n\n**High-Level Functions**:\n\n- nirfsa_ExportSignal\n\n**Defined Values**:',
             'table_body': [
                 [
-                    'NIRFSA_VAL_DO_NOT_EXPORT_STR',
+                    'NIRFSA_VAL_DO_NOT_EXPORT',
                     'The signal is not exported.'
                 ],
                 [
-                    'NIRFSA_VAL_CLK_OUT_STR',
+                    'NIRFSA_VAL_CLK_OUT',
                     'Export the clock on the CLK OUT terminal on the IF digitizer. This value is not valid for the PXIe-5644/5645/5646 or PXIe-5820/5830/5831/5832/5840/5841.'
                 ],
                 [
-                    'NIRFSA_VAL_REF_OUT_STR',
+                    'NIRFSA_VAL_REF_OUT',
                     'Export the clock on the REF IN/OUT terminal on the PXI/PXIe-5652, the REF OUT terminals on the PXIe-5653, or the REF OUT terminal on the PXIe-5644/5645/5646, PXIe-5694, or PXIe-5820/5830/5831/5832/5840/5841.'
                 ],
                 [
-                    'NIRFSA_VAL_REF_OUT2_STR',
+                    'NIRFSA_VAL_REF_OUT2',
                     'Export the clock on the REF OUT2 terminal on the PXIe-5652. This value is valid only for the PXIe-5663E.'
                 ],
                 [
-                    'NIRFSA_VAL_PFI0_STR',
+                    'NIRFSA_VAL_PFI0',
                     'The trigger is received on PFI 0. For the PXIe-5841 with PXIe-5655, the trigger is received on the PXIe-5841 PFI 0.'
                 ],
                 [
-                    'NIRFSA_VAL_PFI1_STR',
+                    'NIRFSA_VAL_PFI1',
                     'The trigger is received on PFI 1.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG0_STR',
+                    'NIRFSA_VAL_PXI_TRIG0',
                     'The trigger is received on PXI trigger line 0.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG1_STR',
+                    'NIRFSA_VAL_PXI_TRIG1',
                     'The trigger is received on PXI trigger line 1.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG2_STR',
+                    'NIRFSA_VAL_PXI_TRIG2',
                     'The trigger is received on PXI trigger line 2.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG3_STR',
+                    'NIRFSA_VAL_PXI_TRIG3',
                     'The trigger is received on PXI trigger line 3.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG4_STR',
+                    'NIRFSA_VAL_PXI_TRIG4',
                     'The trigger is received on PXI trigger line 4.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG5_STR',
+                    'NIRFSA_VAL_PXI_TRIG5',
                     'The trigger is received on PXI trigger line 5.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG6_STR',
+                    'NIRFSA_VAL_PXI_TRIG6',
                     'The trigger is received on PXI trigger line 6.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG7_STR',
+                    'NIRFSA_VAL_PXI_TRIG7',
                     'The trigger is received on PXI trigger line 7.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_STAR_STR',
+                    'NIRFSA_VAL_PXI_STAR',
                     'The trigger is received on the PXI star trigger line. This value is not valid for the PXIe-5644/5645/5646.'
                 ],
                 [
-                    'NIRFSA_VAL_PXIE_DSTARC_STR',
+                    'NIRFSA_VAL_PXIE_DSTARC',
                     'The trigger is received on the PXIe DStar C trigger line. This value is valid on only the PXIe-5820/5830/5831/5832/5840/5841.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI0_STR',
+                    'NIRFSA_VAL_DIO_PFI0',
                     'The trigger is received on PFI0 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI1_STR',
+                    'NIRFSA_VAL_DIO_PFI1',
                     'The trigger is received on PFI1 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI2_STR',
+                    'NIRFSA_VAL_DIO_PFI2',
                     'The trigger is received on PFI2 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI3_STR',
+                    'NIRFSA_VAL_DIO_PFI3',
                     'The trigger is received on PFI3 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI4_STR',
+                    'NIRFSA_VAL_DIO_PFI4',
                     'The trigger is received on PFI4 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI5_STR',
+                    'NIRFSA_VAL_DIO_PFI5',
                     'The trigger is received on PFI5 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI6_STR',
+                    'NIRFSA_VAL_DIO_PFI6',
                     'The trigger is received on PFI6 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI7_STR',
+                    'NIRFSA_VAL_DIO_PFI7',
                     'The trigger is received on PFI7 from the front panel DIO terminal.'
                 ]
             ],
@@ -1120,7 +1122,7 @@ attributes = {
                 'Description'
             ]
         },
-        'enum': 'ExportOutputTerminal',
+        'enum': 'ExportTerminal',
         'lv_property': 'Triggers:Ref:Export:Output Terminal',
         'name': 'EXPORTED_REF_TRIGGER_OUTPUT_TERMINAL',
         'type': 'ViString'
@@ -1183,7 +1185,7 @@ attributes = {
                 'Description'
             ]
         },
-        'enum': 'AdvanceTriggerType',
+        'enum': 'GeneralTriggerType',
         'lv_property': 'Triggers:Advance:Type',
         'name': 'ADVANCE_TRIGGER_TYPE',
         'type': 'ViInt32'
@@ -1255,7 +1257,7 @@ attributes = {
                     'The trigger is received on the PXI star trigger line. This value is not valid for the PXIe-5644/5645/5646.'
                 ],
                 [
-                    'NIRFSA_VAL_PXIE_DSTARB_STR',
+                    'NIRFSA_VAL_PXIE_DSTARB',
                     'The trigger is received on the PXIe DStar B trigger line. This value is valid on only the PXIe-5820/5830/5831/5832/5840/5841.'
                 ],
                 [
@@ -1291,7 +1293,7 @@ attributes = {
                     'The trigger is received on PFI7 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_TIMER_EVENT_STR',
+                    'NIRFSA_VAL_TIMER_EVENT',
                     'The trigger is received from the Timer Event. This value is valid on only the PXIe-5820/5830/5831/5832/5840/5841, and for digital edge Advance Triggers on the PXIe-5663E/5665.'
                 ]
             ],
@@ -1300,6 +1302,7 @@ attributes = {
                 'Description'
             ]
         },
+        'grpc_enum': 'TriggerSource',
         'lv_property': 'Triggers:Advance:Digital Edge:Source',
         'name': 'DIGITAL_EDGE_ADVANCE_TRIGGER_SOURCE',
         'type': 'ViString'
@@ -1311,99 +1314,99 @@ attributes = {
             'description': 'Specifies the destination terminal for the exported Advance Trigger.\n\n**Default Value**: "" (empty string)\n\n**Supported Devices**: PXIe-5644/5645/5646, PXI-5661, PXIe-5663/5663E/5665/5667/5668, PXIe-5820/5830/5831/5832/5840/5841/5842/5860\n\n**High-Level Functions**:\n\n- nirfsa_ExportSignal\n\n**Defined Values**:',
             'table_body': [
                 [
-                    'NIRFSA_VAL_DO_NOT_EXPORT_STR',
+                    'NIRFSA_VAL_DO_NOT_EXPORT',
                     'The signal is not exported.'
                 ],
                 [
-                    'NIRFSA_VAL_CLK_OUT_STR',
+                    'NIRFSA_VAL_CLK_OUT',
                     'Export the clock on the CLK OUT terminal on the IF digitizer. This value is not valid for the PXIe-5644/5645/5646 or PXIe-5820/5830/5831/5832/5840/5841.'
                 ],
                 [
-                    'NIRFSA_VAL_REF_OUT_STR',
+                    'NIRFSA_VAL_REF_OUT',
                     'Export the clock on the REF IN/OUT terminal on the PXI/PXIe-5652, the REF OUT terminals on the PXIe-5653, or the REF OUT terminal on the PXIe-5644/5645/5646, PXIe-5694, or PXIe-5820/5830/5831/5832/5840/5841.'
                 ],
                 [
-                    'NIRFSA_VAL_REF_OUT2_STR',
+                    'NIRFSA_VAL_REF_OUT2',
                     'Export the clock on the REF OUT2 terminal on the PXIe-5652. This value is valid only for the PXIe-5663E.'
                 ],
                 [
-                    'NIRFSA_VAL_PFI0_STR',
+                    'NIRFSA_VAL_PFI0',
                     'The trigger is received on PFI 0. For the PXIe-5841 with PXIe-5655, the trigger is received on the PXIe-5841 PFI 0.'
                 ],
                 [
-                    'NIRFSA_VAL_PFI1_STR',
+                    'NIRFSA_VAL_PFI1',
                     'The trigger is received on PFI 1.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG0_STR',
+                    'NIRFSA_VAL_PXI_TRIG0',
                     'The trigger is received on PXI trigger line 0.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG1_STR',
+                    'NIRFSA_VAL_PXI_TRIG1',
                     'The trigger is received on PXI trigger line 1.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG2_STR',
+                    'NIRFSA_VAL_PXI_TRIG2',
                     'The trigger is received on PXI trigger line 2.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG3_STR',
+                    'NIRFSA_VAL_PXI_TRIG3',
                     'The trigger is received on PXI trigger line 3.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG4_STR',
+                    'NIRFSA_VAL_PXI_TRIG4',
                     'The trigger is received on PXI trigger line 4.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG5_STR',
+                    'NIRFSA_VAL_PXI_TRIG5',
                     'The trigger is received on PXI trigger line 5.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG6_STR',
+                    'NIRFSA_VAL_PXI_TRIG6',
                     'The trigger is received on PXI trigger line 6.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG7_STR',
+                    'NIRFSA_VAL_PXI_TRIG7',
                     'The trigger is received on PXI trigger line 7.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_STAR_STR',
+                    'NIRFSA_VAL_PXI_STAR',
                     'The trigger is received on the PXI star trigger line. This value is not valid for the PXIe-5644/5645/5646.'
                 ],
                 [
-                    'NIRFSA_VAL_PXIE_DSTARC_STR',
+                    'NIRFSA_VAL_PXIE_DSTARC',
                     'The trigger is received on the PXIe DStar C trigger line. This value is valid on only the PXIe-5820/5830/5831/5832/5840/5841.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI0_STR',
+                    'NIRFSA_VAL_DIO_PFI0',
                     'The trigger is received on PFI0 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI1_STR',
+                    'NIRFSA_VAL_DIO_PFI1',
                     'The trigger is received on PFI1 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI2_STR',
+                    'NIRFSA_VAL_DIO_PFI2',
                     'The trigger is received on PFI2 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI3_STR',
+                    'NIRFSA_VAL_DIO_PFI3',
                     'The trigger is received on PFI3 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI4_STR',
+                    'NIRFSA_VAL_DIO_PFI4',
                     'The trigger is received on PFI4 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI5_STR',
+                    'NIRFSA_VAL_DIO_PFI5',
                     'The trigger is received on PFI5 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI6_STR',
+                    'NIRFSA_VAL_DIO_PFI6',
                     'The trigger is received on PFI6 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI7_STR',
+                    'NIRFSA_VAL_DIO_PFI7',
                     'The trigger is received on PFI7 from the front panel DIO terminal.'
                 ]
             ],
@@ -1412,7 +1415,7 @@ attributes = {
                 'Description'
             ]
         },
-        'enum': 'ExportOutputTerminal',
+        'enum': 'ExportTerminal',
         'lv_property': 'Triggers:Advance:Export:Output Terminal',
         'name': 'EXPORTED_ADVANCE_TRIGGER_OUTPUT_TERMINAL',
         'type': 'ViString'
@@ -1441,7 +1444,7 @@ attributes = {
                 'Description'
             ]
         },
-        'enum': 'ArmReferenceTriggerType',
+        'enum': 'GeneralTriggerType',
         'lv_property': 'Triggers:Arm Ref:Type',
         'name': 'ARM_REF_TRIGGER_TYPE',
         'type': 'ViInt32'
@@ -1513,7 +1516,7 @@ attributes = {
                     'The trigger is received on the PXI star trigger line. This value is not valid for the PXIe-5644/5645/5646.'
                 ],
                 [
-                    'NIRFSA_VAL_PXIE_DSTARB_STR',
+                    'NIRFSA_VAL_PXIE_DSTARB',
                     'The trigger is received on the PXIe DStar B trigger line. This value is valid on only the PXIe-5820/5830/5831/5832/5840/5841.'
                 ],
                 [
@@ -1549,7 +1552,7 @@ attributes = {
                     'The trigger is received on PFI7 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_TIMER_EVENT_STR',
+                    'NIRFSA_VAL_TIMER_EVENT',
                     'The trigger is received from the Timer Event. This value is valid on only the PXIe-5820/5830/5831/5832/5840/5841, and for digital edge Advance Triggers on the PXIe-5663E/5665.'
                 ]
             ],
@@ -1558,6 +1561,7 @@ attributes = {
                 'Description'
             ]
         },
+        'grpc_enum': 'TriggerSource',
         'lv_property': 'Triggers:Arm Ref:Digital Edge:Source',
         'name': 'DIGITAL_EDGE_ARM_REF_TRIGGER_SOURCE',
         'type': 'ViString'
@@ -1569,99 +1573,99 @@ attributes = {
             'description': 'Specifies the destination terminal for the Ready for Start Event.\n\n**Default Value**: "" (empty string)\n\n**Supported Devices**: PXIe-5644/5645/5646, PXI-5661, PXIe-5663/5663E/5665/5667/5668, PXIe-5820/5830/5831/5832/5840/5841/5842/5860\n\n**High-Level Functions**:\n\n- nirfsa_ExportSignal\n\n**Defined Values**:',
             'table_body': [
                 [
-                    'NIRFSA_VAL_DO_NOT_EXPORT_STR',
+                    'NIRFSA_VAL_DO_NOT_EXPORT',
                     'The signal is not exported.'
                 ],
                 [
-                    'NIRFSA_VAL_CLK_OUT_STR',
+                    'NIRFSA_VAL_CLK_OUT',
                     'Export the clock on the CLK OUT terminal on the IF digitizer. This value is not valid for the PXIe-5644/5645/5646 or PXIe-5820/5830/5831/5832/5840/5841.'
                 ],
                 [
-                    'NIRFSA_VAL_REF_OUT_STR',
+                    'NIRFSA_VAL_REF_OUT',
                     'Export the clock on the REF IN/OUT terminal on the PXI/PXIe-5652, the REF OUT terminals on the PXIe-5653, or the REF OUT terminal on the PXIe-5644/5645/5646, PXIe-5694, or PXIe-5820/5830/5831/5832/5840/5841.'
                 ],
                 [
-                    'NIRFSA_VAL_REF_OUT2_STR',
+                    'NIRFSA_VAL_REF_OUT2',
                     'Export the clock on the REF OUT2 terminal on the PXIe-5652. This value is valid only for the PXIe-5663E.'
                 ],
                 [
-                    'NIRFSA_VAL_PFI0_STR',
+                    'NIRFSA_VAL_PFI0',
                     'The trigger is received on PFI 0. For the PXIe-5841 with PXIe-5655, the trigger is received on the PXIe-5841 PFI 0.'
                 ],
                 [
-                    'NIRFSA_VAL_PFI1_STR',
+                    'NIRFSA_VAL_PFI1',
                     'The trigger is received on PFI 1.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG0_STR',
+                    'NIRFSA_VAL_PXI_TRIG0',
                     'The trigger is received on PXI trigger line 0.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG1_STR',
+                    'NIRFSA_VAL_PXI_TRIG1',
                     'The trigger is received on PXI trigger line 1.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG2_STR',
+                    'NIRFSA_VAL_PXI_TRIG2',
                     'The trigger is received on PXI trigger line 2.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG3_STR',
+                    'NIRFSA_VAL_PXI_TRIG3',
                     'The trigger is received on PXI trigger line 3.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG4_STR',
+                    'NIRFSA_VAL_PXI_TRIG4',
                     'The trigger is received on PXI trigger line 4.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG5_STR',
+                    'NIRFSA_VAL_PXI_TRIG5',
                     'The trigger is received on PXI trigger line 5.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG6_STR',
+                    'NIRFSA_VAL_PXI_TRIG6',
                     'The trigger is received on PXI trigger line 6.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG7_STR',
+                    'NIRFSA_VAL_PXI_TRIG7',
                     'The trigger is received on PXI trigger line 7.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_STAR_STR',
+                    'NIRFSA_VAL_PXI_STAR',
                     'The trigger is received on the PXI star trigger line. This value is not valid for the PXIe-5644/5645/5646.'
                 ],
                 [
-                    'NIRFSA_VAL_PXIE_DSTARC_STR',
+                    'NIRFSA_VAL_PXIE_DSTARC',
                     'The trigger is received on the PXIe DStar C trigger line. This value is valid on only the PXIe-5820/5830/5831/5832/5840/5841.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI0_STR',
+                    'NIRFSA_VAL_DIO_PFI0',
                     'The trigger is received on PFI0 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI1_STR',
+                    'NIRFSA_VAL_DIO_PFI1',
                     'The trigger is received on PFI1 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI2_STR',
+                    'NIRFSA_VAL_DIO_PFI2',
                     'The trigger is received on PFI2 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI3_STR',
+                    'NIRFSA_VAL_DIO_PFI3',
                     'The trigger is received on PFI3 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI4_STR',
+                    'NIRFSA_VAL_DIO_PFI4',
                     'The trigger is received on PFI4 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI5_STR',
+                    'NIRFSA_VAL_DIO_PFI5',
                     'The trigger is received on PFI5 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI6_STR',
+                    'NIRFSA_VAL_DIO_PFI6',
                     'The trigger is received on PFI6 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI7_STR',
+                    'NIRFSA_VAL_DIO_PFI7',
                     'The trigger is received on PFI7 from the front panel DIO terminal.'
                 ]
             ],
@@ -1670,7 +1674,7 @@ attributes = {
                 'Description'
             ]
         },
-        'enum': 'ExportOutputTerminal',
+        'enum': 'ExportTerminal',
         'lv_property': 'Events:Ready For Start:Output Terminal',
         'name': 'EXPORTED_READY_FOR_START_EVENT_OUTPUT_TERMINAL',
         'type': 'ViString'
@@ -1682,99 +1686,99 @@ attributes = {
             'description': 'Specifies the destination terminal for the Ready for Advance Event.\n\n**Default Value**: "" (empty string)\n\n**Supported Devices**: PXIe-5644/5645/5646, PXI-5661, PXIe-5663/5663E/5665/5667/5668, PXIe-5820/5830/5831/5832/5840/5841/5842/5860\n\n**High-Level Functions**:\n\n- nirfsa_ExportSignal\n\n**Defined Values**:',
             'table_body': [
                 [
-                    'NIRFSA_VAL_DO_NOT_EXPORT_STR',
+                    'NIRFSA_VAL_DO_NOT_EXPORT',
                     'The signal is not exported.'
                 ],
                 [
-                    'NIRFSA_VAL_CLK_OUT_STR',
+                    'NIRFSA_VAL_CLK_OUT',
                     'Export the clock on the CLK OUT terminal on the IF digitizer. This value is not valid for the PXIe-5644/5645/5646 or PXIe-5820/5830/5831/5832/5840/5841.'
                 ],
                 [
-                    'NIRFSA_VAL_REF_OUT_STR',
+                    'NIRFSA_VAL_REF_OUT',
                     'Export the clock on the REF IN/OUT terminal on the PXI/PXIe-5652, the REF OUT terminals on the PXIe-5653, or the REF OUT terminal on the PXIe-5644/5645/5646, PXIe-5694, or PXIe-5820/5830/5831/5832/5840/5841.'
                 ],
                 [
-                    'NIRFSA_VAL_REF_OUT2_STR',
+                    'NIRFSA_VAL_REF_OUT2',
                     'Export the clock on the REF OUT2 terminal on the PXIe-5652. This value is valid only for the PXIe-5663E.'
                 ],
                 [
-                    'NIRFSA_VAL_PFI0_STR',
+                    'NIRFSA_VAL_PFI0',
                     'The trigger is received on PFI 0. For the PXIe-5841 with PXIe-5655, the trigger is received on the PXIe-5841 PFI 0.'
                 ],
                 [
-                    'NIRFSA_VAL_PFI1_STR',
+                    'NIRFSA_VAL_PFI1',
                     'The trigger is received on PFI 1.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG0_STR',
+                    'NIRFSA_VAL_PXI_TRIG0',
                     'The trigger is received on the PXI trigger line 0.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG1_STR',
+                    'NIRFSA_VAL_PXI_TRIG1',
                     'The trigger is received on the PXI trigger line 1.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG2_STR',
+                    'NIRFSA_VAL_PXI_TRIG2',
                     'The trigger is received on the PXI trigger line 2.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG3_STR',
+                    'NIRFSA_VAL_PXI_TRIG3',
                     'The trigger is received on the PXI trigger line 3.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG4_STR',
+                    'NIRFSA_VAL_PXI_TRIG4',
                     'The trigger is received on the PXI trigger line 4.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG5_STR',
+                    'NIRFSA_VAL_PXI_TRIG5',
                     'The trigger is received on the PXI trigger line 5.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG6_STR',
+                    'NIRFSA_VAL_PXI_TRIG6',
                     'The trigger is received on the PXI trigger line 6.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG7_STR',
+                    'NIRFSA_VAL_PXI_TRIG7',
                     'The trigger is received on the PXI trigger line 7.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_STAR_STR',
+                    'NIRFSA_VAL_PXI_STAR',
                     'The trigger is received on the PXI star trigger line. This value is not valid for the PXIe-5644/5645/5646.'
                 ],
                 [
-                    'NIRFSA_VAL_PXIE_DSTARC_STR',
+                    'NIRFSA_VAL_PXIE_DSTARC',
                     'The trigger is received on the PXIe DStar C trigger line. This value is valid on only the PXIe-5820/5830/5831/5832/5840/5841.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI0_STR',
+                    'NIRFSA_VAL_DIO_PFI0',
                     'The trigger is received on PFI0 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI1_STR',
+                    'NIRFSA_VAL_DIO_PFI1',
                     'The trigger is received on PFI1 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI2_STR',
+                    'NIRFSA_VAL_DIO_PFI2',
                     'The trigger is received on PFI2 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI3_STR',
+                    'NIRFSA_VAL_DIO_PFI3',
                     'The trigger is received on PFI3 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI4_STR',
+                    'NIRFSA_VAL_DIO_PFI4',
                     'The trigger is received on PFI4 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI5_STR',
+                    'NIRFSA_VAL_DIO_PFI5',
                     'The trigger is received on PFI5 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI6_STR',
+                    'NIRFSA_VAL_DIO_PFI6',
                     'The trigger is received on PFI6 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI7_STR',
+                    'NIRFSA_VAL_DIO_PFI7',
                     'The trigger is received on PFI7 from the front panel DIO terminal.'
                 ]
             ],
@@ -1783,7 +1787,7 @@ attributes = {
                 'Description'
             ]
         },
-        'enum': 'ExportOutputTerminal',
+        'enum': 'ExportTerminal',
         'lv_property': 'Events:Ready For Advance:Output Terminal',
         'name': 'EXPORTED_READY_FOR_ADVANCE_EVENT_OUTPUT_TERMINAL',
         'type': 'ViString'
@@ -1795,99 +1799,99 @@ attributes = {
             'description': 'Specifies the destination terminal for the Ready for Reference Event.\n\n**Default Value**: "" (empty string)\n\n**Supported Devices**: PXIe-5644/5645/5646, PXI-5661, PXIe-5663/5663E/5665/5667/5668, PXIe-5820/5830/5831/5832/5840/5841/5842/5860\n\n**High-Level Functions**:\n\n- nirfsa_ExportSignal\n\n**Defined Values**:',
             'table_body': [
                 [
-                    'NIRFSA_VAL_DO_NOT_EXPORT_STR',
+                    'NIRFSA_VAL_DO_NOT_EXPORT',
                     'The signal is not exported.'
                 ],
                 [
-                    'NIRFSA_VAL_CLK_OUT_STR',
+                    'NIRFSA_VAL_CLK_OUT',
                     'Export the clock on the CLK OUT terminal on the IF digitizer. This value is not valid for the PXIe-5644/5645/5646 or PXIe-5820/5830/5831/5832/5840/5841.'
                 ],
                 [
-                    'NIRFSA_VAL_REF_OUT_STR',
+                    'NIRFSA_VAL_REF_OUT',
                     'Export the clock on the REF IN/OUT terminal on the PXI/PXIe-5652, the REF OUT terminals on the PXIe-5653, or the REF OUT terminal on the PXIe-5644/5645/5646, PXIe-5694, or PXIe-5820/5830/5831/5832/5840/5841.'
                 ],
                 [
-                    'NIRFSA_VAL_REF_OUT2_STR',
+                    'NIRFSA_VAL_REF_OUT2',
                     'Export the clock on the REF OUT2 terminal on the PXIe-5652. This value is valid only for the PXIe-5663E.'
                 ],
                 [
-                    'NIRFSA_VAL_PFI0_STR',
+                    'NIRFSA_VAL_PFI0',
                     'The trigger is received on PFI 0. For the PXIe-5841 with PXIe-5655, the trigger is received on the PXIe-5841 PFI 0.'
                 ],
                 [
-                    'NIRFSA_VAL_PFI1_STR',
+                    'NIRFSA_VAL_PFI1',
                     'The trigger is received on PFI 1.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG0_STR',
+                    'NIRFSA_VAL_PXI_TRIG0',
                     'The trigger is received on PXI trigger line 0.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG1_STR',
+                    'NIRFSA_VAL_PXI_TRIG1',
                     'The trigger is received on PXI trigger line 1.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG2_STR',
+                    'NIRFSA_VAL_PXI_TRIG2',
                     'The trigger is received on PXI trigger line 2.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG3_STR',
+                    'NIRFSA_VAL_PXI_TRIG3',
                     'The trigger is received on PXI trigger line 3.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG4_STR',
+                    'NIRFSA_VAL_PXI_TRIG4',
                     'The trigger is received on PXI trigger line 4.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG5_STR',
+                    'NIRFSA_VAL_PXI_TRIG5',
                     'The trigger is received on PXI trigger line 5.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG6_STR',
+                    'NIRFSA_VAL_PXI_TRIG6',
                     'The trigger is received on PXI trigger line 6.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG7_STR',
+                    'NIRFSA_VAL_PXI_TRIG7',
                     'The trigger is received on PXI trigger line 7.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_STAR_STR',
+                    'NIRFSA_VAL_PXI_STAR',
                     'The trigger is received on the PXI star trigger line. This value is not valid for the PXIe-5644/5645/5646.'
                 ],
                 [
-                    'NIRFSA_VAL_PXIE_DSTARC_STR',
+                    'NIRFSA_VAL_PXIE_DSTARC',
                     'The trigger is received on the PXIe DStar C trigger line. This value is valid on only the PXIe-5820/5830/5831/5832/5840/5841.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI0_STR',
+                    'NIRFSA_VAL_DIO_PFI0',
                     'The trigger is received on PFI0 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI1_STR',
+                    'NIRFSA_VAL_DIO_PFI1',
                     'The trigger is received on PFI1 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI2_STR',
+                    'NIRFSA_VAL_DIO_PFI2',
                     'The trigger is received on PFI2 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI3_STR',
+                    'NIRFSA_VAL_DIO_PFI3',
                     'The trigger is received on PFI3 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI4_STR',
+                    'NIRFSA_VAL_DIO_PFI4',
                     'The trigger is received on PFI4 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI5_STR',
+                    'NIRFSA_VAL_DIO_PFI5',
                     'The trigger is received on PFI5 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI6_STR',
+                    'NIRFSA_VAL_DIO_PFI6',
                     'The trigger is received on PFI6 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI7_STR',
+                    'NIRFSA_VAL_DIO_PFI7',
                     'The trigger is received on PFI7 from the front panel DIO terminal.'
                 ]
             ],
@@ -1896,7 +1900,7 @@ attributes = {
                 'Description'
             ]
         },
-        'enum': 'ExportOutputTerminal',
+        'enum': 'ExportTerminal',
         'lv_property': 'Events:Ready For Ref:Output Terminal',
         'name': 'EXPORTED_READY_FOR_REF_EVENT_OUTPUT_TERMINAL',
         'type': 'ViString'
@@ -1908,99 +1912,99 @@ attributes = {
             'description': 'Specifies the destination terminal for the End of Record Event.\n\n**Default Value**: "" (empty string)\n\n**Supported Devices**: PXIe-5644/5645/5646, PXI-5661, PXIe-5663/5663E/5665/5667/5668, PXIe-5820/5830/5831/5832/5840/5841/5842/5860\n\n**Related Topics**\n\n`Triggers <https://www.ni.com/docs/en-US/bundle/ni-rfsa/page/ni-rfsa-triggers-vst.html>`_\n\n`Events <https://www.ni.com/docs/en-US/bundle/ni-rfsa/page/events.html>`_\n\n`Signal Routing <https://www.ni.com/docs/en-US/bundle/ni-rfsa/page/signal-routing.html>`_\n\n**High-Level Functions**:\n\n- nirfsa_ExportSignal\n\n**Defined Values**:',
             'table_body': [
                 [
-                    'NIRFSA_VAL_DO_NOT_EXPORT_STR',
+                    'NIRFSA_VAL_DO_NOT_EXPORT',
                     'The signal is not exported.'
                 ],
                 [
-                    'NIRFSA_VAL_CLK_OUT_STR',
+                    'NIRFSA_VAL_CLK_OUT',
                     'Export the clock on the CLK OUT terminal on the IF digitizer. This value is not valid for the PXIe-5644/5645/5646 or PXIe-5820/5830/5831/5832/5840/5841.'
                 ],
                 [
-                    'NIRFSA_VAL_REF_OUT_STR',
+                    'NIRFSA_VAL_REF_OUT',
                     'Export the clock on the REF IN/OUT terminal on the PXI/PXIe-5652, the REF OUT terminals on the PXIe-5653, or the REF OUT terminal on the PXIe-5644/5645/5646, PXIe-5694, or PXIe-5820/5830/5831/5832/5840/5841.'
                 ],
                 [
-                    'NIRFSA_VAL_REF_OUT2_STR',
+                    'NIRFSA_VAL_REF_OUT2',
                     'Export the clock on the REF OUT2 terminal on the PXIe-5652. This value is valid only for the PXIe-5663E.'
                 ],
                 [
-                    'NIRFSA_VAL_PFI0_STR',
+                    'NIRFSA_VAL_PFI0',
                     'The trigger is received on PFI 0. For the PXIe-5841 with PXIe-5655, the trigger is received on the PXIe-5841 PFI 0.'
                 ],
                 [
-                    'NIRFSA_VAL_PFI1_STR',
+                    'NIRFSA_VAL_PFI1',
                     'The trigger is received on PFI 1.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG0_STR',
+                    'NIRFSA_VAL_PXI_TRIG0',
                     'The trigger is received on PXI trigger line 0.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG1_STR',
+                    'NIRFSA_VAL_PXI_TRIG1',
                     'The trigger is received on PXI trigger line 1.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG2_STR',
+                    'NIRFSA_VAL_PXI_TRIG2',
                     'The trigger is received on PXI trigger line 2.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG3_STR',
+                    'NIRFSA_VAL_PXI_TRIG3',
                     'The trigger is received on PXI trigger line 3.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG4_STR',
+                    'NIRFSA_VAL_PXI_TRIG4',
                     'The trigger is received on PXI trigger line 4.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG5_STR',
+                    'NIRFSA_VAL_PXI_TRIG5',
                     'The trigger is received on PXI trigger line 5.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG6_STR',
+                    'NIRFSA_VAL_PXI_TRIG6',
                     'The trigger is received on PXI trigger line 6.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG7_STR',
+                    'NIRFSA_VAL_PXI_TRIG7',
                     'The trigger is received on PXI trigger line 7.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_STAR_STR',
+                    'NIRFSA_VAL_PXI_STAR',
                     'The trigger is received on the PXI star trigger line. This value is not valid for the PXIe-5644/5645/5646.'
                 ],
                 [
-                    'NIRFSA_VAL_PXIE_DSTARC_STR',
+                    'NIRFSA_VAL_PXIE_DSTARC',
                     'The trigger is received on the PXIe DStar C trigger line. This value is valid on only the PXIe-5820/5830/5831/5832/5840/5841.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI0_STR',
+                    'NIRFSA_VAL_DIO_PFI0',
                     'The trigger is received on PFI0 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI1_STR',
+                    'NIRFSA_VAL_DIO_PFI1',
                     'The trigger is received on PFI1 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI2_STR',
+                    'NIRFSA_VAL_DIO_PFI2',
                     'The trigger is received on PFI2 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI3_STR',
+                    'NIRFSA_VAL_DIO_PFI3',
                     'The trigger is received on PFI3 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI4_STR',
+                    'NIRFSA_VAL_DIO_PFI4',
                     'The trigger is received on PFI4 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI5_STR',
+                    'NIRFSA_VAL_DIO_PFI5',
                     'The trigger is received on PFI5 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI6_STR',
+                    'NIRFSA_VAL_DIO_PFI6',
                     'The trigger is received on PFI6 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI7_STR',
+                    'NIRFSA_VAL_DIO_PFI7',
                     'The trigger is received on PFI7 from the front panel DIO terminal.'
                 ]
             ],
@@ -2009,7 +2013,7 @@ attributes = {
                 'Description'
             ]
         },
-        'enum': 'ExportOutputTerminal',
+        'enum': 'ExportTerminal',
         'lv_property': 'Events:End Of Record:Output Terminal',
         'name': 'EXPORTED_END_OF_RECORD_EVENT_OUTPUT_TERMINAL',
         'type': 'ViString'
@@ -2075,7 +2079,7 @@ attributes = {
         'access': 'read-write',
         'codegen_method': 'public',
         'documentation': {
-            'description': 'Enables use of the digital equalization filter for the RF downconverter.\n\n**PXIe-5820/5830/5831/5832/5840/5841/5842/5860**: The only valid value for this attribute is VI_TRUE.\n\n----\n**Note**\nFor PXIe-5665/5667 devices, digital IF equalization is supported only with a 150 MHz clock. You cannot set this attribute to VI_TRUE if the NIRFSA_ATTR_DIGITIZER_SAMPLE_CLOCK_TIMEBASE_SOURCE attribute is set to NIRFSA_VAL_LO_REF_CLK_STR.\n\n----\n\n----\n**Note**\nFor the PXIe-5665 (14 GHz)/5667 (7 GHz)/5668, the preselector is not part of the IF filter path, so NI-RFSA does not equalize the preselector distortions.\n\n----\n\n**Default Value**: VI_TRUE, if the device configuration is supported.\n\n**Supported Devices**: PXI-5661, PXIe-5663/5663E/5665/5667/5668, PXIe-5820/5830/5831/5832/5840/5841\n\n**Defined Values**:',
+            'description': 'Enables use of the digital equalization filter for the RF downconverter.\n\n**PXIe-5820/5830/5831/5832/5840/5841/5842/5860**: The only valid value for this attribute is VI_TRUE.\n\n----\n**Note**\nFor PXIe-5665/5667 devices, digital IF equalization is supported only with a 150 MHz clock. You cannot set this attribute to VI_TRUE if the NIRFSA_ATTR_DIGITIZER_SAMPLE_CLOCK_TIMEBASE_SOURCE attribute is set to NIRFSA_VAL_LO_REF_CLK.\n\n----\n\n----\n**Note**\nFor the PXIe-5665 (14 GHz)/5667 (7 GHz)/5668, the preselector is not part of the IF filter path, so NI-RFSA does not equalize the preselector distortions.\n\n----\n\n**Default Value**: VI_TRUE, if the device configuration is supported.\n\n**Supported Devices**: PXI-5661, PXIe-5663/5663E/5665/5667/5668, PXIe-5820/5830/5831/5832/5840/5841\n\n**Defined Values**:',
             'table_body': [
                 [
                     'VI_TRUE',
@@ -2207,99 +2211,99 @@ attributes = {
             'description': 'Specifies the destination terminal for the Done Event.\n\n**Default Value**: "" (empty string)\n\n**Supported Devices**: PXIe-5644/5645/5646, PXI-5661, PXIe-5663/5663E/5665/5667/5668, PXIe-5820/5830/5831/5832/5840/5841/5842/5860\n\n**High-Level Functions**:\n\n- nirfsa_ExportSignal\n\n**Defined Values**:',
             'table_body': [
                 [
-                    'NIRFSA_VAL_DO_NOT_EXPORT_STR',
+                    'NIRFSA_VAL_DO_NOT_EXPORT',
                     'The signal is not exported.'
                 ],
                 [
-                    'NIRFSA_VAL_CLK_OUT_STR',
+                    'NIRFSA_VAL_CLK_OUT',
                     'Export the clock on the CLK OUT terminal on the IF digitizer. This value is not valid for the PXIe-5644/5645/5646 or PXIe-5820/5830/5831/5832/5840/5841.'
                 ],
                 [
-                    'NIRFSA_VAL_REF_OUT_STR',
+                    'NIRFSA_VAL_REF_OUT',
                     'Export the clock on the REF IN/OUT terminal on the PXI/PXIe-5652, the REF OUT terminals on the PXIe-5653, or the REF OUT terminal on the PXIe-5644/5645/5646, PXIe-5694, or PXIe-5820/5830/5831/5832/5840/5841.'
                 ],
                 [
-                    'NIRFSA_VAL_REF_OUT2_STR',
+                    'NIRFSA_VAL_REF_OUT2',
                     'Export the clock on the REF OUT2 terminal on the PXIe-5652. This value is valid only for the PXIe-5663E.'
                 ],
                 [
-                    'NIRFSA_VAL_PFI0_STR',
+                    'NIRFSA_VAL_PFI0',
                     'The trigger is received on PFI 0. For the PXIe-5841 with PXIe-5655, the trigger is received on the PXIe-5841 PFI 0.'
                 ],
                 [
-                    'NIRFSA_VAL_PFI1_STR',
+                    'NIRFSA_VAL_PFI1',
                     'The trigger is received on PFI 1.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG0_STR',
+                    'NIRFSA_VAL_PXI_TRIG0',
                     'The trigger is received on PXI trigger line 0.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG1_STR',
+                    'NIRFSA_VAL_PXI_TRIG1',
                     'The trigger is received on PXI trigger line 1.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG2_STR',
+                    'NIRFSA_VAL_PXI_TRIG2',
                     'The trigger is received on PXI trigger line 2.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG3_STR',
+                    'NIRFSA_VAL_PXI_TRIG3',
                     'The trigger is received on PXI trigger line 3.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG4_STR',
+                    'NIRFSA_VAL_PXI_TRIG4',
                     'The trigger is received on PXI trigger line 4.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG5_STR',
+                    'NIRFSA_VAL_PXI_TRIG5',
                     'The trigger is received on PXI trigger line 5.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG6_STR',
+                    'NIRFSA_VAL_PXI_TRIG6',
                     'The trigger is received on PXI trigger line 6.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_TRIG7_STR',
+                    'NIRFSA_VAL_PXI_TRIG7',
                     'The trigger is received on PXI trigger line 7.'
                 ],
                 [
-                    'NIRFSA_VAL_PXI_STAR_STR',
+                    'NIRFSA_VAL_PXI_STAR',
                     'The trigger is received on the PXI star trigger line. This value is not valid for the PXIe-5644/5645/5646.'
                 ],
                 [
-                    'NIRFSA_VAL_PXIE_DSTARC_STR',
+                    'NIRFSA_VAL_PXIE_DSTARC',
                     'The trigger is received on the PXIe DStar C trigger line. This value is valid on only the PXIe-5820/5830/5831/5832/5840/5841.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI0_STR',
+                    'NIRFSA_VAL_DIO_PFI0',
                     'The trigger is received on PFI0 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI1_STR',
+                    'NIRFSA_VAL_DIO_PFI1',
                     'The trigger is received on PFI1 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI2_STR',
+                    'NIRFSA_VAL_DIO_PFI2',
                     'The trigger is received on PFI2 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI3_STR',
+                    'NIRFSA_VAL_DIO_PFI3',
                     'The trigger is received on PFI3 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI4_STR',
+                    'NIRFSA_VAL_DIO_PFI4',
                     'The trigger is received on PFI4 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI5_STR',
+                    'NIRFSA_VAL_DIO_PFI5',
                     'The trigger is received on PFI5 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI6_STR',
+                    'NIRFSA_VAL_DIO_PFI6',
                     'The trigger is received on PFI6 from the front panel DIO terminal.'
                 ],
                 [
-                    'NIRFSA_VAL_DIO_PFI7_STR',
+                    'NIRFSA_VAL_DIO_PFI7',
                     'The trigger is received on PFI7 from the front panel DIO terminal.'
                 ]
             ],
@@ -2308,7 +2312,7 @@ attributes = {
                 'Description'
             ]
         },
-        'enum': 'ExportOutputTerminal',
+        'enum': 'ExportTerminal',
         'lv_property': 'Events:Done:Output Terminal',
         'name': 'EXPORTED_DONE_EVENT_OUTPUT_TERMINAL',
         'type': 'ViString'
@@ -2529,15 +2533,15 @@ attributes = {
                     'The Reference Clock is not exported. This value is not valid for the PXIe-5644/5645/5646.'
                 ],
                 [
-                    'NIRFSA_VAL_REF_OUT_STR',
+                    'NIRFSA_VAL_REF_OUT',
                     'Export the clock on the REF IN/OUT terminal on the PXI/PXIe-5652, the REF OUT terminals on the PXIe-5653, or the REF OUT terminal on the PXIe-5644/5645/5646, PXIe-5694, or PXIe-5820/5830/5831/5832/5840/5841.'
                 ],
                 [
-                    'NIRFSA_VAL_REF_OUT2_STR',
+                    'NIRFSA_VAL_REF_OUT2',
                     'Export the clock on the REF OUT2 terminal on the PXIe-5652. This value is valid only for the PXIe-5663E.'
                 ],
                 [
-                    'NIRFSA_VAL_CLK_OUT_STR',
+                    'NIRFSA_VAL_CLK_OUT',
                     'Export the clock on the CLK OUT terminal on the IF digitizer. This value is not valid for the PXIe-5644/5645/5646 or PXIe-5820/5830/5831/5832/5840/5841.'
                 ],
                 [
@@ -2586,6 +2590,7 @@ attributes = {
             ]
         },
         'enum': 'DigitizerDitherEnabled',
+        'grpc_enum': None,
         'lv_property': 'Signal Path:Digitizer Dither Enabled',
         'name': 'DIGITIZER_DITHER_ENABLED',
         'type': 'ViInt32'
@@ -2970,7 +2975,6 @@ attributes = {
                 'Description'
             ]
         },
-        'enum': 'EnablePreselector',
         'lv_property': 'Signal Path:Advanced:Downconverter Preselector Enabled',
         'name': 'DOWNCONVERTER_PRESELECTOR_ENABLED',
         'type': 'ViInt32'
@@ -2979,7 +2983,7 @@ attributes = {
         'access': 'read-write',
         'codegen_method': 'public',
         'documentation': {
-            'description': 'Specifies whether to enable the LO OUT terminals on the installed devices.\n\n**PXIe-5601**: The only valid value for this attribute is VI_TRUE.\n\n**PXIe-5603/5605/5606**: If you want to daisy-chain multiple devices together using the same LO source, set this attribute to TRUE to export the LO input signals on the LO1 IN, LO2 IN, and LO3 IN terminals to LO1 OUT, LO2 OUT, and LO3 OUT, respectively.\n\n**PXIe-5694**: You can enable this attribute only if you set the NIRFSA_ATTR_LO_SOURCE attribute to NIRFSA_VAL_LO_IN_STR, or if you set the NIRFSA_ATTR_LO_SOURCE attribute to NIRFSA_VAL_ONBOARD_STR and the NIRFSA_ATTR_IF_CONDITIONING_DOWN_CONVERSION_ENABLED attribute to NIRFSA_VAL_ENABLED.\n\n**PXIe-5830/5831**: To use this attribute for the PXIe-5830/5831/5832, you must use the channelName parameter of the nirfsa_SetAttributeViBoolean function to specify the name of the channel you are configuring. You can configure the LO1 and LO2 channels by using lo1 or lo2 as the channel string, or set the channel string to lo1,lo2 to configure both channels. For all other devices, the only valid value for the channel string is "" (empty string).\n\n----\n**Note**\nIf you are sharing an LO for the PXIe-5830/5831/5832 between an NI-RFSA and NI-RFSG session, ensure both sessions use the same shared setting.\n\n----\n\n**Defined Values:**\n\n| Value    | Description                    |\n|:---------|:-------------------------------|\n| VI_TRUE  | Enables the LO OUT terminals.  |\n| VI_FALSE | Disables the LO OUT terminals. |\n\n**Default Values**:\n\n**PXIe-5601, PXIe-5663/5663E**: VI_TRUE\n\n**PXIe-5603/5605/5606, PXIe-5644/5645/5646, PXIe-5665/5667/5668, PXIe-5694, PXIe-5830/5831/5832/5840/5841/5842**: VI_FALSE\n\n**Supported Devices**: PXIe-5601/5603/5605 (external digitizer mode), PXIe-5644/5645/5646, PXIe-5663/5663E/5665/5667, PXIe-5694, PXIe-5830/5831/5832/5840/5841/5842'
+            'description': 'Specifies whether to enable the LO OUT terminals on the installed devices.\n\n**PXIe-5601**: The only valid value for this attribute is VI_TRUE.\n\n**PXIe-5603/5605/5606**: If you want to daisy-chain multiple devices together using the same LO source, set this attribute to TRUE to export the LO input signals on the LO1 IN, LO2 IN, and LO3 IN terminals to LO1 OUT, LO2 OUT, and LO3 OUT, respectively.\n\n**PXIe-5694**: You can enable this attribute only if you set the NIRFSA_ATTR_LO_SOURCE attribute to NIRFSA_VAL_LO_IN, or if you set the NIRFSA_ATTR_LO_SOURCE attribute to NIRFSA_VAL_ONBOARD and the NIRFSA_ATTR_IF_CONDITIONING_DOWN_CONVERSION_ENABLED attribute to NIRFSA_VAL_ENABLED.\n\n**PXIe-5830/5831**: To use this attribute for the PXIe-5830/5831/5832, you must use the channelName parameter of the nirfsa_SetAttributeViBoolean function to specify the name of the channel you are configuring. You can configure the LO1 and LO2 channels by using lo1 or lo2 as the channel string, or set the channel string to lo1,lo2 to configure both channels. For all other devices, the only valid value for the channel string is "" (empty string).\n\n----\n**Note**\nIf you are sharing an LO for the PXIe-5830/5831/5832 between an NI-RFSA and NI-RFSG session, ensure both sessions use the same shared setting.\n\n----\n\n**Defined Values:**\n\n| Value    | Description                    |\n|:---------|:-------------------------------|\n| VI_TRUE  | Enables the LO OUT terminals.  |\n| VI_FALSE | Disables the LO OUT terminals. |\n\n**Default Values**:\n\n**PXIe-5601, PXIe-5663/5663E**: VI_TRUE\n\n**PXIe-5603/5605/5606, PXIe-5644/5645/5646, PXIe-5665/5667/5668, PXIe-5694, PXIe-5830/5831/5832/5840/5841/5842**: VI_FALSE\n\n**Supported Devices**: PXIe-5601/5603/5605 (external digitizer mode), PXIe-5644/5645/5646, PXIe-5663/5663E/5665/5667, PXIe-5694, PXIe-5830/5831/5832/5840/5841/5842'
         },
         'lv_property': 'Signal Path:LO Export Enabled',
         'name': 'LO_EXPORT_ENABLED',
@@ -3175,22 +3179,26 @@ attributes = {
         'access': 'read-write',
         'codegen_method': 'public',
         'documentation': {
-            'description': 'Specifies the LO signal source used to downconvert the RF input signal.\n\n                If no signal downconversion is required, this attribute is ignored. If this attribute is set to "" (empty string), NI-RFSA uses the internal LO source.\n\n                To use this attribute for the PXIe-5830/5831/5832, you must use the channelName parameter of the nirfsa_SetAttributeViString function to specify the name of the channel you are configuring. You can configure the LO1 and LO2 channels by using lo1 or lo2 as the channel string, or set the channel string to lo1,lo2 to configure both channels. For all other devices, the only valid value for the channel string is "" (empty string).\n\n                ----\n                **Note**\n                For the PXIe-5841 with PXIe-5655, RF list mode is not supported when this attribute is set to NIRFSA_VAL_LO_SOURCE_SG_SA_SHARED_STR.\n\n                ----\n\n                \n                \n\n                **Default Value**: NIRFSA_VAL_ONBOARD_STR ("Onboard")\n\n                **Supported Devices**: PXIe-5644/5645/5646, PXIe-5694, PXIe-5830/5831/5832/5840/5841/5842\n\n                **Related Topics**\n                `PXIe-5830 LO Sharing Using NI-RFSA and NI-RFSG <https://www.ni.com/docs/en-US/bundle/pxie-5830-feature/page/lo-sharing-using-rfsa-rfsg.html>`_\n                `PXIe-5831/5832 LO Sharing Using NI-RFSA and NI-RFSG <https://www.ni.com/docs/en-US/bundle/pxie-5831/page/lo-sharing-using-rfsa-rfsg.html>`_\n\n**Defined Values**:',
+            'description': 'Specifies the LO signal source used to downconvert the RF input signal.\n\n                If no signal downconversion is required, this attribute is ignored. If this attribute is set to "" (empty string), NI-RFSA uses the internal LO source.\n\n                To use this attribute for the PXIe-5830/5831/5832, you must use the channelName parameter of the nirfsa_SetAttributeViString function to specify the name of the channel you are configuring. You can configure the LO1 and LO2 channels by using lo1 or lo2 as the channel string, or set the channel string to lo1,lo2 to configure both channels. For all other devices, the only valid value for the channel string is "" (empty string).\n\n                ----\n                **Note**\n                For the PXIe-5841 with PXIe-5655, RF list mode is not supported when this attribute is set to NIRFSA_VAL_LO_SOURCE_SG_SA_SHARED.\n\n                ----\n\n                \n                \n\n                **Default Value**: NIRFSA_VAL_ONBOARD ("Onboard")\n\n                **Supported Devices**: PXIe-5644/5645/5646, PXIe-5694, PXIe-5830/5831/5832/5840/5841/5842\n\n                **Related Topics**\n                `PXIe-5830 LO Sharing Using NI-RFSA and NI-RFSG <https://www.ni.com/docs/en-US/bundle/pxie-5830-feature/page/lo-sharing-using-rfsa-rfsg.html>`_\n                `PXIe-5831/5832 LO Sharing Using NI-RFSA and NI-RFSG <https://www.ni.com/docs/en-US/bundle/pxie-5831/page/lo-sharing-using-rfsa-rfsg.html>`_\n\n**Defined Values**:',
             'table_body': [
                 [
-                    'NIRFSA_VAL_ONBOARD_STR',
+                    'NIRFSA_VAL_NONE_STR',
+                    'Specifies that no LO source is required to downconvert the RF input signal.'
+                ],
+                [
+                    'NIRFSA_VAL_ONBOARD',
                     'Specifies that the onboard synthesizer is used to generate the LO signal that downconverts the RF input signal.**PXIe-5831/5832** This configuration uses the onboard LO of the PXIe-3622, using the LO2 stage.**PXIe-5831/5832 with PXIe-5653** This configuration uses the onboard LO of the PXIe-5653 when associated with the PXIe-3622.**PXIe-5841 with PXIe-5655** This configuration uses the onboard LO of the PXIe-5655.'
                 ],
                 [
-                    'NIRFSA_VAL_LO_IN_STR',
+                    'NIRFSA_VAL_LO_IN',
                     'Specifies that the LO source used to downconvert the RF input signal is connected to the LO IN connector on the front panel.'
                 ],
                 [
-                    'NIRFSA_VAL_LO_SOURCE_SECONDARY_STR',
+                    'NIRFSA_VAL_LO_SOURCE_SECONDARY',
                     'Uses the PXIe-5831/5840 internal LO as the LO source. This value is valid on only the PXIe-5831 with PXIe-5653 (LO1 stage only) or PXIe-5832 with PCIe-5653 (LO1 stage only).'
                 ],
                 [
-                    'NIRFSA_VAL_LO_SOURCE_SG_SA_SHARED_STR',
+                    'NIRFSA_VAL_LO_SOURCE_SG_SA_SHARED',
                     'Uses the same internal LO during NI-RFSA and NI-RFSG sessions. NI-RFSA selects an internal synthesizer and the synthesizer signal is switched to both the RF Out and RF In mixers. This value is valid on only the PXIe-5830/5831/5832/5841 with PXIe-5655.'
                 ]
             ],
@@ -3199,7 +3207,7 @@ attributes = {
                 'Description'
             ]
         },
-        'enum': 'LoSource',
+        'enum': 'LoSourceSelection',
         'lv_property': 'Signal Path:LO Source',
         'name': 'LO_SOURCE',
         'supported_rep_caps': [
@@ -3275,6 +3283,7 @@ attributes = {
             ]
         },
         'enum': 'InputIsolationEnabled',
+        'grpc_enum': None,
         'lv_property': 'Signal Path:Advanced:Input Isolation Enabled',
         'name': 'INPUT_ISOLATION_ENABLED',
         'type': 'ViInt32'
@@ -3361,7 +3370,7 @@ attributes = {
         'access': 'read-write',
         'codegen_method': 'public',
         'documentation': {
-            'description': 'Returns the power level, in dBm, expected at the LO IN terminal when the NIRFSA_ATTR_LO_SOURCE attribute is set to NIRFSA_VAL_LO_IN_STR.\n\n----\n**Note**\nFor the PXIe-5644/5645/5646, this attribute is always read-only.\n\n----\n\n**Supported Devices:** PXIe-5644/5645/5646, PXIe-5830/5831/5832/5840/5841/5842'
+            'description': 'Returns the power level, in dBm, expected at the LO IN terminal when the NIRFSA_ATTR_LO_SOURCE attribute is set to NIRFSA_VAL_LO_IN.\n\n----\n**Note**\nFor the PXIe-5644/5645/5646, this attribute is always read-only.\n\n----\n\n**Supported Devices:** PXIe-5644/5645/5646, PXIe-5830/5831/5832/5840/5841/5842'
         },
         'lv_property': 'Device Specific:Vector Signal Transceiver:Signal Path:LO In Power (dBm)',
         'name': 'LO_IN_POWER',
@@ -3388,6 +3397,7 @@ attributes = {
             ]
         },
         'enum': 'LoPllFractionalModeEnabled',
+        'grpc_enum': None,
         'lv_property': 'Device Specific:Vector Signal Transceiver:Signal Path:LO PLL Fractional Mode Enabled',
         'name': 'LO_PLL_FRACTIONAL_MODE_ENABLED',
         'supported_rep_caps': [
@@ -3452,6 +3462,7 @@ attributes = {
             ]
         },
         'enum': 'ReferenceTriggerOspDelayEnabled',
+        'grpc_enum': None,
         'lv_property': 'Triggers:Ref:Advanced:OSP Delay Enabled',
         'name': 'REF_TRIGGER_OSP_DELAY_ENABLED',
         'type': 'ViInt32'
@@ -3579,6 +3590,7 @@ attributes = {
             ]
         },
         'enum': 'SmoothSpectrumEnabled',
+        'grpc_enum': None,
         'lv_property': 'Acquisition:Spectrum:Smooth Spectrum Enabled',
         'name': 'SMOOTH_SPECTRUM_ENABLED',
         'type': 'ViInt32'
@@ -3624,6 +3636,7 @@ attributes = {
             ]
         },
         'enum': 'NoiseSourcePowerEnabled',
+        'grpc_enum': None,
         'lv_property': 'Device Specific:5606:Noise Source Power Enabled',
         'name': 'NOISE_SOURCE_POWER_ENABLED',
         'type': 'ViInt32'
@@ -3649,7 +3662,7 @@ attributes = {
                     'The Reference Clock is not exported. This value is not valid for the PXIe-5644/5645/5646.'
                 ],
                 [
-                    'NIRFSA_VAL_CLK_OUT_STR',
+                    'NIRFSA_VAL_CLK_OUT',
                     'Export the clock on the CLK OUT terminal on the IF digitizer. This value is not valid for the PXIe-5644/5645/5646 or PXIe-5820/5830/5831/5832/5840/5841.'
                 ]
             ],
@@ -3704,6 +3717,7 @@ attributes = {
             ]
         },
         'enum': 'Lo2ExportEnabled',
+        'grpc_enum': None,
         'lv_property': 'Signal Path:LO2 Export Enabled',
         'name': 'LO2_EXPORT_ENABLED',
         'type': 'ViInt32'
@@ -3782,6 +3796,7 @@ attributes = {
             ]
         },
         'enum': 'AllowOutOfSpecificationUserSettings',
+        'grpc_enum': None,
         'lv_property': 'Acquisition:Advanced:Allow Out Of Specification User Settings',
         'name': 'ALLOW_OUT_OF_SPECIFICATION_USER_SETTINGS',
         'type': 'ViInt32'
@@ -3867,7 +3882,7 @@ attributes = {
         'access': 'read-write',
         'codegen_method': 'public',
         'documentation': {
-            'description': 'Specifies whether to enable the RF OUT LO OUT terminal on the PXIe-5840/5841.\n\nWhen this attribute is enabled, if the NIRFSA_ATTR_LO_SOURCE attribute is set to NIRFSA_VAL_LO_IN_STR and you do not set the NIRFSA_ATTR_LO_FREQUENCY or NIRFSA_ATTR_DOWNCONVERTER_CENTER_FREQUENCY attributes, NI-RFSA rounds the LO frequency to approximately an LO step size as if the source was NIRFSA_VAL_ONBOARD_STR. This ensures that when you configure NI-RFSA and NI-RFSG with compatible settings that result in the same LO frequency, the rounding also is compatible.\n\n**Default Value:**: NIRFSA_VAL_UNSPECIFIED\n\n**Supported Devices**: PXIe-5840/5841/5842\n\n**Defined Values**:',
+            'description': 'Specifies whether to enable the RF OUT LO OUT terminal on the PXIe-5840/5841.\n\nWhen this attribute is enabled, if the NIRFSA_ATTR_LO_SOURCE attribute is set to NIRFSA_VAL_LO_IN and you do not set the NIRFSA_ATTR_LO_FREQUENCY or NIRFSA_ATTR_DOWNCONVERTER_CENTER_FREQUENCY attributes, NI-RFSA rounds the LO frequency to approximately an LO step size as if the source was NIRFSA_VAL_ONBOARD. This ensures that when you configure NI-RFSA and NI-RFSG with compatible settings that result in the same LO frequency, the rounding also is compatible.\n\n**Default Value:**: NIRFSA_VAL_UNSPECIFIED\n\n**Supported Devices**: PXIe-5840/5841/5842\n\n**Defined Values**:',
             'table_body': [
                 [
                     'NIRFSA_VAL_DISABLED',
@@ -3887,7 +3902,6 @@ attributes = {
                 'Description'
             ]
         },
-        'enum': 'RfOutLoExport',
         'lv_property': 'Signal Path:RF Out LO Export Enabled',
         'name': 'RF_OUT_LO_EXPORT_ENABLED',
         'type': 'ViInt32'
@@ -3913,6 +3927,7 @@ attributes = {
             ]
         },
         'enum': 'LoOutExportConfigureFromRfsg',
+        'grpc_enum': None,
         'lv_property': 'Signal Path:LO Out Export Configure From RFSG',
         'name': 'LO_OUT_EXPORT_CONFIGURE_FROM_RFSG',
         'type': 'ViInt32'
@@ -3990,7 +4005,7 @@ attributes = {
                 ],
                 [
                     'NIRFSA_VAL_DEEMBEDDING_TYPE_SCALAR',
-                    'De-embeds the measurement using only the gain term.'
+                    'De-embeds the measurement using only the gain term at center frequency.'
                 ],
                 [
                     'NIRFSA_VAL_DEEMBEDDING_TYPE_VECTOR',
@@ -3998,7 +4013,7 @@ attributes = {
                 ],
                 [
                     'NIRFSA_VAL_DEEMBEDDING_TYPE_AMPLITUDE_FLATNESS',
-                    'De-embeds the measurement using wideband amplitude flatness correction.'
+                    'De-embeds the measurement using the gain term across the instantaneous bandwidth of the device.'
                 ]
             ],
             'table_header': [
@@ -4018,7 +4033,7 @@ attributes = {
         'access': 'read-write',
         'codegen_method': 'public',
         'documentation': {
-            'description': 'Selects the de-embedding table to apply to the measurements on the specified port.\n\nTo use this attribute, you must use the channelName parameter of the nirfsa_SetAttributeViString function to specify the name of the port to configure for de-embedding.\n\nIf de-embedding is enabled, NI-RFSA uses the specified table to remove the effects of the external network between the instrument and the DUT.\n\nUse the nirfsa_CreateDeembeddingSparameterTableArray function to create tables.\n\n**Supported Devices**: PXIe-5830/5831/5832/5840/5841/5842/5860'
+            'description': 'Selects the de-embedding table to apply to the measurements on the specified port or calibration plane.\n\nTo use this attribute, you must use the channelName parameter of the nirfsa_SetAttributeViString function to specify the port or calibration plane selector to configure for de-embedding.\n\nIf de-embedding is enabled, NI-RFSA uses the specified table to remove the effects of the external network between the instrument and the DUT.\n\nUse the nirfsa_CreateDeembeddingSparameterTableArray function to create tables.\n\n**Supported Devices**: PXIe-5830/5831/5832/5840/5841/5842/5860'
         },
         'lv_property': 'De-embedding:Selected Table',
         'name': 'DEEMBEDDING_SELECTED_TABLE',
@@ -4108,7 +4123,7 @@ attributes = {
         'access': 'read only',
         'codegen_method': 'public',
         'documentation': {
-            'description': 'Returns the de-embedding gain applied to compensate for the mismatch on the specified port. Use the Active Channel property to specify the name of the port to configure for de-embedding.\n\nIf de-embedding is enabled, NI-RFSA uses the returned compensation gain to remove the effects of the external network between the instrument and the DUT.\n\n**Supported Devices**: PXIe-5830/5831/5840/5841/5842/5860'
+            'description': 'Returns the de-embedding gain applied to compensate for the effects of the external network on the selected port. Use the Active Channel property to specify the name of the port to configure for de-embedding.\n\nIf de-embedding is enabled, NI-RFSA uses the returned compensation gain to remove the effects of the external network between the instrument and the DUT.\n\n**Supported Devices**: PXIe-5830/5831/5840/5841/5842/5860'
         },
         'lv_property': 'De-embedding:Compensation Gain',
         'name': 'DEEMBEDDING_COMPENSATION_GAIN',
@@ -4121,6 +4136,7 @@ attributes = {
             'description': 'Specifies the Reference Clock Rate, in Hz, of the signal sent to the Ref Clock Exported Terminal.\n\n**Default Value**: 10 MHz\n\n**Valid Values**:\n\nPXIe-5820/5830/5831/5832/5840/5841: 10 MHz\n\nPXIe-5842: 10 MHz, 100 MHz, 1 GHz\n\nPXIe-5860: 10 MHz, 100 MHz\n\n**Supported Devices**: PXIe-5820/5830/5831/5832/5840/5841/5842/5860'
         },
         'enum': 'ReferenceClockExportedRate',
+        'grpc_enum': None,
         'lv_property': 'Clocking:Ref Clock Exported Rate:Ref Clock Exported Rate',
         'name': 'EXPORTED_REF_CLOCK_RATE',
         'type': 'ViReal64'

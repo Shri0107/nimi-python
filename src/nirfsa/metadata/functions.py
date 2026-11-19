@@ -37,7 +37,7 @@ functions = {
             'description': 'Changes the password that is required to initialize an external calibration session.\n\n**Supported Devices**: PXIe-5601/5603/5605/5606, PXIe-5693/5694/5698, PXIe-5820/5830/5831/5832/5840/5841/5842/5860'
         },
         'grpc_name': 'ChangeExternalCalibrationPassword',
-        'included_in_proto': True,
+        'included_in_proto': False,
         'is_error_handling': False,
         'method_templates': [
             {
@@ -186,7 +186,7 @@ functions = {
     'ConfigureDeembeddingTableInterpolationLinear': {
         'codegen_method': 'public',
         'documentation': {
-            'description': '\nSelects the linear interpolation method.\n\nIf the carrier frequency does not match a row in the de-embedding table, NI-RFSA performs a linear interpolation based on the entries in the de-embedding table to determine the parameters to use for de-embedding.\n\n**Supported Devices**: PXIe-5830/5831/5832/5840/5841/5842/5860',
+            'description': 'Selects the linear interpolation method for the specified port or calibration plane.\n\nIf the carrier frequency does not match a row in the de-embedding table, NI-RFSA performs a linear interpolation based on the entries in the de-embedding table to determine the parameters to use for de-embedding.\n\n**Supported Devices**: PXIe-5830/5831/5832/5840/5841/5842/5860\n\nMultiple calibration planes are supported only on PXIe-5840/5841/5842/5860.'
         },
         'included_in_proto': True,
         'is_error_handling': False,
@@ -212,7 +212,7 @@ functions = {
             {
                 'direction': 'in',
                 'documentation': {
-                    'description': 'Specifies the name of the port. The only valid value for the PXIe-5840/5841/5842/5860 is "" (empty string).',
+                    'description': 'Specifies the port or calibration plane using the format calplane::<calplane_name>/port::<port_name>. Devices that donot have multiple ports, use only calibration plane, for example: calplane::<calplane_name>.  If no calibration plane name is specified, the default calibration plane instance is used. The default value is  (empty string).'
                 },
                 'name': 'port',
                 'type': 'ViConstString',
@@ -222,7 +222,7 @@ functions = {
             {
                 'direction': 'in',
                 'documentation': {
-                    'description': 'Specifies the name of the table.',
+                    'description': 'Specifies the name of the de-embedding table.'
                 },
                 'name': 'tableName',
                 'type': 'ViConstString',
@@ -265,7 +265,7 @@ functions = {
     'ConfigureDeembeddingTableInterpolationNearest': {
         'codegen_method': 'public',
         'documentation': {
-            'description': '\nSelects the nearest interpolation method.\n\nNI-RFSA uses the parameters of the table nearest to the carrier frequency for de-embedding.\n\n**Supported Devices**: PXIe-5830/5831/5832/5840/5841/5842/5860',
+            'description': 'Selects the nearest interpolation method for the specified port or calibration plane.\n\nNI-RFSA uses the parameters of the table nearest to the carrier frequency for de-embedding.\n\n**Supported Devices**: PXIe-5830/5831/5832/5840/5841/5842/5860\n\nMultiple calibration planes are supported only on PXIe-5840/5841/5842/5860.'
         },
         'included_in_proto': True,
         'is_error_handling': False,
@@ -291,7 +291,7 @@ functions = {
             {
                 'direction': 'in',
                 'documentation': {
-                    'description': 'Specifies the name of the port. The only valid value for the PXIe-5840/5841/5842/5860 is "" (empty string).',
+                    'description': 'Specifies the port or calibration plane using the format calplane::<calplane_name>/port::<port_name>. Devices that donot have multiple ports, use only calibration plane, for example: calplane::<calplane_name>.  If no calibration plane name is specified, the default calibration plane instance is used. The default value is  (empty string).'
                 },
                 'name': 'port',
                 'type': 'ViConstString',
@@ -301,7 +301,7 @@ functions = {
             {
                 'direction': 'in',
                 'documentation': {
-                    'description': 'Specifies the name of the table.',
+                    'description': 'Specifies the name of the de-embedding table.'
                 },
                 'name': 'tableName',
                 'type': 'ViConstString',
@@ -315,7 +315,7 @@ functions = {
     'ConfigureDeembeddingTableInterpolationSpline': {
         'codegen_method': 'public',
         'documentation': {
-            'description': '\nSelects the spline interpolation method.\n\nIf the carrier frequency does not match a row in the de-embedding table, NI-RFSA performs a spline interpolation based on the entries in the de-embedding table to determine the parameters to use for de-embedding.\n\n**Supported Devices**: PXIe-5830/5831/5832/5840/5841/5842/5860',
+            'description': 'Selects the spline interpolation method for the specified port or calibration plane.\n\nIf the carrier frequency does not match a row in the de-embedding table, NI-RFSA performs a spline interpolation based on the entries in the de-embedding table to determine the parameters to use for de-embedding.\n\n**Supported Devices**: PXIe-5830/5831/5832/5840/5841/5842/5860\n\nMultiple calibration planes are supported only on PXIe-5840/5841/5842/5860.'
         },
         'included_in_proto': True,
         'is_error_handling': False,
@@ -341,7 +341,7 @@ functions = {
             {
                 'direction': 'in',
                 'documentation': {
-                    'description': 'Specifies the name of the port. The only valid value for the PXIe-5840/5841/5842/5860 is "" (empty string).',
+                    'description': 'Specifies the port or calibration plane using the format calplane::<calplane_name>/port::<port_name>. Devices that donot have multiple ports, use only calibration plane, for example: calplane::<calplane_name>.  If no calibration plane name is specified, the default calibration plane instance is used. The default value is  (empty string).'
                 },
                 'name': 'port',
                 'type': 'ViConstString',
@@ -351,7 +351,7 @@ functions = {
             {
                 'direction': 'in',
                 'documentation': {
-                    'description': 'Specifies the name of the table.',
+                    'description': 'Specifies the name of the de-embedding table.'
                 },
                 'name': 'tableName',
                 'type': 'ViConstString',
@@ -391,8 +391,9 @@ functions = {
             {
                 'direction': 'in',
                 'documentation': {
-                    'description': "Specifies the source of the digital edge for the Advance Trigger.\n\n| Value                                           | Description                                                                                                                                                                                                                |\n|:-------------------------------------------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|\n| NIRFSA_VAL_PFI0 ('PFI0')               | The trigger is received on PFI 0. For the PXIe-5841 with PXIe-5655, the trigger is received on the PXIe-5841 PFI 0.                                                                                            |\n| NIRFSA_VAL_PFI1 ('PFI1')               | The trigger is received on PFI 1.                                                                                                                                                                              |\n| NIRFSA_VAL_PXI_TRIG0 ('PXI_Trig0')     | The trigger is received on PXI trigger line 0.                                                                                                                                                                 |\n| NIRFSA_VAL_PXI_TRIG1 ('PXI_Trig1')     | The trigger is received on PXI trigger line 1.                                                                                                                                                                 |\n| NIRFSA_VAL_PXI_TRIG2 ('PXI_Trig2')     | The trigger is received on PXI trigger line 2.                                                                                                                                                                 |\n| NIRFSA_VAL_PXI_TRIG3 ('PXI_Trig3')     | The trigger is received on PXI trigger line 3.                                                                                                                                                                 |\n| NIRFSA_VAL_PXI_TRIG4 ('PXI_Trig4')     | The trigger is received on PXI trigger line 4.                                                                                                                                                                 |\n| NIRFSA_VAL_PXI_TRIG5 ('PXI_Trig5')     | The trigger is received on PXI trigger line 5.                                                                                                                                                                 |\n| NIRFSA_VAL_PXI_TRIG6 ('PXI_Trig6')     | The trigger is received on PXI trigger line 6.                                                                                                                                                                 |\n| NIRFSA_VAL_PXI_TRIG7 ('PXI_Trig7')     | The trigger is received on PXI trigger line 7.                                                                                                                                                                 |\n| NIRFSA_VAL_PXI_STAR ('PXI_STAR')       | The trigger is received on the PXI star trigger line. This value is not supported for PXIe-5644/5645/5646 devices.                                                                                             |\n| NIRFSA_VAL_PXIE_DSTARB_STR ('PXIE_DSTARB') | The trigger is received on the PXIe DStar B trigger line. This value is valid on only the PXIe-5820/5830/5831/5832/5840/5841/5842/5860.                                                                        |\n| NIRFSA_VAL_TIMER_EVENT_STR ('TimerEvent')  | The trigger is received from Timer Event on the digitizer. This value is valid on only the PXIe-5820/5840/5841/5842/5860 and for digital edge Advance Triggers on the PXIe-5644/5645/5646 and PXIe-5663E/5665. |\n| NIRFSA_VAL_DIO_PFI0 ('PFI0')               | The trigger is received on PFI 0 of the DIO Terminal.                                                                                                                                                          |\n| NIRFSA_VAL_DIO_PFI1('PFI1')               | The trigger is received on PFI 1 of the DIO Terminal.                                                                                                                                                          |\n| NIRFSA_VAL_DIO_PFI2 ('PFI2')               | The trigger is received on PFI 2 of the DIO Terminal.                                                                                                                                                          |\n| NIRFSA_VAL_DIO_PFI3 ('PFI3')               | The trigger is received on PFI 3 of the DIO Terminal.                                                                                                                                                          |\n| NIRFSA_VAL_DIO_PFI4 ('PFI4')               | The trigger is received on PFI 4 of the DIO Terminal.                                                                                                                                                          |\n| NIRFSA_VAL_DIO_PFI5 ('PFI5')               | The trigger is received on PFI 5 of the DIO Terminal.                                                                                                                                                          |\n| NIRFSA_VAL_DIO_PFI6 ('PFI6')               | The trigger is received on PFI 6 of the DIO Terminal.                                                                                                                                                          |\n| NIRFSA_VAL_DIO_PFI7 ('PFI7')               | The trigger is received on PFI 7 of the DIO Terminal. |"
+                    'description': "Specifies the source of the digital edge for the Advance Trigger.\n\n| Value                                           | Description                                                                                                                                                                                                                |\n|:-------------------------------------------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|\n| NIRFSA_VAL_PFI0 ('PFI0')               | The trigger is received on PFI 0. For the PXIe-5841 with PXIe-5655, the trigger is received on the PXIe-5841 PFI 0.                                                                                            |\n| NIRFSA_VAL_PFI1 ('PFI1')               | The trigger is received on PFI 1.                                                                                                                                                                              |\n| NIRFSA_VAL_PXI_TRIG0 ('PXI_Trig0')     | The trigger is received on PXI trigger line 0.                                                                                                                                                                 |\n| NIRFSA_VAL_PXI_TRIG1 ('PXI_Trig1')     | The trigger is received on PXI trigger line 1.                                                                                                                                                                 |\n| NIRFSA_VAL_PXI_TRIG2 ('PXI_Trig2')     | The trigger is received on PXI trigger line 2.                                                                                                                                                                 |\n| NIRFSA_VAL_PXI_TRIG3 ('PXI_Trig3')     | The trigger is received on PXI trigger line 3.                                                                                                                                                                 |\n| NIRFSA_VAL_PXI_TRIG4 ('PXI_Trig4')     | The trigger is received on PXI trigger line 4.                                                                                                                                                                 |\n| NIRFSA_VAL_PXI_TRIG5 ('PXI_Trig5')     | The trigger is received on PXI trigger line 5.                                                                                                                                                                 |\n| NIRFSA_VAL_PXI_TRIG6 ('PXI_Trig6')     | The trigger is received on PXI trigger line 6.                                                                                                                                                                 |\n| NIRFSA_VAL_PXI_TRIG7 ('PXI_Trig7')     | The trigger is received on PXI trigger line 7.                                                                                                                                                                 |\n| NIRFSA_VAL_PXI_STAR ('PXI_STAR')       | The trigger is received on the PXI star trigger line. This value is not supported for PXIe-5644/5645/5646 devices.                                                                                             |\n| NIRFSA_VAL_PXIE_DSTARB ('PXIE_DSTARB') | The trigger is received on the PXIe DStar B trigger line. This value is valid on only the PXIe-5820/5830/5831/5832/5840/5841/5842/5860.                                                                        |\n| NIRFSA_VAL_TIMER_EVENT ('TimerEvent')  | The trigger is received from Timer Event on the digitizer. This value is valid on only the PXIe-5820/5840/5841/5842/5860 and for digital edge Advance Triggers on the PXIe-5644/5645/5646 and PXIe-5663E/5665. |\n| NIRFSA_VAL_DIO_PFI0 ('PFI0')               | The trigger is received on PFI 0 of the DIO Terminal.                                                                                                                                                          |\n| NIRFSA_VAL_DIO_PFI1('PFI1')               | The trigger is received on PFI 1 of the DIO Terminal.                                                                                                                                                          |\n| NIRFSA_VAL_DIO_PFI2 ('PFI2')               | The trigger is received on PFI 2 of the DIO Terminal.                                                                                                                                                          |\n| NIRFSA_VAL_DIO_PFI3 ('PFI3')               | The trigger is received on PFI 3 of the DIO Terminal.                                                                                                                                                          |\n| NIRFSA_VAL_DIO_PFI4 ('PFI4')               | The trigger is received on PFI 4 of the DIO Terminal.                                                                                                                                                          |\n| NIRFSA_VAL_DIO_PFI5 ('PFI5')               | The trigger is received on PFI 5 of the DIO Terminal.                                                                                                                                                          |\n| NIRFSA_VAL_DIO_PFI6 ('PFI6')               | The trigger is received on PFI 6 of the DIO Terminal.                                                                                                                                                          |\n| NIRFSA_VAL_DIO_PFI7 ('PFI7')               | The trigger is received on PFI 7 of the DIO Terminal. |"
                 },
+                'grpc_enum': 'DigitalEdgeTriggerSource',
                 'grpc_name': 'source_raw',
                 'name': 'source',
                 'type': 'ViConstString',
@@ -443,8 +444,9 @@ functions = {
             {
                 'direction': 'in',
                 'documentation': {
-                    'description': "Specifies the source of the digital edge for the Reference trigger.\n\n|Value                                            |Description                                                                                                                                                                                                                               |\n|:-------------------------------------------|:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|\n| NIRFSA_VAL_PFI0 ('PFI0')               | The trigger is received on PFI 0. For the PXIe-5841 with PXIe-5655, the trigger is received on the PXIe-5841 PFI 0.                                                                                                           |\n| NIRFSA_VAL_PFI1 ('PFI1')               | The trigger is received on PFI 1.                                                                                                                                                                                             |\n| NIRFSA_VAL_PXI_TRIG0 ('PXI_Trig0')     | The trigger is received on PXI trigger line 0.                                                                                                                                                                                |\n| NIRFSA_VAL_PXI_TRIG1 ('PXI_Trig1')     | The trigger is received on PXI trigger line 1.                                                                                                                                                                                |\n| NIRFSA_VAL_PXI_TRIG2 ('PXI_Trig2')     | The trigger is received on PXI trigger line 2.                                                                                                                                                                                |\n| NIRFSA_VAL_PXI_TRIG3 ('PXI_Trig3')     | The trigger is received on PXI trigger line 3.                                                                                                                                                                                |\n| NIRFSA_VAL_PXI_TRIG4 ('PXI_Trig4')     | The trigger is received on PXI trigger line 4.                                                                                                                                                                                |\n| NIRFSA_VAL_PXI_TRIG5 ('PXI_Trig5')     | The trigger is received on PXI trigger line 5.                                                                                                                                                                                |\n| NIRFSA_VAL_PXI_TRIG6 ('PXI_Trig6')     | The trigger is received on PXI trigger line 6.                                                                                                                                                                                |\n| NIRFSA_VAL_PXI_TRIG7 ('PXI_Trig7')     | The trigger is received on PXI trigger line 7.                                                                                                                                                                                |\n| NIRFSA_VAL_PXI_STAR ('PXI_STAR')       | The trigger is received on the PXI star trigger line. This value is not supported for PXIe-5644/5645/5646 devices.                                                                                                            |\n| NIRFSA_VAL_PXIE_DSTARB_STR ('PXIE_DSTARB') | The trigger is received on the PXIe DStar B trigger line. This value is valid on only the PXIe-5820/5830/5831/5832/5840/5841/5842/5860.                                                                        |\n| NIRFSA_VAL_TIMER_EVENT_STR ('TimerEvent')  | The trigger is received from Timer Event on the digitizer. This value is valid on only the PXIe-5820/5840/5841/5842/5860 and for digital edge Advance Triggers on the PXIe-5644/5645/5646 and PXIe-5663E/5665. |\n| NIRFSA_VAL_DIO_PFI0 ('PFI0')               | The trigger is received on PFI 0 of the DIO Terminal.                                                                                                                                                          |\n| NIRFSA_VAL_DIO_PFI1('PFI1')               | The trigger is received on PFI 1 of the DIO Terminal.                                                                                                                                                          |\n| NIRFSA_VAL_DIO_PFI2 ('PFI2')               | The trigger is received on PFI 2 of the DIO Terminal.                                                                                                                                                          |\n| NIRFSA_VAL_DIO_PFI3 ('PFI3')               | The trigger is received on PFI 3 of the DIO Terminal.                                                                                                                                                          |\n| NIRFSA_VAL_DIO_PFI4 ('PFI4')               | The trigger is received on PFI 4 of the DIO Terminal.                                                                                                                                                          |\n| NIRFSA_VAL_DIO_PFI5 ('PFI5')               | The trigger is received on PFI 5 of the DIO Terminal.                                                                                                                                                          |\n| NIRFSA_VAL_DIO_PFI6 ('PFI6')               | The trigger is received on PFI 6 of the DIO Terminal.                                                                                                                                                          |\n| NIRFSA_VAL_DIO_PFI7 ('PFI7')               | The trigger is received on PFI 7 of the DIO Terminal.                                                                                                                                                          |"
+                    'description': "Specifies the source of the digital edge for the Reference trigger.\n\n|Value                                            |Description                                                                                                                                                                                                                               |\n|:-------------------------------------------|:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|\n| NIRFSA_VAL_PFI0 ('PFI0')               | The trigger is received on PFI 0. For the PXIe-5841 with PXIe-5655, the trigger is received on the PXIe-5841 PFI 0.                                                                                                           |\n| NIRFSA_VAL_PFI1 ('PFI1')               | The trigger is received on PFI 1.                                                                                                                                                                                             |\n| NIRFSA_VAL_PXI_TRIG0 ('PXI_Trig0')     | The trigger is received on PXI trigger line 0.                                                                                                                                                                                |\n| NIRFSA_VAL_PXI_TRIG1 ('PXI_Trig1')     | The trigger is received on PXI trigger line 1.                                                                                                                                                                                |\n| NIRFSA_VAL_PXI_TRIG2 ('PXI_Trig2')     | The trigger is received on PXI trigger line 2.                                                                                                                                                                                |\n| NIRFSA_VAL_PXI_TRIG3 ('PXI_Trig3')     | The trigger is received on PXI trigger line 3.                                                                                                                                                                                |\n| NIRFSA_VAL_PXI_TRIG4 ('PXI_Trig4')     | The trigger is received on PXI trigger line 4.                                                                                                                                                                                |\n| NIRFSA_VAL_PXI_TRIG5 ('PXI_Trig5')     | The trigger is received on PXI trigger line 5.                                                                                                                                                                                |\n| NIRFSA_VAL_PXI_TRIG6 ('PXI_Trig6')     | The trigger is received on PXI trigger line 6.                                                                                                                                                                                |\n| NIRFSA_VAL_PXI_TRIG7 ('PXI_Trig7')     | The trigger is received on PXI trigger line 7.                                                                                                                                                                                |\n| NIRFSA_VAL_PXI_STAR ('PXI_STAR')       | The trigger is received on the PXI star trigger line. This value is not supported for PXIe-5644/5645/5646 devices.                                                                                                            |\n| NIRFSA_VAL_PXIE_DSTARB ('PXIE_DSTARB') | The trigger is received on the PXIe DStar B trigger line. This value is valid on only the PXIe-5820/5830/5831/5832/5840/5841/5842/5860.                                                                        |\n| NIRFSA_VAL_TIMER_EVENT ('TimerEvent')  | The trigger is received from Timer Event on the digitizer. This value is valid on only the PXIe-5820/5840/5841/5842/5860 and for digital edge Advance Triggers on the PXIe-5644/5645/5646 and PXIe-5663E/5665. |\n| NIRFSA_VAL_DIO_PFI0 ('PFI0')               | The trigger is received on PFI 0 of the DIO Terminal.                                                                                                                                                          |\n| NIRFSA_VAL_DIO_PFI1('PFI1')               | The trigger is received on PFI 1 of the DIO Terminal.                                                                                                                                                          |\n| NIRFSA_VAL_DIO_PFI2 ('PFI2')               | The trigger is received on PFI 2 of the DIO Terminal.                                                                                                                                                          |\n| NIRFSA_VAL_DIO_PFI3 ('PFI3')               | The trigger is received on PFI 3 of the DIO Terminal.                                                                                                                                                          |\n| NIRFSA_VAL_DIO_PFI4 ('PFI4')               | The trigger is received on PFI 4 of the DIO Terminal.                                                                                                                                                          |\n| NIRFSA_VAL_DIO_PFI5 ('PFI5')               | The trigger is received on PFI 5 of the DIO Terminal.                                                                                                                                                          |\n| NIRFSA_VAL_DIO_PFI6 ('PFI6')               | The trigger is received on PFI 6 of the DIO Terminal.                                                                                                                                                          |\n| NIRFSA_VAL_DIO_PFI7 ('PFI7')               | The trigger is received on PFI 7 of the DIO Terminal.                                                                                                                                                          |"
                 },
+                'grpc_enum': 'DigitalEdgeTriggerSource',
                 'grpc_name': 'source_raw',
                 'name': 'source',
                 'type': 'ViConstString',
@@ -506,8 +508,9 @@ functions = {
             {
                 'direction': 'in',
                 'documentation': {
-                    'description': "Specifies the source of the digital edge for the Start Trigger.\n\n| Value                                           | Description                                                                                                                                                                                                               |\n|:-------------------------------------------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|\n| NIRFSA_VAL_PFI0 ('PFI0')               | The trigger is received on PFI 0. For the PXIe-5841 with PXIe-5655, the trigger is received on the PXIe-5841 PFI 0.                                                                                            |\n| NIRFSA_VAL_PFI1 ('PFI1')               | The trigger is received on PFI 1.                                                                                                                                                                              |\n| NIRFSA_VAL_PXI_TRIG0 ('PXI_Trig0')     | The trigger is received on PXI trigger line 0.                                                                                                                                                                 |\n| NIRFSA_VAL_PXI_TRIG1 ('PXI_Trig1')     | The trigger is received on PXI trigger line 1.                                                                                                                                                                 |\n| NIRFSA_VAL_PXI_TRIG2 ('PXI_Trig2')     | The trigger is received on PXI trigger line 2.                                                                                                                                                                 |\n| NIRFSA_VAL_PXI_TRIG3 ('PXI_Trig3')     | The trigger is received on PXI trigger line 3.                                                                                                                                                                 |\n| NIRFSA_VAL_PXI_TRIG4 ('PXI_Trig4')     | The trigger is received on PXI trigger line 4.                                                                                                                                                                 |\n| NIRFSA_VAL_PXI_TRIG5 ('PXI_Trig5')     | The trigger is received on PXI trigger line 5.                                                                                                                                                                 |\n| NIRFSA_VAL_PXI_TRIG6 ('PXI_Trig6')     | The trigger is received on PXI trigger line 6.                                                                                                                                                                 |\n| NIRFSA_VAL_PXI_TRIG7 ('PXI_Trig7')     | The trigger is received on PXI trigger line 7.                                                                                                                                                                 |\n| NIRFSA_VAL_PXI_STAR ('PXI_STAR')       | The trigger is received on the PXI star trigger line. This value is not supported for PXIe-5644/5645/5646 devices.                                                                                             |\n| NIRFSA_VAL_PXIE_DSTARB_STR ('PXIE_DSTARB') | The trigger is received on the PXIe DStar B trigger line. This value is valid on only the PXIe-5820/5830/5831/5832/5840/5841/5842/5860.                                                                        |\n| NIRFSA_VAL_TIMER_EVENT_STR ('TimerEvent')  | The trigger is received from Timer Event on the digitizer. This value is valid on only the PXIe-5820/5840/5841/5842/5860 and for digital edge Advance Triggers on the PXIe-5644/5645/5646 and PXIe-5663E/5665. |\n| NIRFSA_VAL_DIO_PFI0 ('PFI1')               | The trigger is received on PFI 0 of the DIO Terminal.                                                                                                                                                          |\n| NIRFSA_VAL_DIO_PFI1('PFI2')               | The trigger is received on PFI 1 of the DIO Terminal.                                                                                                                                                          |\n| NIRFSA_VAL_DIO_PFI2 ('PFI3')               | The trigger is received on PFI 2 of the DIO Terminal.                                                                                                                                                          |\n| NIRFSA_VAL_DIO_PFI3 ('PFI4')               | The trigger is received on PFI 3 of the DIO Terminal.                                                                                                                                                          |\n| NIRFSA_VAL_DIO_PFI4 ('PFI5')               | The trigger is received on PFI 4 of the DIO Terminal.                                                                                                                                                          |\n| NIRFSA_VAL_DIO_PFI5 ('PFI6')               | The trigger is received on PFI 5 of the DIO Terminal.                                                                                                                                                          |\n| NIRFSA_VAL_DIO_PFI6 ('PFI7')               | The trigger is received on PFI 6 of the DIO Terminal.                                                                                                                                                          |\n| NIRFSA_VAL_DIO_PFI7 ('PFI8')               | The trigger is received on PFI 7 of the DIO Terminal.                                                                                                                                                          |"
+                    'description': "Specifies the source of the digital edge for the Start Trigger.\n\n| Value                                           | Description                                                                                                                                                                                                               |\n|:-------------------------------------------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|\n| NIRFSA_VAL_PFI0 ('PFI0')               | The trigger is received on PFI 0. For the PXIe-5841 with PXIe-5655, the trigger is received on the PXIe-5841 PFI 0.                                                                                            |\n| NIRFSA_VAL_PFI1 ('PFI1')               | The trigger is received on PFI 1.                                                                                                                                                                              |\n| NIRFSA_VAL_PXI_TRIG0 ('PXI_Trig0')     | The trigger is received on PXI trigger line 0.                                                                                                                                                                 |\n| NIRFSA_VAL_PXI_TRIG1 ('PXI_Trig1')     | The trigger is received on PXI trigger line 1.                                                                                                                                                                 |\n| NIRFSA_VAL_PXI_TRIG2 ('PXI_Trig2')     | The trigger is received on PXI trigger line 2.                                                                                                                                                                 |\n| NIRFSA_VAL_PXI_TRIG3 ('PXI_Trig3')     | The trigger is received on PXI trigger line 3.                                                                                                                                                                 |\n| NIRFSA_VAL_PXI_TRIG4 ('PXI_Trig4')     | The trigger is received on PXI trigger line 4.                                                                                                                                                                 |\n| NIRFSA_VAL_PXI_TRIG5 ('PXI_Trig5')     | The trigger is received on PXI trigger line 5.                                                                                                                                                                 |\n| NIRFSA_VAL_PXI_TRIG6 ('PXI_Trig6')     | The trigger is received on PXI trigger line 6.                                                                                                                                                                 |\n| NIRFSA_VAL_PXI_TRIG7 ('PXI_Trig7')     | The trigger is received on PXI trigger line 7.                                                                                                                                                                 |\n| NIRFSA_VAL_PXI_STAR ('PXI_STAR')       | The trigger is received on the PXI star trigger line. This value is not supported for PXIe-5644/5645/5646 devices.                                                                                             |\n| NIRFSA_VAL_PXIE_DSTARB ('PXIE_DSTARB') | The trigger is received on the PXIe DStar B trigger line. This value is valid on only the PXIe-5820/5830/5831/5832/5840/5841/5842/5860.                                                                        |\n| NIRFSA_VAL_TIMER_EVENT ('TimerEvent')  | The trigger is received from Timer Event on the digitizer. This value is valid on only the PXIe-5820/5840/5841/5842/5860 and for digital edge Advance Triggers on the PXIe-5644/5645/5646 and PXIe-5663E/5665. |\n| NIRFSA_VAL_DIO_PFI0 ('PFI1')               | The trigger is received on PFI 0 of the DIO Terminal.                                                                                                                                                          |\n| NIRFSA_VAL_DIO_PFI1('PFI2')               | The trigger is received on PFI 1 of the DIO Terminal.                                                                                                                                                          |\n| NIRFSA_VAL_DIO_PFI2 ('PFI3')               | The trigger is received on PFI 2 of the DIO Terminal.                                                                                                                                                          |\n| NIRFSA_VAL_DIO_PFI3 ('PFI4')               | The trigger is received on PFI 3 of the DIO Terminal.                                                                                                                                                          |\n| NIRFSA_VAL_DIO_PFI4 ('PFI5')               | The trigger is received on PFI 4 of the DIO Terminal.                                                                                                                                                          |\n| NIRFSA_VAL_DIO_PFI5 ('PFI6')               | The trigger is received on PFI 5 of the DIO Terminal.                                                                                                                                                          |\n| NIRFSA_VAL_DIO_PFI6 ('PFI7')               | The trigger is received on PFI 6 of the DIO Terminal.                                                                                                                                                          |\n| NIRFSA_VAL_DIO_PFI7 ('PFI8')               | The trigger is received on PFI 7 of the DIO Terminal.                                                                                                                                                          |"
                 },
+                'grpc_enum': 'DigitalEdgeTriggerSource',
                 'grpc_name': 'source_raw',
                 'name': 'source',
                 'type': 'ViConstString',
@@ -634,6 +637,7 @@ functions = {
                     'description': 'specifies the source of the Reference Clock signal.\n| Clock Source          | Description |\n|-----------------------|-------------|\n| **Onboard Clock (default)** | Uses the onboard Reference Clock as the clock source. <br/>**PXIe-5830/5831/5832**-<br>- PXIe-5830: Connect PXIe-5820 REF IN to PXIe-3621 REF OUT. <br>- PXIe-5831: Connect PXIe-5820 REF IN to PXIe-3622 REF OUT. <br>- PXIe-5832: Connect PXIe-5820 REF IN to PXIe-3623 REF OUT. <br/>**PXIe-5831 with PXIe-5653**-<br>- Connect PXIe-5820 REF IN to PXIe-3622 REF OUT. <br>- Connect PXIe-5653 REF OUT (10 MHz) to PXIe-3622 REF IN. <br/>**PXIe-5832 with PXIe-5653**-<br>- Connect PXIe-5820 REF IN to PXIe-3623 REF OUT. <br>- Connect PXIe-5653 REF OUT (10 MHz) to PXIe-3623 REF IN. <br/>**PXIe-5841 with PXIe-5655**-<br>- Lock to PXIe-5655 onboard clock. Connect REF OUT on PXIe-5655 to PXIe-5841 REF IN. <br/>**PXIe-5842**-<br>- Lock to PXIe-5655 onboard clock. Use cables as shown in the Getting Started Guide. |\n| **RefIn** | Uses the signal at the front panel REF IN connector. <br/>**PXIe-5830/5831/5832**-<br>- PXIe-5830: Connect PXIe-5820 REF IN to PXIe-3621 REF OUT; lock external signal to PXIe-3621 REF IN. <br>- PXIe-5831: Connect PXIe-5820 REF IN to PXIe-3622 REF OUT; lock external signal to PXIe-3622 REF IN. <br>- PXIe-5832: Connect PXIe-5820 REF IN to PXIe-3623 REF OUT; lock external signal to PXIe-3623 REF IN. <br/>**PXIe-5831 with PXIe-5653**-<br>- Connect PXIe-5820 REF IN to PXIe-3622 REF OUT. <br>- Connect PXIe-5653 REF OUT (10 MHz) to PXIe-3622 REF IN. <br>- Lock external signal to PXIe-5653 REF IN. <br/>**PXIe-5832 with PXIe-5653**-<br>- Connect PXIe-5820 REF IN to PXIe-3623 REF OUT. <br>- Connect PXIe-5653 REF OUT (10 MHz) to PXIe-3623 REF IN. <br>- Lock external signal to PXIe-5653 REF IN. <br/>**PXIe-5841 with PXIe-5655**-<br>- Lock to signal at REF IN on PXIe-5655. Connect REF OUT on PXIe-5655 to PXIe-5841 REF IN. <br/>**PXIe-5842**-<br>- Lock to signal at REF IN on PXIe-5655. Use cables as shown in the Getting Started Guide. |\n| **PXI Clock** | Uses the PXI_CLK signal present on the PXI backplane. |\n| **PXI_ClkMaster** | Valid only for PXIe-5831 with PXIe-5653 and PXIe-5832 with PXIe-5653. <br/>**PXIe-5831 with PXIe-5653**-<br>- NI-RFSG configures PXIe-5653 to export Reference Clock. <br>- Configures PXIe-5820 and PXIe-3622 to use PXI_Clk. <br>- Connect PXIe-5653 REF OUT (10 MHz) to PXI chassis REF IN. <br/>**PXIe-5832 with PXIe-5653**-<br>- NI-RFSG configures PXIe-5653 to export Reference Clock. <br>- Configures PXIe-5820 and PXIe-3623 to use PXI_Clk. <br>- Connect PXIe-5653 REF OUT (10 MHz) to PXI chassis REF IN. |'
                 },
                 'enum': 'ReferenceClockSource',
+                'grpc_enum': None,
                 'name': 'clockSource',
                 'type': 'ViConstString',
                 'use_array': False,
@@ -977,7 +981,7 @@ functions = {
     'CreateDeembeddingSparameterTableArray': {
         'codegen_method': 'private',
         'documentation': {
-            'description': '\nCreates an s-parameter de-embedding table for the port from the input data.\n\nIf you only create one table for a port, NI-RFSA automatically selects that table to de-embed the measurement.\n\n**Supported Devices** : PXIe-5830/5831/5832/5840/5841/5842/5860\n\n**Related Topics**\n\n`De-embedding Overview <https://www.ni.com/docs/en-US/bundle/pxie-5840/page/de-embedding-overview.html>`_',
+            'description': 'Creates an S-parameter de-embedding table for the specified port or calibration plane from the input data.\n\nA calibration plane can be specified using the format calplane::<calplane_name>/port::<port_name>.\n\nThe calibration plane is created within the context of the specified port. If a calibration plane name is not provided, NI-RFSA uses the default calibration plane for the specified port.\n\nFor devices that do not have multiple ports, use only the calibration plane portion of the selector, for example calplane::<calplane_name>.\n\nCreating the first de-embedding table for a calibration plane on a port enables that calibration plane by default.\n\nIf only one de-embedding table exists for a port or calibration plane, NI-RFSA automatically selects that table when performing de-embedding.\n\n**Supported Devices**: PXIe-5830/5831/5832/5840/5841/5842/5860\n\nMultiple calibration planes are supported only on PXIe-5840/5841/5842/5860.\n\n**Related Topics**\n\n`De-embedding Overview <https://www.ni.com/docs/en-US/bundle/pxie-5840/page/de-embedding-overview.html>`_\n\n`S-parameters <https://www.ni.com/docs/en-US/bundle/pxie-5840/page/de-embedding-overview.html#GUID-0AD828DE-398A-45C6-ABBA-4208DEB7DE1B__GUID-67A69775-E4DB-4FA2-84FE-C05977ED4184>`_'
         },
         'included_in_proto': True,
         'method_templates': [
@@ -1002,7 +1006,7 @@ functions = {
             {
                 'direction': 'in',
                 'documentation': {
-                    'description': 'Specifies the name of the port. The only valid value for the PXIe-5840/5841/5842/5860 is "" (empty string).',
+                    'description': 'Accepts either a port name or a calibration plane selector. Use calplane::<calplane_name>/port::<port_name> to target a calibration plane for that port. For PXIe-5840/5841/5842/5860 devices, the supported values are an empty string or calplane::<calplane_name>.'
                 },
                 'name': 'port',
                 'type': 'ViConstString',
@@ -1012,7 +1016,7 @@ functions = {
             {
                 'direction': 'in',
                 'documentation': {
-                    'description': 'Specifies the name of the table. The name must be unique for a given port, but not across ports. If you use the same name as an existing table, the table is replaced.',
+                    'description': 'Specifies the name of the de-embedding table. If a table with the same name already exists in the calibration plane for the specified port, the existing table is replaced.'
                 },
                 'name': 'tableName',
                 'type': 'ViConstString',
@@ -1109,7 +1113,7 @@ functions = {
     'CreateDeembeddingSparameterTableS2PFile': {
         'codegen_method': 'public',
         'documentation': {
-            'description': '\nCreates an S-parameter de-embedding table for the port based on the specified S2P file.\n\nIf you only create one table for a port, NI-RFSA automatically selects that table to de-embed the measurement.\n\n**Supported Devices**: PXIe-5830/5831/5832/5840/5841/5842/5860\n\n**Related Topics**\n\n`De-embedding Overview <https://www.ni.com/docs/en-US/bundle/pxie-5840/page/de-embedding-overview.html>`_\n\n`S-parameters <https://www.ni.com/docs/en-US/bundle/pxie-5840/page/de-embedding-overview.html#GUID-0AD828DE-398A-45C6-ABBA-4208DEB7DE1B__GUID-67A69775-E4DB-4FA2-84FE-C05977ED4184>`_',
+            'description': 'Creates an S-parameter de-embedding table for the specified port or calibration plane based on the specified S2P file.\n\nA calibration plane can be specified using the format calplane::<calplane_name>/port::<port_name>.\n\nThe calibration plane is created within the context of the specified port. If a calibration plane name is not provided, NI-RFSA uses the default calibration plane for the specified port.\n\nFor devices that do not have multiple ports, use only the calibration plane portion of the selector, for example calplane::<calplane_name>.\n\nCreating the first de-embedding table for a calibration plane on a port enables that calibration plane by default.\n\nIf only one de-embedding table exists for a port or calibration plane, NI-RFSA automatically selects that table when performing de-embedding.\n\n**Supported Devices**: PXIe-5830/5831/5832/5840/5841/5842/5860\n\nMultiple calibration planes are supported only on PXIe-5840/5841/5842/5860.\n\n**Related Topics**\n\n`De-embedding Overview <https://www.ni.com/docs/en-US/bundle/pxie-5840/page/de-embedding-overview.html>`_\n\n`S-parameters <https://www.ni.com/docs/en-US/bundle/pxie-5840/page/de-embedding-overview.html#GUID-0AD828DE-398A-45C6-ABBA-4208DEB7DE1B__GUID-67A69775-E4DB-4FA2-84FE-C05977ED4184>`_'
         },
         'included_in_proto': True,
         'is_error_handling': False,
@@ -1135,7 +1139,7 @@ functions = {
             {
                 'direction': 'in',
                 'documentation': {
-                    'description': 'Specifies the name of the port. The only valid value for the PXIe-5840/5841/5842/5860 is "" (empty string).',
+                    'description': 'Accepts either a port name or a calibration plane selector. Use calplane::<calplane_name>/port::<port_name> to target a calibration plane for that port. For PXIe-5840/5841/5842/5860 devices, the supported values are an empty string or calplane::<calplane_name>.'
                 },
                 'name': 'port',
                 'type': 'ViConstString',
@@ -1145,7 +1149,7 @@ functions = {
             {
                 'direction': 'in',
                 'documentation': {
-                    'description': 'Specifies the name of the table. The name must be unique for a given port, but not across ports. If you use the same name as an existing table, the table is replaced.',
+                    'description': 'Specifies the name of the de-embedding table. If a table with the same name already exists in the calibration plane for the specified port, the existing table is replaced.'
                 },
                 'name': 'tableName',
                 'type': 'ViConstString',
@@ -1155,7 +1159,7 @@ functions = {
             {
                 'direction': 'in',
                 'documentation': {
-                    'description': 'Specifies the path to the S2P file that contains de-embedding information for the specified port.',
+                    'description': 'Specifies the path to the S2P file that contains de-embedding information for the specified port or calibration plane.'
                 },
                 'name': 's2pFilePath',
                 'type': 'ViConstString',
@@ -1194,7 +1198,7 @@ functions = {
     'DeleteAllDeembeddingTables': {
         'codegen_method': 'public',
         'documentation': {
-            'description': '\nDeletes all configured de-embedding tables for the session.\n\n**Supported Devices**: PXIe-5830/5831/5832/5840/5841/5842/5860',
+            'description': 'Deletes all de-embedding tables configured for the current session.\n\n**Supported Devices**: PXIe-5830/5831/5832/5840/5841/5842/5860'
         },
         'included_in_proto': True,
         'is_error_handling': False,
@@ -1224,7 +1228,7 @@ functions = {
     'DeleteDeembeddingTable': {
         'codegen_method': 'public',
         'documentation': {
-            'description': '\nDeletes the selected de-embedding table for a given port.\n\n**Supported Devices**: PXIe-5830/5831/5832/5840/5841/5842/5860',
+            'description': 'Deletes the selected de-embedding table for the specified port or calibration plane.\n\n**Supported Devices**: PXIe-5830/5831/5832/5840/5841/5842/5860\n\nMultiple calibration planes are supported only on PXIe-5840/5841/5842/5860.'
         },
         'included_in_proto': True,
         'is_error_handling': False,
@@ -1250,7 +1254,7 @@ functions = {
             {
                 'direction': 'in',
                 'documentation': {
-                    'description': 'Specifies the name of the port. The only valid value for the PXIe-5840/5841/5842/5860 is "" (empty string).',
+                    'description': 'Accepts either a port name or a calibration plane selector. Use calplane::<calplane_name>/port::<port_name> to target a calibration plane for that port. For PXIe-5840/5841/5842/5860 devices, the supported values are an empty string or calplane::<calplane_name>.'
                 },
                 'name': 'port',
                 'type': 'ViConstString',
@@ -1260,7 +1264,7 @@ functions = {
             {
                 'direction': 'in',
                 'documentation': {
-                    'description': 'Specifies the name of the table.',
+                    'description': 'Specifies the name of the de-embedding table.'
                 },
                 'name': 'tableName',
                 'type': 'ViConstString',
@@ -1294,6 +1298,46 @@ functions = {
                 },
                 'name': 'vi',
                 'type': 'ViSession',
+                'use_array': False,
+                'use_in_python_api': True
+            }
+        ],
+        'returns': 'ViStatus',
+        'use_session_lock': True
+    },
+    'DisableCalibrationPlane': {
+        'codegen_method': 'public',
+        'documentation': {
+            'description': 'Disables the calibration plane for the specified channel for de-embedding.\n\n**Supported Devices**: PXIe-5830/5831/5832/5840/5841/5842/5860'
+        },
+        'included_in_proto': True,
+        'is_error_handling': False,
+        'method_templates': [
+            {
+                'documentation_filename': 'default_method',
+                'library_interpreter_filename': 'default_method',
+                'method_python_name_suffix': '',
+                'session_filename': 'default_method'
+            }
+        ],
+        'parameters': [
+            {
+                'direction': 'in',
+                'documentation': {
+                    'description': 'Identifies your instrument session. NIRFSA_ATTR_VI is obtained from the nirfsa_Init or nirfsa_InitWithOptions function.'
+                },
+                'name': 'vi',
+                'type': 'ViSession',
+                'use_array': False,
+                'use_in_python_api': True
+            },
+            {
+                'direction': 'in',
+                'documentation': {
+                    'description': 'Specifies the selector identifying the calibration plane and port.'
+                },
+                'name': 'channelName',
+                'type': 'ViConstString',
                 'use_array': False,
                 'use_in_python_api': True
             }
@@ -1361,6 +1405,46 @@ functions = {
         'returns': 'ViStatus',
         'use_session_lock': True
     },
+    'EnableCalibrationPlane': {
+        'codegen_method': 'public',
+        'documentation': {
+            'description': 'Enables the calibration plane for the specified channel for de-embedding.\n\n**Supported Devices**: PXIe-5830/5831/5832/5840/5841/5842/5860'
+        },
+        'included_in_proto': True,
+        'is_error_handling': False,
+        'method_templates': [
+            {
+                'documentation_filename': 'default_method',
+                'library_interpreter_filename': 'default_method',
+                'method_python_name_suffix': '',
+                'session_filename': 'default_method'
+            }
+        ],
+        'parameters': [
+            {
+                'direction': 'in',
+                'documentation': {
+                    'description': 'Identifies your instrument session. NIRFSA_ATTR_VI is obtained from the nirfsa_Init or nirfsa_InitWithOptions function.'
+                },
+                'name': 'vi',
+                'type': 'ViSession',
+                'use_array': False,
+                'use_in_python_api': True
+            },
+            {
+                'direction': 'in',
+                'documentation': {
+                    'description': 'Specifies the selector identifying the calibration plane and port.'
+                },
+                'name': 'channelName',
+                'type': 'ViConstString',
+                'use_array': False,
+                'use_in_python_api': True
+            }
+        ],
+        'returns': 'ViStatus',
+        'use_session_lock': True
+    },
     'EnableSessionAccess': {
         'codegen_method': 'public',
         'documentation': {
@@ -1400,62 +1484,6 @@ functions = {
         ],
         'returns': 'ViStatus',
         'use_session_lock': True
-    },
-    'ErrorMessage': {
-        'codegen_method': 'public',
-        'documentation': {
-            'description': 'Converts an error code returned by an NI-RFSA function into a user-readable string.\n\n**Supported Devices**: PXI-5600, PXIe-5601/5603/5605/5606 (external digitizer mode), PXIe-5644/5645/5646, PXI-5661, PXIe-5663/5663E/5665/5667/5668, PXIe-5693/5694/5698, PXIe-5820/5840'
-        },
-        'included_in_proto': True,
-        'is_error_handling': True,
-        'method_templates': [
-            {
-                'documentation_filename': 'default_method',
-                'library_interpreter_filename': 'default_method',
-                'method_python_name_suffix': '',
-                'session_filename': 'default_method'
-            }
-        ],
-        'parameters': [
-            {
-                'direction': 'in',
-                'documentation': {
-                    'description': 'The ViSession handle that you obtain from nirfsa_Init or nirfsa_InitWithOptions. The handle identifies a particular instrument session.\n\nYou can pass VI_NULL for this parameter. Passing VI_NULL is useful when nirfsa_Init or nirfsa_InitWithOptions fails.'
-                },
-                'name': 'vi',
-                'type': 'ViSession',
-                'use_array': False,
-                'use_in_python_api': True
-            },
-            {
-                'direction': 'in',
-                'documentation': {
-                    'description': 'Passes the **errorCode** parameter that is returned from any NI-RFSA function.'
-                },
-                'grpc_name': 'status_code',
-                'name': 'statusCode',
-                'python_name': 'error_code',
-                'type': 'ViStatus',
-                'use_array': False,
-                'use_in_python_api': True
-            },
-            {
-                'direction': 'out',
-                'documentation': {
-                    'description': 'Returns the user-readable message string that corresponds to the error code you specify.\n\nYou must pass a ViChar array with 1024 bytes or more to this parameter. Only the first 1024 bytes of the array are used.'
-                },
-                'name': 'errorMessage',
-                'size': {
-                    'mechanism': 'fixed',
-                    'value': 256
-                },
-                'type': 'ViChar[]',
-                'use_array': False,
-                'use_in_python_api': True
-            }
-        ],
-        'returns': 'ViStatus',
-        'use_session_lock': False
     },
     'FancyCreateDeembeddingSparameterTableArray': {
         'codegen_method': 'python-only',
@@ -1710,7 +1738,11 @@ functions = {
                     'description': 'Contains the absolute and relative timestamps for the operation, the time interval (dt), and the actual number of samples read. Each element of this array corresponds to a record.\n\nThe following list provides more information about each of these properties:\n\n- **absolute timestamp** Returns the timestamp, in seconds, of the first fetched sample that is comparable between records and acquisitions.\n\n----\n\nThe value of the absolute timestamp returned is always 0 for the PXIe-5644/5645/5646, PXIe-5668, and PXIe-5820/5840/5841/5842/5860.\n\n----\n\n- **relative timestamp** Returns a timestamp that corresponds to the difference, in seconds, between the first sample returned and the Reference Trigger location. The timestamp is zero if the Reference Trigger has not occurred.\n\n----\n\nThe value of the relative timestamp returned is always 0 for the PXIe-5644/5645/5646.\n\n----\n\n- **dt** Returns the time interval between data points in the acquired signal. The I/Q data sample rate is the reciprocal of this value.\n- **actual samples read** Returns an integer representing the number of samples in the waveform.The actual number of samples for each record can vary if the NIRFSA ATTR NUMBER OF SAMPLES attribute changes per step during RF list mode.\n- **offset** Returns the offset to scale data, (*b*), in *mx* + *b* form.\n- **gain** Returns the gain to scale data, (*m*), in *mx* + *b* form.'
                 },
                 'name': 'wfmInfo',
-                'type': 'niRFSA_wfmInfo',
+                'size': {
+                    'mechanism': 'passed-in',
+                    'value': 'numberOfRecords'
+                },
+                'type': 'niRFSA_wfmInfo[]',
                 'use_array': False,
                 'use_in_python_api': True
             }
@@ -1826,7 +1858,11 @@ functions = {
                     'description': 'Contains the absolute and relative timestamps for the operation, the time interval (dt), and the actual number of samples read. Each element of this array corresponds to a record.\n\nThe following list provides more information about each of these properties:\n\n- **absolute timestamp** Returns the timestamp, in seconds, of the first fetched sample that is comparable between records and acquisitions.\n\n----\n\nThe value of the absolute timestamp returned is always 0 for the PXIe-5644/5645/5646, PXIe-5668, and PXIe-5820/5840/5841/5842/5860.\n\n----\n\n- **relative timestamp** Returns a timestamp that corresponds to the difference, in seconds, between the first sample returned and the Reference Trigger location. The timestamp is zero if the Reference Trigger has not occurred.\n\n----\n\nThe value of the relative timestamp returned is always 0 for the PXIe-5644/5645/5646.\n\n----\n\n- **dt** Returns the time interval between data points in the acquired signal. The I/Q data sample rate is the reciprocal of this value.\n- **actual samples read** Returns an integer representing the number of samples in the waveform.The actual number of samples for each record can vary if the NIRFSA ATTR NUMBER OF SAMPLES attribute changes per step during RF list mode.\n- **offset** Returns the offset to scale data, (*b*), in *mx* + *b* form.\n- **gain** Returns the gain to scale data, (*m*), in *mx* + *b* form.'
                 },
                 'name': 'wfmInfo',
-                'type': 'niRFSA_wfmInfo',
+                'size': {
+                    'mechanism': 'passed-in',
+                    'value': 'numberOfRecords'
+                },
+                'type': 'niRFSA_wfmInfo[]',
                 'use_array': False,
                 'use_in_python_api': True
             }
@@ -1942,7 +1978,11 @@ functions = {
                     'description': 'Contains the absolute and relative timestamps for the operation, the time interval (dt), and the actual number of samples read. Each element of this array corresponds to a record.\n\nThe following list provides more information about each of these properties:\n\n- **absolute timestamp** Returns the timestamp, in seconds, of the first fetched sample that is comparable between records and acquisitions.\n\n----\n\nThe value of the absolute timestamp returned is always 0 for the PXIe-5644/5645/5646, PXIe-5668, and PXIe-5820/5830/5831/5832/5840/5841/5842/5860.\n\n----\n\n- **relative timestamp** Returns a timestamp that corresponds to the difference, in seconds, between the first sample returned and the Reference Trigger location. The timestamp is zero if the Reference Trigger has not occurred.\n\n----\n\nThe value of the relative timestamp returned is always 0 for the PXIe-5644/5645/5646.\n\n----\n\n- **dt** Returns the time interval between data points in the acquired signal. The I/Q data sample rate is the reciprocal of this value.\n- **actual samples read** Returns an integer representing the number of samples in the waveform.The actual number of samples for each record can vary if the NIRFSA ATTR NUMBER OF SAMPLES attribute changes per step during RF list mode.\n- **offset** Returns the offset to scale data, (*b*), in *mx* + *b* form.\n- **gain** Returns the gain to scale data, (*m*), in *mx* + *b* form.'
                 },
                 'name': 'wfmInfo',
-                'type': 'niRFSA_wfmInfo',
+                'size': {
+                    'mechanism': 'passed-in',
+                    'value': 'numberOfRecords'
+                },
+                'type': 'niRFSA_wfmInfo[]',
                 'use_array': False,
                 'use_in_python_api': True
             }
@@ -2844,8 +2884,7 @@ functions = {
     'GetDeembeddingSparameters': {
         'codegen_method': 'private',
         'documentation': {
-            'description': '\nReturns the S-parameters used for de-embedding a measurement on the selected port.\n\nThis includes interpolation of the parameters based on the configured carrier frequency. This function returns an empty array if no de-embedding is done.\n\nIf you want to call this function just to get the required buffer size, you can pass 0 for **S-parameter Size** and VI_NULL for the **S-parameters** buffer.\n\n**Supported Devices** : PXIe-5830/5831/5832/5840/5841/5842/5860',
-            'note': 'The port orientation for the returned S-parameters is normalized to NIRFSA_VAL_PORT1_TOWARDS_DUT.'
+            'description': 'Returns the S-parameters used for de-embedding on the selected port.\n\nThis includes interpolation of the parameters based on the configured carrier frequency. This function returns an empty array if no de-embedding is done.\n\nIf you want to call this function just to get the required buffer size, you can pass 0 for **S-parameter Size** and VI_NULL for the **S-parameters** buffer.\n\n----\n\nThe port orientation for the returned S-parameters is normalized to NIRFSA_VAL_PORT2_TOWARDS_DUT.\n\n----\n\n**Supported Devices**: PXIe-5830/5831/5832/5840/5841/5842/5860'
         },
         'included_in_proto': True,
         'method_templates': [
@@ -2876,6 +2915,11 @@ functions = {
                 },
                 'name': 'sparameters',
                 'numpy': True,
+                'size': {
+                    'mechanism': 'ivi-dance-with-a-twist',
+                    'value': 'sparametersArraySize',
+                    'value_twist': 'numberOfSparameters'
+                },
                 'type': 'NIComplexNumber[]',
                 'use_array': False,
                 'use_in_python_api': True
@@ -2917,7 +2961,7 @@ functions = {
         'documentation': {
             'description': '\nReturns the number of S-parameter ports.'
         },
-        'included_in_proto': True,
+        'included_in_proto': False,
         'method_templates': [
             {
                 'documentation_filename': 'default_method',
@@ -3346,6 +3390,7 @@ functions = {
                     'description': 'Specifies the self-calibration step to query for the last successful self-calibration date and time data.'
                 },
                 'enum': 'SelfCalibrationStep',
+                'grpc_enum': None,
                 'name': 'selfCalibrationStep',
                 'type': 'ViInt64'
             },
@@ -3514,6 +3559,7 @@ functions = {
                     ]
                 },
                 'enum': 'SelfCalibrationStep',
+                'grpc_enum': None,
                 'grpc_name': 'self_calibration_step',
                 'name': 'selfCalibrationStep',
                 'type': 'ViInt64',
@@ -3654,6 +3700,7 @@ functions = {
                     ]
                 },
                 'enum': 'SelfCalibrationStep',
+                'grpc_enum': None,
                 'grpc_name': 'self_calibration_step',
                 'name': 'selfCalibrationStep',
                 'type': 'ViInt64',
@@ -4006,6 +4053,7 @@ functions = {
                     ]
                 },
                 'enum': 'SelfCalSteps',
+                'grpc_enum': None,
                 'name': 'validSteps',
                 'type': 'ViInt64',
                 'type_in_documentation': 'Bitwise combination of enums.SelfCalSteps flags',
@@ -4069,7 +4117,7 @@ functions = {
         'documentation': {
             'description': 'Obtains a multithread lock on the instrument session.\n\nBefore doing so, this function waits until all other execution threads have released their locks on the instrument session.\n\nOther threads might have obtained a lock on this session in the following ways:\n\n- Your application already called this function.\n- A call to NI-RFSA locked the session.\n\nAfter the call to this function returns successfully, no other threads can access the instrument session until you call the nirfsa_UnlockSession function. Use the nirfsa_LockSession function and the nirfsa_UnlockSession function around a sequence of calls to NI-RFSA functions if you require that the NI-RFSA device retain its settings through the end of the sequence.\n\nYou can safely make nested calls to the nirfsa_LockSession function within the same thread. To completely unlock the session, balance each call to the nirfsa_LockSession function with a call to the nirfsa_UnlockSession function. If, however, you use **NIRFSA_ATTR_CALLER_HAS_LOCK** in all calls to the nirfsa_LockSession function and the nirfsa_UnlockSession function within a function, the IVI Library locks the session only once within the function regardless of the number of calls you make to the nirfsa_LockSession function. Locking the session only once allows you to call the nirfsa_UnlockSession function just once at the end of the function.\n\n**Supported Devices**: PXI-5600, PXIe-5601/5603/5605/5606 (external digitizer mode), PXIe-5644/5645/5646, PXI-5661, PXIe-5663/5663E/5665/5667/5668, PXIe-5693/5694/5698'
         },
-        'included_in_proto': True,
+        'included_in_proto': False,
         'method_templates': [
             {
                 'documentation_filename': 'lock',
@@ -4199,8 +4247,8 @@ functions = {
                 'numpy': True,
                 'python_name': 'iq_data_array',
                 'size': {
-                    'mechanism': 'fixed',
-                    'value': 1
+                    'mechanism': 'passed-in',
+                    'value': 'dataArraySize'
                 },
                 'type': 'NIComplexNumber[]',
                 'use_in_python_api': True
@@ -4476,8 +4524,8 @@ functions = {
                 'numpy': True,
                 'python_name': 'power_spectrum_data_array',
                 'size': {
-                    'mechanism': 'fixed',
-                    'value': 1
+                    'mechanism': 'passed-in',
+                    'value': 'dataArraySize'
                 },
                 'type': 'ViReal32[]',
                 'use_in_python_api': True
@@ -4574,8 +4622,8 @@ functions = {
                 'numpy': True,
                 'python_name': 'power_spectrum_data_array',
                 'size': {
-                    'mechanism': 'fixed',
-                    'value': 1
+                    'mechanism': 'passed-in',
+                    'value': 'dataArraySize'
                 },
                 'type': 'ViReal64[]',
                 'use_in_python_api': True
@@ -4779,6 +4827,7 @@ functions = {
                     'description': 'Specifies which calibration steps to skip as part of the self-calibration process. A value of 0 specifies all supported calibration steps are performed.\n\n----\n\nTo omit two or more calibration steps, specify a bitwise-OR combination of the following constants. For example, if you wanted to omit NIRFSA_VAL_SELF_CAL_AMPLITUDE_ACCURACY and NIRFSA_VAL_SELF_CAL_LO_SELF_CAL, you would pass the following string to the nirfsa_SelfCalibrate function: NIRFSA_VAL_SELF_CAL_AMPLITUDE_ACCURACY | NIRFSA_VAL_SELF_CAL_LO_SELF_CAL\n\n----\n\n| Value                                          |  Description                                                                                                                                                                                                                     |\n|:------------------------------------------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|\n| NIRFSA_VAL_RESET_WITH_OPTIONS_NONE             | No step is omitted during self-calibration.                                                                                                                                                                           |\n| NIRFSA_VAL_SELF_CAL_PRESELECTOR_ALIGNMENT | Not used by this function.                                                                                                                                                                                            |\n| NIRFSA_VAL_SELF_CAL_GAIN_REFERENCE        | Not used by this function.                                                                                                                                                                                            |\n| NIRFSA_VAL_SELF_CAL_IF_FLATNESS           | Not used by this function.                                                                                                                                                                                            |\n| NIRFSA_VAL_SELF_CAL_DIGITIZER_SELF_CAL    | Not used by this function.                                                                                                                                                                                            |\n| NIRFSA_VAL_SELF_CAL_LO_SELF_CAL           | Omits the Local Oscillator (LO) Self Cal step. If you omit this step and the nirfsa_IsSelfCalValid function indicates the calibration data for this step is invalid, the LO phase-locked loop (PLL) may fail to lock. |\n| NIRFSA_VAL_SELF_CAL_AMPLITUDE_ACCURACY    | Omits the Amplitude Accuracy step. If you omit this step, the absolute accuracy of the device is not adjusted.                                                                                                        |\n| NIRFSA_VAL_SELF_CAL_RESIDUAL_LO_POWER     | Omits the Residual LO Power step. If you omit this step, the Residual LO Power performance is not adjusted.                                                                                                           |\n|NIRFSA_VAL_SELF_CAL_IMAGE_SUPPRESSION      | Omits the Image Suppression step. If you omit this step, the Residual Sideband Image Performance is not adjusted.                                                                                                     |\n| NIRFSA_VAL_SELF_CAL_SYNTHESIZER_ALIGNMENT | Omits the Synthesizer Alignment step. If you omit this step, the LO PLL is not adjusted. This step is not valid for the PXIe-5820.                                                                                    |\n| NIRFSA_VAL_SELF_CAL_DC_OFFSET             | Omits the DC Offset step. This step applies only to the PXIe-5820.                                                                                                                                                    |'
                 },
                 'enum': 'SelfCalibrateRangeStepsToOmit',
+                'grpc_enum': None,
                 'name': 'stepsToOmit',
                 'type': 'ViInt64',
                 'type_in_documentation': 'Bitwise combination of enums.SelfCalibrateRangeStepsToOmit flags',
@@ -4883,6 +4932,7 @@ functions = {
                     ]
                 },
                 'enum': 'SoftwareTriggerType',
+                'grpc_enum': None,
                 'name': 'trigger',
                 'type': 'ViInt32',
                 'use_array': False,
@@ -5137,7 +5187,7 @@ functions = {
                 'documentation': {
                     'description': 'Pass the value to which you want to set the attribute.\n\n----\n\nSome of the values might not be valid depending on the current state of the instrument session.\n\n----'
                 },
-                'grpc_enum': 'NiRFSAReal64AttributeValues',
+                'grpc_name': 'value_raw',
                 'name': 'value',
                 'type': 'ViReal64',
                 'use_array': False,
@@ -5273,7 +5323,7 @@ functions = {
         'documentation': {
             'description': 'Releases a lock obtained on an NI-RFSA device session by calling the nirfsa_LockSession function.\n\nRefer to the nirfsa_LockSession function for additional information on session locks.\n\n**Supported Devices**: PXI-5600, PXIe-5601/5603/5605/5606 (external digitizer mode), PXIe-5644/5645/5646, PXI-5661, PXIe-5663/5663E/5665/5667/5668, PXIe-5693/5694/5698'
         },
-        'included_in_proto': True,
+        'included_in_proto': False,
         'method_templates': [
             {
                 'documentation_filename': 'unlock',
@@ -5330,6 +5380,63 @@ functions = {
             }
         ],
         'python_name': '_close',
+        'returns': 'ViStatus',
+        'use_session_lock': False
+    },
+    'error_message': {
+        'codegen_method': 'public',
+        'documentation': {
+            'description': 'Converts an error code returned by an NI-RFSA function into a user-readable string.\n\n**Supported Devices**: PXI-5600, PXIe-5601/5603/5605/5606 (external digitizer mode), PXIe-5644/5645/5646, PXI-5661, PXIe-5663/5663E/5665/5667/5668, PXIe-5693/5694/5698, PXIe-5820/5840'
+        },
+        'grpc_name': 'ErrorMessage',
+        'included_in_proto': True,
+        'is_error_handling': True,
+        'method_templates': [
+            {
+                'documentation_filename': 'default_method',
+                'library_interpreter_filename': 'default_method',
+                'method_python_name_suffix': '',
+                'session_filename': 'default_method'
+            }
+        ],
+        'parameters': [
+            {
+                'direction': 'in',
+                'documentation': {
+                    'description': 'The ViSession handle that you obtain from nirfsa_Init or nirfsa_InitWithOptions. The handle identifies a particular instrument session.\n\nYou can pass VI_NULL for this parameter. Passing VI_NULL is useful when nirfsa_Init or nirfsa_InitWithOptions fails.'
+                },
+                'name': 'vi',
+                'type': 'ViSession',
+                'use_array': False,
+                'use_in_python_api': True
+            },
+            {
+                'direction': 'in',
+                'documentation': {
+                    'description': 'Passes the **errorCode** parameter that is returned from any NI-RFSA function.'
+                },
+                'grpc_name': 'status_code',
+                'name': 'statusCode',
+                'python_name': 'error_code',
+                'type': 'ViStatus',
+                'use_array': False,
+                'use_in_python_api': True
+            },
+            {
+                'direction': 'out',
+                'documentation': {
+                    'description': 'Returns the user-readable message string that corresponds to the error code you specify.\n\nYou must pass a ViChar array with 1024 bytes or more to this parameter. Only the first 1024 bytes of the array are used.'
+                },
+                'name': 'errorMessage',
+                'size': {
+                    'mechanism': 'fixed',
+                    'value': 256
+                },
+                'type': 'ViChar[]',
+                'use_array': False,
+                'use_in_python_api': True
+            }
+        ],
         'returns': 'ViStatus',
         'use_session_lock': False
     },
