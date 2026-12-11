@@ -170,7 +170,7 @@ ArmReferenceTriggerType
 
 
 
-        The Arm Reference Trigger is not asserted until a software trigger occurs. You can assert the software trigger by calling the :py:meth:`nirfsa.Session.send_software_edge_trigger` method and selecting :py:data:`~nirfsa.SoftwareTriggerType.ARM_REF` as the **trigger** parameter.
+        The Arm Reference Trigger is not asserted until a software trigger occurs. You can assert the software trigger by calling the :py:meth:`nirfsa.Session.send_software_edge_trigger` method and selecting :py:data:`~nirfsa.NIRFSA_VAL_ARM_REF_TRIGGER` as the **trigger** parameter.
 
         
 
@@ -375,7 +375,7 @@ DeembeddingType
 
 
 
-        De-embeds the measurement using only the gain term.
+        De-embeds the measurement using only the gain term at center frequency.
 
         
 
@@ -395,7 +395,7 @@ DeembeddingType
 
 
 
-        De-embeds the measurement using wideband amplitude flatness correction.
+        De-embeds the measurement using the gain term across the instantaneous bandwidth of the device.
 
         
 
@@ -1576,6 +1576,16 @@ LoSource
 
 .. py:class:: LoSource
 
+    .. py:attribute:: LoSource.NONE
+
+
+
+        Specifies that no LO source is required to downconvert the RF input signal.
+
+        
+
+
+
     .. py:attribute:: LoSource.ONBOARD
 
 
@@ -2181,16 +2191,6 @@ ReferenceClockExportedTerminal
 
 
         Export the clock on the CLK OUT terminal on the IF digitizer. This value is not valid for the PXIe-5644/5645/5646 or PXIe-5820/5830/5831/5832/5840/5841.
-
-        
-
-
-
-    .. py:attribute:: ReferenceClockExportedTerminal.IF_COND_REF_OUT
-
-
-
-        Export the clock on the REF OUT terminal on the PXIe-5694. This value is valid only for the PXIe-5667.
 
         
 
@@ -2946,6 +2946,16 @@ Signal
 
 
 
+    .. py:attribute:: Signal.READY_FOR_ADVANCE_EVENT
+
+
+
+        NI-RFSA routes a Ready for Advance Event.
+
+        
+
+
+
     .. py:attribute:: Signal.READY_FOR_REF_EVENT
 
 
@@ -2991,6 +3001,16 @@ Signal
 
 
         NI-RFSA routes a User Defined Signal.
+
+        
+
+
+
+    .. py:attribute:: Signal.ARM_REF_TRIGGER
+
+
+
+        NI-RFSA routes an Arm Reference Trigger.
 
         
 

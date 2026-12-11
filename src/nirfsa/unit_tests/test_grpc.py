@@ -66,7 +66,7 @@ class TestInterleavedIQFetchAndRead:
             wfm_info=[_wfm_info(2), _wfm_info(2)])
         iq_data_arrays = numpy.zeros((2, 2), dtype=complex_dtype)
 
-        infos = getattr(interpreter, method)('0', 0, 2, 2, iq_data_arrays, 10.0)
+        infos = getattr(interpreter, method)('0', 0, 2, iq_data_arrays, 10.0)
 
         assert iq_data_arrays.tolist() == [[1 + 2j, 3 + 4j], [5 + 6j, 7 + 8j]]
         assert len(infos) == 2
@@ -106,3 +106,26 @@ class TestInterleavedIQFetchAndRead:
         assert iq_data_array.tolist() == [1, 2, 3, 4]
         request = interpreter._client.FetchIQSingleRecordComplexI16.call_args.args[0]
         assert request.number_of_samples == 2
+
+
+class TestDeembeddingStaysOnLegacyRpcs:
+    def test_get_deembedding_sparameters(self, interpreter):
+        interpreter._client.GetDeembeddingSparameters.return_value = grpc_types.GetDeembeddingSparametersResponse(
+            status=0,
+            number_of_ports=1,
+            sparameters=[grpc_complex_types.NIComplexNumber(real=1.0, imaginary=2.0)])
+
+        sparameters = interpreter.get_deembedding_sparameters()
+
+        assert sparameters.tolist() == [[1 + 2j]]
+
+    def test_create_deembedding_sparameter_table_array(self, interpreter):
+        interpreter._client.CreateDeembeddingSparameterTableArray.return_value = (
+            grpc_types.CreateDeembeddingSparameterTableArrayResponse(status=0))
+        sparameters = numpy.array([1 + 1j, 2 + 2j, 3 + 3j, 4 + 4j], dtype=numpy.complex128)
+
+        interpreter.create_deembedding_sparameter_table_array(
+            'port', 'table', numpy.array([1.0e9]), sparameters, 2, interpreter_module.enums.SparameterOrientation.PORT1_TOWARDS_DUT)
+
+        request = interpreter._client.CreateDeembeddingSparameterTableArray.call_args.args[0]
+        assert [(c.real, c.imaginary) for c in request.sparameter_table] == [(1.0, 1.0), (2.0, 2.0), (3.0, 3.0), (4.0, 4.0)]

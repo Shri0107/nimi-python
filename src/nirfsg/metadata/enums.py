@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# This file is generated from NI-RFSG API metadata version 26.3.0d9999
+# This file is generated from NI-RFSG API metadata version 27.0.0d9999
 enums = {
     'AllowOutOfSpecificationUserSettings': {
         'values': [
@@ -227,38 +227,31 @@ enums = {
         'values': [
             {
                 'documentation': {
-                    'description': 'De-embedding is not applied to the measurement.'
+                    'description': 'De-embedding is not applied to the generation.'
                 },
                 'name': 'NIRFSG_VAL_DEEMBEDDING_TYPE_NONE',
                 'value': 25000
             },
             {
                 'documentation': {
-                    'description': 'De-embeds the measurement using only the gain term.'
+                    'description': 'De-embeds the generation using only the gain term at center frequency.'
                 },
                 'name': 'NIRFSG_VAL_DEEMBEDDING_TYPE_SCALAR',
                 'value': 25001
             },
             {
                 'documentation': {
-                    'description': 'De-embeds the measurement using the gain term and the reflection term.'
+                    'description': 'De-embeds the generation using the gain term and the reflection term.'
                 },
                 'name': 'NIRFSG_VAL_DEEMBEDDING_TYPE_VECTOR',
                 'value': 25002
             },
             {
                 'documentation': {
-                    'description': 'De-embeds the measurement using wideband amplitude flatness correction.'
+                    'description': 'De-embeds the generation using the gain term across the instantaneous bandwidth of the device.'
                 },
                 'name': 'NIRFSG_VAL_DEEMBEDDING_TYPE_AMPLITUDE_FLATNESS',
                 'value': 25003
-            },
-            {
-                'documentation': {
-                    'description': 'De-embeds the measurement using wideband amplitude and phase flatness correction.'
-                },
-                'name': 'NIRFSG_VAL_DEEMBEDDING_TYPE_AMPLITUDE_AND_PHASE_FLATNESS',
-                'value': 25004
             }
         ]
     },

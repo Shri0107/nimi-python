@@ -89,10 +89,7 @@ class GrpcStubInterpreter(object):
         )
 
     def change_external_calibration_password(self, old_password, new_password):  # noqa: N802
-        self._invoke(
-            self._client.ChangeExternalCalibrationPassword,
-            grpc_types.ChangeExternalCalibrationPasswordRequest(vi=self._vi, old_password=old_password, new_password=new_password),
-        )
+        raise NotImplementedError('change_external_calibration_password is not supported over gRPC')
 
     def check_acquisition_status(self):  # noqa: N802
         response = self._invoke(
@@ -158,7 +155,7 @@ class GrpcStubInterpreter(object):
     def configure_ref_clock(self, clock_source, ref_clock_rate):  # noqa: N802
         self._invoke(
             self._client.ConfigureRefClock,
-            grpc_types.ConfigureRefClockRequest(vi=self._vi, clock_source_raw=clock_source.value, ref_clock_rate=ref_clock_rate),
+            grpc_types.ConfigureRefClockRequest(vi=self._vi, clock_source=clock_source.value, ref_clock_rate=ref_clock_rate),
         )
 
     def configure_software_edge_advance_trigger(self):  # noqa: N802
@@ -226,6 +223,12 @@ class GrpcStubInterpreter(object):
             grpc_types.DisableAdvanceTriggerRequest(vi=self._vi),
         )
 
+    def disable_calibration_plane(self, channel_name):  # noqa: N802
+        self._invoke(
+            self._client.DisableCalibrationPlane,
+            grpc_types.DisableCalibrationPlaneRequest(vi=self._vi, channel_name=channel_name),
+        )
+
     def disable_ref_trigger(self):  # noqa: N802
         self._invoke(
             self._client.DisableRefTrigger,
@@ -236,6 +239,12 @@ class GrpcStubInterpreter(object):
         self._invoke(
             self._client.DisableStartTrigger,
             grpc_types.DisableStartTriggerRequest(vi=self._vi),
+        )
+
+    def enable_calibration_plane(self, channel_name):  # noqa: N802
+        self._invoke(
+            self._client.EnableCalibrationPlane,
+            grpc_types.EnableCalibrationPlaneRequest(vi=self._vi, channel_name=channel_name),
         )
 
     def enable_session_access(self, enable):  # noqa: N802
@@ -255,10 +264,10 @@ class GrpcStubInterpreter(object):
         import numpy
         samples_per_record = (iq_data_arrays.shape[1]) if iq_data_arrays is not None and iq_data_arrays.ndim > 1 else 0
         response = self._invoke(
-            self._client.FetchIQMultiRecordComplexF32,
-            grpc_types.FetchIQMultiRecordComplexF32Request(vi=self._vi, channel_list=channel_list, starting_record=starting_record, number_of_records=number_of_records, number_of_samples=samples_per_record, timeout=timeout),
+            self._client.FetchIQMultiRecordComplexF32InterleavedIQ,
+            grpc_types.FetchIQMultiRecordComplexF32InterleavedIQRequest(vi=self._vi, channel_list=channel_list, starting_record=starting_record, number_of_records=number_of_records, number_of_samples=samples_per_record, timeout=timeout),
         )
-        data_flat = numpy.array([complex(x.real, x.imaginary) for x in response.data], dtype=numpy.complex64)
+        data_flat = numpy.array(response.data, dtype=numpy.float32).view(numpy.complex64)
         for rec in range(number_of_records):
             iq_data_arrays[rec] = data_flat[rec * samples_per_record:(rec + 1) * samples_per_record]
         return [waveform_info.WaveformInfo(absolute_initial_x=r.absolute_initial_x, relative_initial_x=r.relative_initial_x, x_increment=r.x_increment, actual_samples=r.actual_samples, offset=r.offset, gain=r.gain) for r in response.wfm_info]
@@ -267,10 +276,10 @@ class GrpcStubInterpreter(object):
         import numpy
         samples_per_record = (iq_data_arrays.shape[1]) if iq_data_arrays is not None and iq_data_arrays.ndim > 1 else 0
         response = self._invoke(
-            self._client.FetchIQMultiRecordComplexF64,
-            grpc_types.FetchIQMultiRecordComplexF64Request(vi=self._vi, channel_list=channel_list, starting_record=starting_record, number_of_records=number_of_records, number_of_samples=samples_per_record, timeout=timeout),
+            self._client.FetchIQMultiRecordComplexF64InterleavedIQ,
+            grpc_types.FetchIQMultiRecordComplexF64InterleavedIQRequest(vi=self._vi, channel_list=channel_list, starting_record=starting_record, number_of_records=number_of_records, number_of_samples=samples_per_record, timeout=timeout),
         )
-        data_flat = numpy.array([complex(x.real, x.imaginary) for x in response.data], dtype=numpy.complex128)
+        data_flat = numpy.array(response.data, dtype=numpy.float64).view(numpy.complex128)
         for rec in range(number_of_records):
             iq_data_arrays[rec] = data_flat[rec * samples_per_record:(rec + 1) * samples_per_record]
         return [waveform_info.WaveformInfo(absolute_initial_x=r.absolute_initial_x, relative_initial_x=r.relative_initial_x, x_increment=r.x_increment, actual_samples=r.actual_samples, offset=r.offset, gain=r.gain) for r in response.wfm_info]
@@ -290,20 +299,20 @@ class GrpcStubInterpreter(object):
     def fetch_iq_single_record_complex_f32(self, channel_list, record_number, iq_data_array, timeout):  # noqa: N802
         import numpy
         response = self._invoke(
-            self._client.FetchIQSingleRecordComplexF32,
-            grpc_types.FetchIQSingleRecordComplexF32Request(vi=self._vi, channel_list=channel_list, record_number=record_number, number_of_samples=len(iq_data_array), timeout=timeout),
+            self._client.FetchIQSingleRecordComplexF32InterleavedIQ,
+            grpc_types.FetchIQSingleRecordComplexF32InterleavedIQRequest(vi=self._vi, channel_list=channel_list, record_number=record_number, number_of_samples=len(iq_data_array), timeout=timeout),
         )
-        iq_data_array[:] = numpy.array([complex(x.real, x.imaginary) for x in response.data], dtype=numpy.complex64)
+        iq_data_array[:] = numpy.array(response.data, dtype=numpy.float32).view(numpy.complex64)
         r = response.wfm_info
         return waveform_info.WaveformInfo(absolute_initial_x=r.absolute_initial_x, relative_initial_x=r.relative_initial_x, x_increment=r.x_increment, actual_samples=r.actual_samples, offset=r.offset, gain=r.gain)
 
     def fetch_iq_single_record_complex_f64(self, channel_list, record_number, iq_data_array, timeout):  # noqa: N802
         import numpy
         response = self._invoke(
-            self._client.FetchIQSingleRecordComplexF64,
-            grpc_types.FetchIQSingleRecordComplexF64Request(vi=self._vi, channel_list=channel_list, record_number=record_number, number_of_samples=len(iq_data_array), timeout=timeout),
+            self._client.FetchIQSingleRecordComplexF64InterleavedIQ,
+            grpc_types.FetchIQSingleRecordComplexF64InterleavedIQRequest(vi=self._vi, channel_list=channel_list, record_number=record_number, number_of_samples=len(iq_data_array), timeout=timeout),
         )
-        iq_data_array[:] = numpy.array([complex(x.real, x.imaginary) for x in response.data], dtype=numpy.complex128)
+        iq_data_array[:] = numpy.array(response.data, dtype=numpy.float64).view(numpy.complex128)
         r = response.wfm_info
         return waveform_info.WaveformInfo(absolute_initial_x=r.absolute_initial_x, relative_initial_x=r.relative_initial_x, x_increment=r.x_increment, actual_samples=r.actual_samples, offset=r.offset, gain=r.gain)
 
@@ -372,11 +381,7 @@ class GrpcStubInterpreter(object):
         return sparameters
 
     def get_deembedding_table_number_of_ports(self):  # noqa: N802
-        response = self._invoke(
-            self._client.GetDeembeddingTableNumberOfPorts,
-            grpc_types.GetDeembeddingTableNumberOfPortsRequest(vi=self._vi),
-        )
-        return response.number_of_ports
+        raise NotImplementedError('get_deembedding_table_number_of_ports is not supported over gRPC')
 
     def get_error(self):  # noqa: N802
         response = self._invoke(
@@ -464,7 +469,7 @@ class GrpcStubInterpreter(object):
             self._client.IsSelfCalValid,
             grpc_types.IsSelfCalValidRequest(vi=self._vi),
         )
-        return response.self_cal_valid, enums.SelfCalSteps(response.valid_steps_raw)
+        return response.self_cal_valid, enums.SelfCalSteps(response.valid_steps)
 
     def load_configurations_from_file(self, channel_name, file_path):  # noqa: N802
         self._invoke(
@@ -484,10 +489,10 @@ class GrpcStubInterpreter(object):
     def read_iq_single_record_complex_f64(self, channel_list, iq_data_array, timeout):  # noqa: N802
         import numpy
         response = self._invoke(
-            self._client.ReadIQSingleRecordComplexF64,
-            grpc_types.ReadIQSingleRecordComplexF64Request(vi=self._vi, channel_list=channel_list, timeout=timeout, data_array_size=len(iq_data_array)),
+            self._client.ReadIQSingleRecordComplexF64InterleavedIQ,
+            grpc_types.ReadIQSingleRecordComplexF64InterleavedIQRequest(vi=self._vi, channel_list=channel_list, timeout=timeout, data_array_size=len(iq_data_array)),
         )
-        iq_data_array[:] = numpy.array([complex(x.real, x.imaginary) for x in response.data], dtype=numpy.complex128)
+        iq_data_array[:] = numpy.array(response.data, dtype=numpy.float64).view(numpy.complex128)
         r = response.wfm_info
         return waveform_info.WaveformInfo(absolute_initial_x=r.absolute_initial_x, relative_initial_x=r.relative_initial_x, x_increment=r.x_increment, actual_samples=r.actual_samples, offset=r.offset, gain=r.gain)
 
@@ -530,13 +535,13 @@ class GrpcStubInterpreter(object):
     def self_calibrate_range(self, steps_to_omit, minimum_frequency, maximum_frequency, minimum_reference_level, maximum_reference_level):  # noqa: N802
         self._invoke(
             self._client.SelfCalibrateRange,
-            grpc_types.SelfCalibrateRangeRequest(vi=self._vi, steps_to_omit_raw=steps_to_omit.value, min_frequency=minimum_frequency, max_frequency=maximum_frequency, min_reference_level=minimum_reference_level, max_reference_level=maximum_reference_level),
+            grpc_types.SelfCalibrateRangeRequest(vi=self._vi, steps_to_omit=steps_to_omit.value, min_frequency=minimum_frequency, max_frequency=maximum_frequency, min_reference_level=minimum_reference_level, max_reference_level=maximum_reference_level),
         )
 
     def send_software_edge_trigger(self, trigger, trigger_identifier):  # noqa: N802
         self._invoke(
             self._client.SendSoftwareEdgeTrigger,
-            grpc_types.SendSoftwareEdgeTriggerRequest(vi=self._vi, trigger_raw=trigger.value, trigger_identifier=trigger_identifier),
+            grpc_types.SendSoftwareEdgeTriggerRequest(vi=self._vi, trigger=trigger.value, trigger_identifier=trigger_identifier),
         )
 
     def set_attribute_vi_boolean(self, channel_name, attribute_id, value):  # noqa: N802

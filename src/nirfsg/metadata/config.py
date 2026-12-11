@@ -1,14 +1,17 @@
 # -*- coding: utf-8 -*-
-# This file is generated from NI-RFSG API metadata version 26.3.0d9999
+# This file is generated from NI-RFSG API metadata version 27.0.0d9999
 config = {
-    'api_version': '26.3.0d9999',
+    'api_version': '27.0.0d9999',
     'c_function_prefix': 'niRFSG_',
     'close_function': 'close',
-    'context_manager_name': {
-        'abort_function': 'Abort',
-        'initiate_function': 'Initiate',
-        'task': 'generation'
-    },
+    'context_manager_name': [
+        {
+            'abort_function': 'Abort',
+            'initiate_function': 'Initiate',
+            'method_name': 'initiate',
+            'task': 'generation'
+        }
+    ],
     'custom_types': [
     ],
     'driver_name': 'NI-RFSG',

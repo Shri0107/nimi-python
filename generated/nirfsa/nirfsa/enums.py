@@ -75,7 +75,7 @@ class ArmReferenceTriggerType(Enum):
     '''
     SOFTWARE_EDGE = 604
     r'''
-    The Arm Reference Trigger is not asserted until a software trigger occurs. You can assert the software trigger by calling the send_software_edge_trigger method and selecting SoftwareTriggerType.ARM_REF as the **trigger** parameter.
+    The Arm Reference Trigger is not asserted until a software trigger occurs. You can assert the software trigger by calling the send_software_edge_trigger method and selecting NIRFSA_VAL_ARM_REF_TRIGGER as the **trigger** parameter.
     '''
 
 
@@ -162,7 +162,7 @@ class DeembeddingType(Enum):
     '''
     SCALAR = 3901
     r'''
-    De-embeds the measurement using only the gain term.
+    De-embeds the measurement using only the gain term at center frequency.
     '''
     VECTOR = 3902
     r'''
@@ -170,7 +170,7 @@ class DeembeddingType(Enum):
     '''
     AMPLITUDE_FLATNESS = 3903
     r'''
-    De-embeds the measurement using wideband amplitude flatness correction.
+    De-embeds the measurement using the gain term across the instantaneous bandwidth of the device.
     '''
 
 
@@ -669,6 +669,10 @@ class LoPllFractionalModeEnabled(Enum):
 
 
 class LoSource(Enum):
+    NONE = 'None'
+    r'''
+    Specifies that no LO source is required to downconvert the RF input signal.
+    '''
     ONBOARD = 'Onboard'
     r'''
     Specifies that the onboard synthesizer is used to generate the LO signal that downconverts the RF input signal.**PXIe-5831/5832** This configuration uses the onboard LO of the PXIe-3622, using the LO2 stage.**PXIe-5831/5832 with PXIe-5653** This configuration uses the onboard LO of the PXIe-5653 when associated with the PXIe-3622.**PXIe-5841 with PXIe-5655** This configuration uses the onboard LO of the PXIe-5655.
@@ -922,10 +926,6 @@ class ReferenceClockExportedTerminal(Enum):
     CLK_OUT = 'ClkOut'
     r'''
     Export the clock on the CLK OUT terminal on the IF digitizer. This value is not valid for the PXIe-5644/5645/5646 or PXIe-5820/5830/5831/5832/5840/5841.
-    '''
-    IF_COND_REF_OUT = 'IFCondRefOut'
-    r'''
-    Export the clock on the REF OUT terminal on the PXIe-5694. This value is valid only for the PXIe-5667.
     '''
 
 
@@ -1241,6 +1241,10 @@ class Signal(Enum):
     r'''
     NI-RFSA routes a Ready for Start Event.
     '''
+    READY_FOR_ADVANCE_EVENT = 1202
+    r'''
+    NI-RFSA routes a Ready for Advance Event.
+    '''
     READY_FOR_REF_EVENT = 1201
     r'''
     NI-RFSA routes a Ready for Reference Event..
@@ -1260,6 +1264,10 @@ class Signal(Enum):
     USER = 1206
     r'''
     NI-RFSA routes a User Defined Signal.
+    '''
+    ARM_REF_TRIGGER = 1103
+    r'''
+    NI-RFSA routes an Arm Reference Trigger.
     '''
 
 

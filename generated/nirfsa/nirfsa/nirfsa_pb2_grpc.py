@@ -194,6 +194,11 @@ class NiRFSAStub(object):
                 request_serializer=nirfsa__pb2.DisableAdvanceTriggerRequest.SerializeToString,
                 response_deserializer=nirfsa__pb2.DisableAdvanceTriggerResponse.FromString,
                 )
+        self.DisableCalibrationPlane = channel.unary_unary(
+                '/nirfsa_grpc.NiRFSA/DisableCalibrationPlane',
+                request_serializer=nirfsa__pb2.DisableCalibrationPlaneRequest.SerializeToString,
+                response_deserializer=nirfsa__pb2.DisableCalibrationPlaneResponse.FromString,
+                )
         self.DisableRefTrigger = channel.unary_unary(
                 '/nirfsa_grpc.NiRFSA/DisableRefTrigger',
                 request_serializer=nirfsa__pb2.DisableRefTriggerRequest.SerializeToString,
@@ -203,6 +208,11 @@ class NiRFSAStub(object):
                 '/nirfsa_grpc.NiRFSA/DisableStartTrigger',
                 request_serializer=nirfsa__pb2.DisableStartTriggerRequest.SerializeToString,
                 response_deserializer=nirfsa__pb2.DisableStartTriggerResponse.FromString,
+                )
+        self.EnableCalibrationPlane = channel.unary_unary(
+                '/nirfsa_grpc.NiRFSA/EnableCalibrationPlane',
+                request_serializer=nirfsa__pb2.EnableCalibrationPlaneRequest.SerializeToString,
+                response_deserializer=nirfsa__pb2.EnableCalibrationPlaneResponse.FromString,
                 )
         self.EnableSessionAccess = channel.unary_unary(
                 '/nirfsa_grpc.NiRFSA/EnableSessionAccess',
@@ -229,10 +239,20 @@ class NiRFSAStub(object):
                 request_serializer=nirfsa__pb2.FetchIQMultiRecordComplexF32Request.SerializeToString,
                 response_deserializer=nirfsa__pb2.FetchIQMultiRecordComplexF32Response.FromString,
                 )
+        self.FetchIQMultiRecordComplexF32InterleavedIQ = channel.unary_unary(
+                '/nirfsa_grpc.NiRFSA/FetchIQMultiRecordComplexF32InterleavedIQ',
+                request_serializer=nirfsa__pb2.FetchIQMultiRecordComplexF32InterleavedIQRequest.SerializeToString,
+                response_deserializer=nirfsa__pb2.FetchIQMultiRecordComplexF32InterleavedIQResponse.FromString,
+                )
         self.FetchIQMultiRecordComplexF64 = channel.unary_unary(
                 '/nirfsa_grpc.NiRFSA/FetchIQMultiRecordComplexF64',
                 request_serializer=nirfsa__pb2.FetchIQMultiRecordComplexF64Request.SerializeToString,
                 response_deserializer=nirfsa__pb2.FetchIQMultiRecordComplexF64Response.FromString,
+                )
+        self.FetchIQMultiRecordComplexF64InterleavedIQ = channel.unary_unary(
+                '/nirfsa_grpc.NiRFSA/FetchIQMultiRecordComplexF64InterleavedIQ',
+                request_serializer=nirfsa__pb2.FetchIQMultiRecordComplexF64InterleavedIQRequest.SerializeToString,
+                response_deserializer=nirfsa__pb2.FetchIQMultiRecordComplexF64InterleavedIQResponse.FromString,
                 )
         self.FetchIQMultiRecordComplexI16 = channel.unary_unary(
                 '/nirfsa_grpc.NiRFSA/FetchIQMultiRecordComplexI16',
@@ -244,10 +264,20 @@ class NiRFSAStub(object):
                 request_serializer=nirfsa__pb2.FetchIQSingleRecordComplexF32Request.SerializeToString,
                 response_deserializer=nirfsa__pb2.FetchIQSingleRecordComplexF32Response.FromString,
                 )
+        self.FetchIQSingleRecordComplexF32InterleavedIQ = channel.unary_unary(
+                '/nirfsa_grpc.NiRFSA/FetchIQSingleRecordComplexF32InterleavedIQ',
+                request_serializer=nirfsa__pb2.FetchIQSingleRecordComplexF32InterleavedIQRequest.SerializeToString,
+                response_deserializer=nirfsa__pb2.FetchIQSingleRecordComplexF32InterleavedIQResponse.FromString,
+                )
         self.FetchIQSingleRecordComplexF64 = channel.unary_unary(
                 '/nirfsa_grpc.NiRFSA/FetchIQSingleRecordComplexF64',
                 request_serializer=nirfsa__pb2.FetchIQSingleRecordComplexF64Request.SerializeToString,
                 response_deserializer=nirfsa__pb2.FetchIQSingleRecordComplexF64Response.FromString,
+                )
+        self.FetchIQSingleRecordComplexF64InterleavedIQ = channel.unary_unary(
+                '/nirfsa_grpc.NiRFSA/FetchIQSingleRecordComplexF64InterleavedIQ',
+                request_serializer=nirfsa__pb2.FetchIQSingleRecordComplexF64InterleavedIQRequest.SerializeToString,
+                response_deserializer=nirfsa__pb2.FetchIQSingleRecordComplexF64InterleavedIQResponse.FromString,
                 )
         self.FetchIQSingleRecordComplexI16 = channel.unary_unary(
                 '/nirfsa_grpc.NiRFSA/FetchIQSingleRecordComplexI16',
@@ -428,6 +458,11 @@ class NiRFSAStub(object):
                 '/nirfsa_grpc.NiRFSA/ReadIQSingleRecordComplexF64',
                 request_serializer=nirfsa__pb2.ReadIQSingleRecordComplexF64Request.SerializeToString,
                 response_deserializer=nirfsa__pb2.ReadIQSingleRecordComplexF64Response.FromString,
+                )
+        self.ReadIQSingleRecordComplexF64InterleavedIQ = channel.unary_unary(
+                '/nirfsa_grpc.NiRFSA/ReadIQSingleRecordComplexF64InterleavedIQ',
+                request_serializer=nirfsa__pb2.ReadIQSingleRecordComplexF64InterleavedIQRequest.SerializeToString,
+                response_deserializer=nirfsa__pb2.ReadIQSingleRecordComplexF64InterleavedIQResponse.FromString,
                 )
         self.ReadPowerSpectrumF32 = channel.unary_unary(
                 '/nirfsa_grpc.NiRFSA/ReadPowerSpectrumF32',
@@ -760,6 +795,12 @@ class NiRFSAServicer(object):
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def DisableCalibrationPlane(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
     def DisableRefTrigger(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
@@ -767,6 +808,12 @@ class NiRFSAServicer(object):
         raise NotImplementedError('Method not implemented!')
 
     def DisableStartTrigger(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def EnableCalibrationPlane(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -802,7 +849,19 @@ class NiRFSAServicer(object):
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def FetchIQMultiRecordComplexF32InterleavedIQ(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
     def FetchIQMultiRecordComplexF64(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def FetchIQMultiRecordComplexF64InterleavedIQ(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -820,7 +879,19 @@ class NiRFSAServicer(object):
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def FetchIQSingleRecordComplexF32InterleavedIQ(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
     def FetchIQSingleRecordComplexF64(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def FetchIQSingleRecordComplexF64InterleavedIQ(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -1037,6 +1108,12 @@ class NiRFSAServicer(object):
         raise NotImplementedError('Method not implemented!')
 
     def ReadIQSingleRecordComplexF64(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def ReadIQSingleRecordComplexF64InterleavedIQ(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -1357,6 +1434,11 @@ def add_NiRFSAServicer_to_server(servicer, server):
                     request_deserializer=nirfsa__pb2.DisableAdvanceTriggerRequest.FromString,
                     response_serializer=nirfsa__pb2.DisableAdvanceTriggerResponse.SerializeToString,
             ),
+            'DisableCalibrationPlane': grpc.unary_unary_rpc_method_handler(
+                    servicer.DisableCalibrationPlane,
+                    request_deserializer=nirfsa__pb2.DisableCalibrationPlaneRequest.FromString,
+                    response_serializer=nirfsa__pb2.DisableCalibrationPlaneResponse.SerializeToString,
+            ),
             'DisableRefTrigger': grpc.unary_unary_rpc_method_handler(
                     servicer.DisableRefTrigger,
                     request_deserializer=nirfsa__pb2.DisableRefTriggerRequest.FromString,
@@ -1366,6 +1448,11 @@ def add_NiRFSAServicer_to_server(servicer, server):
                     servicer.DisableStartTrigger,
                     request_deserializer=nirfsa__pb2.DisableStartTriggerRequest.FromString,
                     response_serializer=nirfsa__pb2.DisableStartTriggerResponse.SerializeToString,
+            ),
+            'EnableCalibrationPlane': grpc.unary_unary_rpc_method_handler(
+                    servicer.EnableCalibrationPlane,
+                    request_deserializer=nirfsa__pb2.EnableCalibrationPlaneRequest.FromString,
+                    response_serializer=nirfsa__pb2.EnableCalibrationPlaneResponse.SerializeToString,
             ),
             'EnableSessionAccess': grpc.unary_unary_rpc_method_handler(
                     servicer.EnableSessionAccess,
@@ -1392,10 +1479,20 @@ def add_NiRFSAServicer_to_server(servicer, server):
                     request_deserializer=nirfsa__pb2.FetchIQMultiRecordComplexF32Request.FromString,
                     response_serializer=nirfsa__pb2.FetchIQMultiRecordComplexF32Response.SerializeToString,
             ),
+            'FetchIQMultiRecordComplexF32InterleavedIQ': grpc.unary_unary_rpc_method_handler(
+                    servicer.FetchIQMultiRecordComplexF32InterleavedIQ,
+                    request_deserializer=nirfsa__pb2.FetchIQMultiRecordComplexF32InterleavedIQRequest.FromString,
+                    response_serializer=nirfsa__pb2.FetchIQMultiRecordComplexF32InterleavedIQResponse.SerializeToString,
+            ),
             'FetchIQMultiRecordComplexF64': grpc.unary_unary_rpc_method_handler(
                     servicer.FetchIQMultiRecordComplexF64,
                     request_deserializer=nirfsa__pb2.FetchIQMultiRecordComplexF64Request.FromString,
                     response_serializer=nirfsa__pb2.FetchIQMultiRecordComplexF64Response.SerializeToString,
+            ),
+            'FetchIQMultiRecordComplexF64InterleavedIQ': grpc.unary_unary_rpc_method_handler(
+                    servicer.FetchIQMultiRecordComplexF64InterleavedIQ,
+                    request_deserializer=nirfsa__pb2.FetchIQMultiRecordComplexF64InterleavedIQRequest.FromString,
+                    response_serializer=nirfsa__pb2.FetchIQMultiRecordComplexF64InterleavedIQResponse.SerializeToString,
             ),
             'FetchIQMultiRecordComplexI16': grpc.unary_unary_rpc_method_handler(
                     servicer.FetchIQMultiRecordComplexI16,
@@ -1407,10 +1504,20 @@ def add_NiRFSAServicer_to_server(servicer, server):
                     request_deserializer=nirfsa__pb2.FetchIQSingleRecordComplexF32Request.FromString,
                     response_serializer=nirfsa__pb2.FetchIQSingleRecordComplexF32Response.SerializeToString,
             ),
+            'FetchIQSingleRecordComplexF32InterleavedIQ': grpc.unary_unary_rpc_method_handler(
+                    servicer.FetchIQSingleRecordComplexF32InterleavedIQ,
+                    request_deserializer=nirfsa__pb2.FetchIQSingleRecordComplexF32InterleavedIQRequest.FromString,
+                    response_serializer=nirfsa__pb2.FetchIQSingleRecordComplexF32InterleavedIQResponse.SerializeToString,
+            ),
             'FetchIQSingleRecordComplexF64': grpc.unary_unary_rpc_method_handler(
                     servicer.FetchIQSingleRecordComplexF64,
                     request_deserializer=nirfsa__pb2.FetchIQSingleRecordComplexF64Request.FromString,
                     response_serializer=nirfsa__pb2.FetchIQSingleRecordComplexF64Response.SerializeToString,
+            ),
+            'FetchIQSingleRecordComplexF64InterleavedIQ': grpc.unary_unary_rpc_method_handler(
+                    servicer.FetchIQSingleRecordComplexF64InterleavedIQ,
+                    request_deserializer=nirfsa__pb2.FetchIQSingleRecordComplexF64InterleavedIQRequest.FromString,
+                    response_serializer=nirfsa__pb2.FetchIQSingleRecordComplexF64InterleavedIQResponse.SerializeToString,
             ),
             'FetchIQSingleRecordComplexI16': grpc.unary_unary_rpc_method_handler(
                     servicer.FetchIQSingleRecordComplexI16,
@@ -1591,6 +1698,11 @@ def add_NiRFSAServicer_to_server(servicer, server):
                     servicer.ReadIQSingleRecordComplexF64,
                     request_deserializer=nirfsa__pb2.ReadIQSingleRecordComplexF64Request.FromString,
                     response_serializer=nirfsa__pb2.ReadIQSingleRecordComplexF64Response.SerializeToString,
+            ),
+            'ReadIQSingleRecordComplexF64InterleavedIQ': grpc.unary_unary_rpc_method_handler(
+                    servicer.ReadIQSingleRecordComplexF64InterleavedIQ,
+                    request_deserializer=nirfsa__pb2.ReadIQSingleRecordComplexF64InterleavedIQRequest.FromString,
+                    response_serializer=nirfsa__pb2.ReadIQSingleRecordComplexF64InterleavedIQResponse.SerializeToString,
             ),
             'ReadPowerSpectrumF32': grpc.unary_unary_rpc_method_handler(
                     servicer.ReadPowerSpectrumF32,
@@ -2325,6 +2437,23 @@ class NiRFSA(object):
             insecure, call_credentials, compression, wait_for_ready, timeout, metadata)
 
     @staticmethod
+    def DisableCalibrationPlane(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(request, target, '/nirfsa_grpc.NiRFSA/DisableCalibrationPlane',
+            nirfsa__pb2.DisableCalibrationPlaneRequest.SerializeToString,
+            nirfsa__pb2.DisableCalibrationPlaneResponse.FromString,
+            options, channel_credentials,
+            insecure, call_credentials, compression, wait_for_ready, timeout, metadata)
+
+    @staticmethod
     def DisableRefTrigger(request,
             target,
             options=(),
@@ -2355,6 +2484,23 @@ class NiRFSA(object):
         return grpc.experimental.unary_unary(request, target, '/nirfsa_grpc.NiRFSA/DisableStartTrigger',
             nirfsa__pb2.DisableStartTriggerRequest.SerializeToString,
             nirfsa__pb2.DisableStartTriggerResponse.FromString,
+            options, channel_credentials,
+            insecure, call_credentials, compression, wait_for_ready, timeout, metadata)
+
+    @staticmethod
+    def EnableCalibrationPlane(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(request, target, '/nirfsa_grpc.NiRFSA/EnableCalibrationPlane',
+            nirfsa__pb2.EnableCalibrationPlaneRequest.SerializeToString,
+            nirfsa__pb2.EnableCalibrationPlaneResponse.FromString,
             options, channel_credentials,
             insecure, call_credentials, compression, wait_for_ready, timeout, metadata)
 
@@ -2444,6 +2590,23 @@ class NiRFSA(object):
             insecure, call_credentials, compression, wait_for_ready, timeout, metadata)
 
     @staticmethod
+    def FetchIQMultiRecordComplexF32InterleavedIQ(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(request, target, '/nirfsa_grpc.NiRFSA/FetchIQMultiRecordComplexF32InterleavedIQ',
+            nirfsa__pb2.FetchIQMultiRecordComplexF32InterleavedIQRequest.SerializeToString,
+            nirfsa__pb2.FetchIQMultiRecordComplexF32InterleavedIQResponse.FromString,
+            options, channel_credentials,
+            insecure, call_credentials, compression, wait_for_ready, timeout, metadata)
+
+    @staticmethod
     def FetchIQMultiRecordComplexF64(request,
             target,
             options=(),
@@ -2457,6 +2620,23 @@ class NiRFSA(object):
         return grpc.experimental.unary_unary(request, target, '/nirfsa_grpc.NiRFSA/FetchIQMultiRecordComplexF64',
             nirfsa__pb2.FetchIQMultiRecordComplexF64Request.SerializeToString,
             nirfsa__pb2.FetchIQMultiRecordComplexF64Response.FromString,
+            options, channel_credentials,
+            insecure, call_credentials, compression, wait_for_ready, timeout, metadata)
+
+    @staticmethod
+    def FetchIQMultiRecordComplexF64InterleavedIQ(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(request, target, '/nirfsa_grpc.NiRFSA/FetchIQMultiRecordComplexF64InterleavedIQ',
+            nirfsa__pb2.FetchIQMultiRecordComplexF64InterleavedIQRequest.SerializeToString,
+            nirfsa__pb2.FetchIQMultiRecordComplexF64InterleavedIQResponse.FromString,
             options, channel_credentials,
             insecure, call_credentials, compression, wait_for_ready, timeout, metadata)
 
@@ -2495,6 +2675,23 @@ class NiRFSA(object):
             insecure, call_credentials, compression, wait_for_ready, timeout, metadata)
 
     @staticmethod
+    def FetchIQSingleRecordComplexF32InterleavedIQ(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(request, target, '/nirfsa_grpc.NiRFSA/FetchIQSingleRecordComplexF32InterleavedIQ',
+            nirfsa__pb2.FetchIQSingleRecordComplexF32InterleavedIQRequest.SerializeToString,
+            nirfsa__pb2.FetchIQSingleRecordComplexF32InterleavedIQResponse.FromString,
+            options, channel_credentials,
+            insecure, call_credentials, compression, wait_for_ready, timeout, metadata)
+
+    @staticmethod
     def FetchIQSingleRecordComplexF64(request,
             target,
             options=(),
@@ -2508,6 +2705,23 @@ class NiRFSA(object):
         return grpc.experimental.unary_unary(request, target, '/nirfsa_grpc.NiRFSA/FetchIQSingleRecordComplexF64',
             nirfsa__pb2.FetchIQSingleRecordComplexF64Request.SerializeToString,
             nirfsa__pb2.FetchIQSingleRecordComplexF64Response.FromString,
+            options, channel_credentials,
+            insecure, call_credentials, compression, wait_for_ready, timeout, metadata)
+
+    @staticmethod
+    def FetchIQSingleRecordComplexF64InterleavedIQ(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(request, target, '/nirfsa_grpc.NiRFSA/FetchIQSingleRecordComplexF64InterleavedIQ',
+            nirfsa__pb2.FetchIQSingleRecordComplexF64InterleavedIQRequest.SerializeToString,
+            nirfsa__pb2.FetchIQSingleRecordComplexF64InterleavedIQResponse.FromString,
             options, channel_credentials,
             insecure, call_credentials, compression, wait_for_ready, timeout, metadata)
 
@@ -3120,6 +3334,23 @@ class NiRFSA(object):
         return grpc.experimental.unary_unary(request, target, '/nirfsa_grpc.NiRFSA/ReadIQSingleRecordComplexF64',
             nirfsa__pb2.ReadIQSingleRecordComplexF64Request.SerializeToString,
             nirfsa__pb2.ReadIQSingleRecordComplexF64Response.FromString,
+            options, channel_credentials,
+            insecure, call_credentials, compression, wait_for_ready, timeout, metadata)
+
+    @staticmethod
+    def ReadIQSingleRecordComplexF64InterleavedIQ(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(request, target, '/nirfsa_grpc.NiRFSA/ReadIQSingleRecordComplexF64InterleavedIQ',
+            nirfsa__pb2.ReadIQSingleRecordComplexF64InterleavedIQRequest.SerializeToString,
+            nirfsa__pb2.ReadIQSingleRecordComplexF64InterleavedIQResponse.FromString,
             options, channel_credentials,
             insecure, call_credentials, compression, wait_for_ready, timeout, metadata)
 

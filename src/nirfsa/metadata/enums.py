@@ -334,90 +334,6 @@ enums = {
             }
         ]
     },
-    'DigitalEdgeTriggerSource': {
-        'values': [
-            {
-                'name': 'NIRFSA_VAL_PFI0',
-                'value': 'PFI0'
-            },
-            {
-                'name': 'NIRFSA_VAL_PFI1',
-                'value': 'PFI1'
-            },
-            {
-                'name': 'NIRFSA_VAL_PXI_TRIG0',
-                'value': 'PXI_Trig0'
-            },
-            {
-                'name': 'NIRFSA_VAL_PXI_TRIG1',
-                'value': 'PXI_Trig1'
-            },
-            {
-                'name': 'NIRFSA_VAL_PXI_TRIG2',
-                'value': 'PXI_Trig2'
-            },
-            {
-                'name': 'NIRFSA_VAL_PXI_TRIG3',
-                'value': 'PXI_Trig3'
-            },
-            {
-                'name': 'NIRFSA_VAL_PXI_TRIG4',
-                'value': 'PXI_Trig4'
-            },
-            {
-                'name': 'NIRFSA_VAL_PXI_TRIG5',
-                'value': 'PXI_Trig5'
-            },
-            {
-                'name': 'NIRFSA_VAL_PXI_TRIG6',
-                'value': 'PXI_Trig6'
-            },
-            {
-                'name': 'NIRFSA_VAL_PXI_TRIG7',
-                'value': 'PXI_Trig7'
-            },
-            {
-                'name': 'NIRFSA_VAL_PXI_STAR',
-                'value': 'PXI_STAR'
-            },
-            {
-                'name': 'NIRFSA_VAL_RTSI0',
-                'value': 'NIRFSA_VAL_PXI_TRIG0_STR'
-            },
-            {
-                'name': 'NIRFSA_VAL_RTSI1',
-                'value': 'NIRFSA_VAL_PXI_TRIG1_STR'
-            },
-            {
-                'name': 'NIRFSA_VAL_RTSI2',
-                'value': 'NIRFSA_VAL_PXI_TRIG2_STR'
-            },
-            {
-                'name': 'NIRFSA_VAL_RTSI3',
-                'value': 'NIRFSA_VAL_PXI_TRIG3_STR'
-            },
-            {
-                'name': 'NIRFSA_VAL_RTSI4',
-                'value': 'NIRFSA_VAL_PXI_TRIG4_STR'
-            },
-            {
-                'name': 'NIRFSA_VAL_RTSI5',
-                'value': 'NIRFSA_VAL_PXI_TRIG5_STR'
-            },
-            {
-                'name': 'NIRFSA_VAL_RTSI6',
-                'value': 'NIRFSA_VAL_PXI_TRIG6_STR'
-            },
-            {
-                'name': 'NIRFSA_VAL_RTSI7',
-                'value': 'NIRFSA_VAL_PXI_TRIG7_STR'
-            },
-            {
-                'name': 'NIRFSA_VAL_TIMER_EVENT',
-                'value': 'TimerEvent'
-            }
-        ]
-    },
     'DigitizerDitherEnabled': {
         'codegen_method': 'public',
         'values': [
@@ -445,6 +361,7 @@ enums = {
                     'description': 'The Reference Clock is not exported. This value is not valid for the PXIe-5644/5645/5646.'
                 },
                 'name': 'NIRFSA_VAL_NONE_STR',
+                'python_name': 'NONE',
                 'value': 'None'
             },
             {
@@ -499,26 +416,6 @@ enums = {
                 'name': 'NIRFSA_VAL_DOWNCONVERTER_LO2_OUT_STR',
                 'python_name': 'DOWNCONVERTER_LO2_OUT',
                 'value': 'DownconverterLO2Out'
-            }
-        ]
-    },
-    'DigitizerTimebaseSource': {
-        'values': [
-            {
-                'name': 'NIRFSA_VAL_ONBOARD_CLOCK_STR',
-                'value': 'OnboardClock'
-            },
-            {
-                'name': 'NIRFSA_VAL_CLK_IN_STR',
-                'value': 'ClkIn'
-            },
-            {
-                'name': 'NIRFSA_VAL_LO_REF_CLK_STR',
-                'value': 'LORefClk'
-            },
-            {
-                'name': 'NIRFSA_VAL_PXI_STAR_STR',
-                'value': 'PXI_STAR'
             }
         ]
     },
@@ -590,6 +487,33 @@ enums = {
                 },
                 'name': 'NIRFSA_VAL_ENABLED',
                 'value': 1901
+            }
+        ]
+    },
+    'EnablePreselector': {
+        'codegen_method': 'public',
+        'python_name': 'DownconverterPreselectorEnabled',
+        'values': [
+            {
+                'documentation': {
+                    'description': 'Disables the preselector.'
+                },
+                'name': 'NIRFSA_VAL_PRESELECTOR_DISABLED',
+                'value': 2600
+            },
+            {
+                'documentation': {
+                    'description': 'The preselector is automatically enabled when it is in the signal path and is automatically disabled when it is not in the signal path. Use the NIRFSA_ATTR_PRESELECTOR_PRESENT attribute to determine if the downconverter has an preselector.'
+                },
+                'name': 'NIRFSA_VAL_PRESELECTOR_ENABLED_WHEN_IN_SIGNAL_PATH',
+                'value': 2601
+            },
+            {
+                'documentation': {
+                    'description': 'Enables the preselector. If the preselector is not in the signal path or if the preselector is not supported on the device, NI-RFSA returns an error. Select the NIRFSA_VAL_PRESELECTOR_ENABLED_WHEN_IN_SIGNAL_PATH whenever possible avoid an error.'
+                },
+                'name': 'NIRFSA_VAL_PRESELECTOR_ENABLED',
+                'value': 2602
             }
         ]
     },
@@ -823,74 +747,6 @@ enums = {
             }
         ]
     },
-    'ExportTerminal': {
-        'values': [
-            {
-                'name': 'NIRFSA_VAL_DO_NOT_EXPORT',
-                'value': ''
-            },
-            {
-                'name': 'NIRFSA_VAL_PFI0',
-                'value': 'PFI0'
-            },
-            {
-                'name': 'NIRFSA_VAL_PFI1',
-                'value': 'PFI1'
-            },
-            {
-                'name': 'NIRFSA_VAL_PXI_TRIG0',
-                'value': 'PXI_Trig0'
-            },
-            {
-                'name': 'NIRFSA_VAL_PXI_TRIG1',
-                'value': 'PXI_Trig1'
-            },
-            {
-                'name': 'NIRFSA_VAL_PXI_TRIG2',
-                'value': 'PXI_Trig2'
-            },
-            {
-                'name': 'NIRFSA_VAL_PXI_TRIG3',
-                'value': 'PXI_Trig3'
-            },
-            {
-                'name': 'NIRFSA_VAL_PXI_TRIG4',
-                'value': 'PXI_Trig4'
-            },
-            {
-                'name': 'NIRFSA_VAL_PXI_TRIG5',
-                'value': 'PXI_Trig5'
-            },
-            {
-                'name': 'NIRFSA_VAL_PXI_TRIG6',
-                'value': 'PXI_Trig6'
-            },
-            {
-                'name': 'NIRFSA_VAL_PXI_TRIG7',
-                'value': 'PXI_Trig7'
-            },
-            {
-                'name': 'NIRFSA_VAL_PXI_STAR',
-                'value': 'PXI_STAR'
-            },
-            {
-                'name': 'NIRFSA_VAL_PXIE_DSTARC',
-                'value': 'PXIe_DStarC'
-            },
-            {
-                'name': 'NIRFSA_VAL_REF_OUT',
-                'value': 'RefOut'
-            },
-            {
-                'name': 'NIRFSA_VAL_REF_OUT2',
-                'value': 'RefOut2'
-            },
-            {
-                'name': 'NIRFSA_VAL_CLK_OUT',
-                'value': 'ClkOut'
-            }
-        ]
-    },
     'FetchRelativeTo': {
         'codegen_method': 'public',
         'values': [
@@ -928,34 +784,6 @@ enums = {
                 },
                 'name': 'NIRFSA_VAL_CURRENT_READ_POSITION',
                 'value': 704
-            },
-            {
-                'name': 'NIRFSA_VAL_REFERENCE_TRIGGER_STR',
-                'value': 'ReferenceTrigger'
-            }
-        ]
-    },
-    'FetchRelativeToValues': {
-        'values': [
-            {
-                'name': 'NIRFSA_VAL_MOST_RECENT_SAMPLE',
-                'value': 700
-            },
-            {
-                'name': 'NIRFSA_VAL_FIRST_SAMPLE',
-                'value': 701
-            },
-            {
-                'name': 'NIRFSA_VAL_REF_TRIGGER',
-                'value': 702
-            },
-            {
-                'name': 'NIRFSA_VAL_FIRST_PRETRIGGER_SAMPLE',
-                'value': 703
-            },
-            {
-                'name': 'NIRFSA_VAL_CURRENT_READ_POSITION',
-                'value': 704
             }
         ]
     },
@@ -985,22 +813,6 @@ enums = {
                 'name': 'NIRFSA_VAL_FSU_SECONDS_AFTER_IO',
                 'python_name': 'SECONDS_AFTER_IO',
                 'value': 2002
-            }
-        ]
-    },
-    'GeneralTriggerType': {
-        'values': [
-            {
-                'name': 'NIRFSA_VAL_NONE',
-                'value': 600
-            },
-            {
-                'name': 'NIRFSA_VAL_DIGITAL_EDGE',
-                'value': 601
-            },
-            {
-                'name': 'NIRFSA_VAL_SOFTWARE_EDGE',
-                'value': 604
             }
         ]
     },
@@ -1125,18 +937,6 @@ enums = {
                 'name': 'NIRFSA_VAL_EXT_CAL_IF_FILTER_PATH_8',
                 'python_name': 'EXT_CAL_IF_FILTER_PATH_8',
                 'value': 2107
-            },
-            {
-                'name': 'NIRFSA_VAL_PATH_9',
-                'value': 2108
-            },
-            {
-                'name': 'NIRFSA_VAL_PATH_10',
-                'value': 2109
-            },
-            {
-                'name': 'NIRFSA_VAL_PATH_11',
-                'value': 2110
             }
         ]
     },
@@ -1412,6 +1212,7 @@ enums = {
                     'description': 'Specifies that no LO source is required to downconvert the RF input signal.'
                 },
                 'name': 'NIRFSA_VAL_NONE_STR',
+                'python_name': 'NONE',
                 'value': 'None'
             },
             {
@@ -1444,26 +1245,6 @@ enums = {
                 },
                 'name': 'NIRFSA_VAL_LO_SOURCE_SG_SA_SHARED_STR',
                 'python_name': 'LO_SOURCE_SG_SA_SHARED',
-                'value': 'SG_SA_Shared'
-            }
-        ]
-    },
-    'LoSourceSelection': {
-        'values': [
-            {
-                'name': 'NIRFSA_VAL_ONBOARD_STR',
-                'value': 'Onboard'
-            },
-            {
-                'name': 'NIRFSA_VAL_LO_IN_STR',
-                'value': 'LO_In'
-            },
-            {
-                'name': 'NIRFSA_VAL_LO_SOURCE_SECONDARY_STR',
-                'value': 'Secondary'
-            },
-            {
-                'name': 'NIRFSA_VAL_LO_SOURCE_SG_SA_SHARED_STR',
                 'value': 'SG_SA_Shared'
             }
         ]
@@ -1829,6 +1610,7 @@ enums = {
                     'description': 'The device does not drive the PXI 10 MHz backplane Reference Clock.'
                 },
                 'name': 'NIRFSA_VAL_NONE_STR',
+                'python_name': 'NONE',
                 'value': 'None'
             },
             {
@@ -1846,38 +1628,6 @@ enums = {
                 'name': 'NIRFSA_VAL_REF_IN_STR',
                 'python_name': 'REF_IN',
                 'value': 'RefIn'
-            }
-        ]
-    },
-    'RefClockSource': {
-        'values': [
-            {
-                'name': 'NIRFSA_VAL_NONE_STR',
-                'value': 'None'
-            },
-            {
-                'name': 'NIRFSA_VAL_ONBOARD_CLOCK_STR',
-                'value': 'OnboardClock'
-            },
-            {
-                'name': 'NIRFSA_VAL_REF_IN_STR',
-                'value': 'RefIn'
-            },
-            {
-                'name': 'NIRFSA_VAL_PXI_CLK_STR',
-                'value': 'PXI_Clk'
-            },
-            {
-                'name': 'NIRFSA_VAL_CLK_IN_STR',
-                'value': 'ClkIn'
-            },
-            {
-                'name': 'NIRFSA_VAL_REF_IN_2',
-                'value': 'RefIn2'
-            },
-            {
-                'name': 'NIRFSA_VAL_PXI_CLK_MASTER_STR',
-                'value': 'PXI_ClkMaster'
             }
         ]
     },
@@ -1918,6 +1668,7 @@ enums = {
                     'description': 'The Reference Clock is not exported. This value is not valid for the PXIe-5644/5645/5646.'
                 },
                 'name': 'NIRFSA_VAL_NONE_STR',
+                'python_name': 'NONE',
                 'value': 'None'
             },
             {
@@ -1943,17 +1694,6 @@ enums = {
                 'name': 'NIRFSA_VAL_CLK_OUT_STR',
                 'python_name': 'CLK_OUT',
                 'value': 'ClkOut'
-            },
-            {
-                'name': 'NIRFSA_VAL_IF_COND_REF_OUT_STR',
-                'value': 'IFCondRefOut'
-            },
-            {
-                'documentation': {
-                    'description': 'Export the clock on the REF OUT terminal on the PXIe-5694. This value is valid only for the PXIe-5667.'
-                },
-                'name': 'NIRFSA_VAL_IF_COND_REF_OUT',
-                'value': 'IFCondRefOut'
             }
         ]
     },
@@ -1965,6 +1705,7 @@ enums = {
                     'description': 'No Reference Clock is required for the current device configuration. This value is valid only for the PXIe-5694 or the PXIe-5668.'
                 },
                 'name': 'NIRFSA_VAL_NONE_STR',
+                'python_name': 'NONE',
                 'value': 'None'
             },
             {
@@ -2006,6 +1747,14 @@ enums = {
                 'name': 'NIRFSA_VAL_PXI_CLK_MASTER_STR',
                 'python_name': 'PXI_CLK_MASTER',
                 'value': 'PXI_ClkMaster'
+            },
+            {
+                'documentation': {
+                    'description': '**PXI-5661, PXIe-5663/5663E/5665/5667/5668, PXIe-5644/5645/5646, PXIe-5820/5830/5831/5831/5832 with PXIe-5653/5840/5841/5841 with PXIe-5655 **This configuration does not apply.'
+                },
+                'name': 'NIRFSA_VAL_REF_IN_2_STR',
+                'python_name': 'REF_IN_2',
+                'value': 'RefIn2'
             }
         ]
     },
@@ -2171,18 +1920,6 @@ enums = {
                 'name': 'NIRFSA_VAL_EXT_CAL_RF_LOWBAND_SIGNAL_CONDITIONING_PATH_2',
                 'python_name': 'EXT_CAL_RF_LOWBAND_SIGNAL_CONDITIONING_PATH_2',
                 'value': 3701
-            },
-            {
-                'name': 'NIRFSA_VAL_PATH_3',
-                'value': 3702
-            },
-            {
-                'name': 'NIRFSA_VAL_PATH_4',
-                'value': 3703
-            },
-            {
-                'name': 'NIRFSA_VAL_PATH_5',
-                'value': 3704
             }
         ]
     },
@@ -2413,54 +2150,6 @@ enums = {
             }
         ]
     },
-    'SelfCalibrateSteps': {
-        'values': [
-            {
-                'name': 'NIRFSA_VAL_SELF_CAL_OMIT_NONE',
-                'value': 0
-            },
-            {
-                'name': 'NIRFSA_VAL_SELF_CAL_PRESELECTOR_ALIGNMENT',
-                'value': 1
-            },
-            {
-                'name': 'NIRFSA_VAL_SELF_CAL_GAIN_REFERENCE',
-                'value': 2
-            },
-            {
-                'name': 'NIRFSA_VAL_SELF_CAL_IF_FLATNESS',
-                'value': 4
-            },
-            {
-                'name': 'NIRFSA_VAL_SELF_CAL_DIGITIZER_SELF_CAL',
-                'value': 8
-            },
-            {
-                'name': 'NIRFSA_VAL_SELF_CAL_LO_SELF_CAL',
-                'value': 16
-            },
-            {
-                'name': 'NIRFSA_VAL_SELF_CAL_AMPLITUDE_ACCURACY',
-                'value': 32
-            },
-            {
-                'name': 'NIRFSA_VAL_SELF_CAL_RESIDUAL_LO_POWER',
-                'value': 64
-            },
-            {
-                'name': 'NIRFSA_VAL_SELF_CAL_IMAGE_SUPPRESSION',
-                'value': 128
-            },
-            {
-                'name': 'NIRFSA_VAL_SELF_CAL_SYNTHESIZER_ALIGNMENT',
-                'value': 256
-            },
-            {
-                'name': 'NIRFSA_VAL_SELF_CAL_DC_OFFSET',
-                'value': 512
-            }
-        ]
-    },
     'SelfCalibrationStep': {
         'codegen_method': 'public',
         'values': [
@@ -2569,6 +2258,13 @@ enums = {
             },
             {
                 'documentation': {
+                    'description': 'NI-RFSA routes a Ready for Advance Event.'
+                },
+                'name': 'NIRFSA_VAL_READY_FOR_ADVANCE_EVENT',
+                'value': 1202
+            },
+            {
+                'documentation': {
                     'description': 'NI-RFSA routes a Ready for Reference Event..'
                 },
                 'name': 'NIRFSA_VAL_READY_FOR_REF_EVENT',
@@ -2603,12 +2299,11 @@ enums = {
                 'value': 1206
             },
             {
+                'documentation': {
+                    'description': 'NI-RFSA routes an Arm Reference Trigger.'
+                },
                 'name': 'NIRFSA_VAL_ARM_REF_TRIGGER',
                 'value': 1103
-            },
-            {
-                'name': 'NIRFSA_VAL_READY_FOR_ADVANCE_EVENT',
-                'value': 1202
             }
         ]
     },
@@ -2970,86 +2665,6 @@ enums = {
                 },
                 'name': 'NIRFSA_VAL_ENABLED',
                 'value': 1901
-            }
-        ]
-    },
-    'TriggerSource': {
-        'values': [
-            {
-                'name': 'NIRFSA_VAL_PFI0',
-                'value': 'PFI0'
-            },
-            {
-                'name': 'NIRFSA_VAL_PFI1',
-                'value': 'PFI1'
-            },
-            {
-                'name': 'NIRFSA_VAL_PXI_TRIG0',
-                'value': 'PXI_Trig0'
-            },
-            {
-                'name': 'NIRFSA_VAL_PXI_TRIG1',
-                'value': 'PXI_Trig1'
-            },
-            {
-                'name': 'NIRFSA_VAL_PXI_TRIG2',
-                'value': 'PXI_Trig2'
-            },
-            {
-                'name': 'NIRFSA_VAL_PXI_TRIG3',
-                'value': 'PXI_Trig3'
-            },
-            {
-                'name': 'NIRFSA_VAL_PXI_TRIG4',
-                'value': 'PXI_Trig4'
-            },
-            {
-                'name': 'NIRFSA_VAL_PXI_TRIG5',
-                'value': 'PXI_Trig5'
-            },
-            {
-                'name': 'NIRFSA_VAL_PXI_TRIG6',
-                'value': 'PXI_Trig6'
-            },
-            {
-                'name': 'NIRFSA_VAL_PXI_TRIG7',
-                'value': 'PXI_Trig7'
-            },
-            {
-                'name': 'NIRFSA_VAL_PXI_STAR',
-                'value': 'PXI_STAR'
-            },
-            {
-                'name': 'NIRFSA_VAL_PXIE_DSTARB',
-                'value': 'PXIe_DStarB'
-            },
-            {
-                'name': 'NIRFSA_VAL_TIMER_EVENT',
-                'value': 'TimerEvent'
-            },
-            {
-                'name': 'NIRFSA_VAL_END_OF_RECORD_EVENT',
-                'value': 1203
-            },
-            {
-                'name': 'NIRFSA_VAL_START_TRIGGER',
-                'value': 1100
-            },
-            {
-                'name': 'NIRFSA_VAL_REFERENCE_TRIGGER',
-                'value': 702
-            },
-            {
-                'name': 'NIRFSA_VAL_SYNC_START_TRIGGER',
-                'value': 'Sync_Start'
-            },
-            {
-                'name': 'NIRFSA_VAL_SYNC_REF_TRIGGER',
-                'value': 'Sync_Ref'
-            },
-            {
-                'name': 'NIRFSA_VAL_SYNC_ADVANCE_TRIGGER',
-                'value': 'Sync_Advance'
             }
         ]
     },

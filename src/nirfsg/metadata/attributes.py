@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# This file is generated from NI-RFSG API metadata version 26.3.0d9999
+# This file is generated from NI-RFSG API metadata version 27.0.0d9999
 attributes = {
     1050302: {
         'access': 'read only',
@@ -459,6 +459,7 @@ attributes = {
             ]
         },
         'enum': 'AutomaticThermalCorrection',
+        'grpc_enum': None,
         'lv_property': 'RF:Automatic Thermal Correction',
         'name': 'AUTOMATIC_THERMAL_CORRECTION',
         'type': 'ViInt32'
@@ -498,6 +499,7 @@ attributes = {
             ]
         },
         'enum': 'DigitalEqualizationEnabled',
+        'grpc_enum': None,
         'lv_property': 'Arb:Digital Equalization Enabled',
         'name': 'DIGITAL_EQUALIZATION_ENABLED',
         'type': 'ViInt32'
@@ -554,6 +556,7 @@ attributes = {
             ]
         },
         'enum': 'AllowOutOfSpecificationUserSettings',
+        'grpc_enum': None,
         'lv_property': 'RF:Allow Out Of Specification User Settings',
         'name': 'ALLOW_OUT_OF_SPECIFICATION_USER_SETTINGS',
         'type': 'ViInt32'
@@ -851,6 +854,7 @@ attributes = {
             ]
         },
         'enum': 'ScriptTriggerDigitalEdgeEdge',
+        'grpc_enum': None,
         'lv_property': 'Triggers:Script:Digital Edge:Edge',
         'name': 'DIGITAL_EDGE_SCRIPT_TRIGGER_EDGE',
         'supported_rep_caps': [
@@ -1166,6 +1170,7 @@ attributes = {
             ]
         },
         'enum': 'DirectDownload',
+        'grpc_enum': None,
         'lv_property': 'Arb:Data Transfer:Direct Download',
         'name': 'DIRECT_DOWNLOAD',
         'type': 'ViInt32'
@@ -1284,6 +1289,7 @@ attributes = {
             ]
         },
         'enum': 'ReferenceClockExportOutputTerminal',
+        'grpc_enum': None,
         'lv_property': 'Clock:Reference Clock Export Output Terminal',
         'name': 'EXPORTED_REF_CLOCK_OUTPUT_TERMINAL',
         'type': 'ViString'
@@ -1423,6 +1429,7 @@ attributes = {
             ]
         },
         'enum': 'ScriptTriggerDigitalLevelActiveLevel',
+        'grpc_enum': None,
         'lv_property': 'Triggers:Script:Digital Level:Active Level',
         'name': 'DIGITAL_LEVEL_SCRIPT_TRIGGER_ACTIVE_LEVEL',
         'supported_rep_caps': [
@@ -2173,6 +2180,7 @@ attributes = {
             ]
         },
         'enum': 'ReferencePllBandwidth',
+        'grpc_enum': None,
         'lv_property': 'RF:Advanced:Ref PLL Bandwidth',
         'name': 'REF_PLL_BANDWIDTH',
         'type': 'ViInt32'
@@ -2480,6 +2488,7 @@ attributes = {
             ]
         },
         'enum': 'LoPllFractionalModeEnabled',
+        'grpc_enum': None,
         'lv_property': 'Device Specific:Vector Signal Transceiver:Signal Path:LO PLL Fractional Mode Enabled',
         'name': 'LO_PLL_FRACTIONAL_MODE_ENABLED',
         'supported_rep_caps': [
@@ -2957,6 +2966,7 @@ attributes = {
             ]
         },
         'enum': 'AutomaticLevelControl',
+        'grpc_enum': None,
         'lv_property': 'RF:ALC Control',
         'name': 'ALC_CONTROL',
         'type': 'ViInt32'
@@ -2985,6 +2995,7 @@ attributes = {
             ]
         },
         'enum': 'AutomaticPowerSearch',
+        'grpc_enum': None,
         'lv_property': 'RF:Automatic Power Search',
         'name': 'AUTO_POWER_SEARCH',
         'type': 'ViInt32'
@@ -3261,6 +3272,7 @@ attributes = {
             ]
         },
         'enum': 'LoOutExportConfigureFromRfsaEnable',
+        'grpc_enum': None,
         'lv_property': 'RF:LO Out Export Configure From RFSA',
         'name': 'LO_OUT_EXPORT_CONFIGURE_FROM_RFSA',
         'type': 'ViInt32'
@@ -3360,32 +3372,27 @@ attributes = {
         'access': 'read-write',
         'codegen_method': 'public',
         'documentation': {
-            'description': 'Specifies the type of de-embedding to apply to measurements on the specified port.\n\nTo use this attribute, you must use the channelName parameter of the nirfsg_SetAttributeViInt32 function to specify the name of the port to configure for de-embedding.\n\nIf you set this attribute to any value besides NIRFSG_VAL_DEEMBEDDING_TYPE_NONE, NI-RFSG adjusts the instrument settings and the returned data to remove the effects of the external network between the instrument and the DUT.\n\n**Default Value**: NIRFSG_VAL_DEEMBEDDING_TYPE_SCALAR\n\n**Valid Values for PXIe-5830/5832/5840/5841** : NIRFSG_VAL_DEEMBEDDING_TYPE_NONE or NIRFSG_VAL_DEEMBEDDING_TYPE_SCALAR\n\n**Valid Values for PXIe-5842/5860** : NIRFSG_VAL_DEEMBEDDING_TYPE_NONE or NIRFSG_VAL_DEEMBEDDING_TYPE_SCALAR or NIRFSG_VAL_DEEMBEDDING_TYPE_AMPLITUDE_FLATNESS or NIRFSG_VAL_DEEMBEDDING_TYPE_AMPLITUDE_AND_PHASE_FLATNESS\n\n**Valid Values for PXIe-5831** NIRFSG_VAL_DEEMBEDDING_TYPE_NONE, NIRFSG_VAL_DEEMBEDDING_TYPE_SCALAR, or NIRFSG_VAL_DEEMBEDDING_TYPE_VECTOR. NIRFSG_VAL_DEEMBEDDING_TYPE_VECTOR is only supported for TRX Ports in a Semiconductor Test System (STS).\n\n**Supported Devices**: PXIe-5830/5831/5832/5840/5841/5842/5860\n\n**Defined Values**:',
+            'description': 'Specifies the type of de-embedding to apply to generations on the specified port.\n\nTo use this attribute, you must use the channelName parameter of the nirfsg_SetAttributeViInt32 function to specify the name of the port to configure for de-embedding.\n\nIf you set this attribute to any value besides NIRFSG_VAL_DEEMBEDDING_TYPE_NONE, NI-RFSG adjusts the instrument settings and the returned data to remove the effects of the external network between the instrument and the DUT.\n\n**Default Value**: NIRFSG_VAL_DEEMBEDDING_TYPE_SCALAR\n\n**Valid Values for PXIe-5830/5832/5840/5841** : NIRFSG_VAL_DEEMBEDDING_TYPE_NONE or NIRFSG_VAL_DEEMBEDDING_TYPE_SCALAR\n\n**Valid Values for PXIe-5842/5860** : NIRFSG_VAL_DEEMBEDDING_TYPE_NONE or NIRFSG_VAL_DEEMBEDDING_TYPE_SCALAR or NIRFSG_VAL_DEEMBEDDING_TYPE_AMPLITUDE_FLATNESS\n\n**Valid Values for PXIe-5831** NIRFSG_VAL_DEEMBEDDING_TYPE_NONE, NIRFSG_VAL_DEEMBEDDING_TYPE_SCALAR, or NIRFSG_VAL_DEEMBEDDING_TYPE_VECTOR. NIRFSG_VAL_DEEMBEDDING_TYPE_VECTOR is only supported for TRX Ports in a Semiconductor Test System (STS).\n\n**Supported Devices**: PXIe-5830/5831/5832/5840/5841/5842/5860\n\n**Defined Values**:',
             'table_body': [
                 [
                     'NIRFSG_VAL_DEEMBEDDING_TYPE_NONE',
                     '25000 (0x61a8)',
-                    'De-embedding is not applied to the measurement.'
+                    'De-embedding is not applied to the generation.'
                 ],
                 [
                     'NIRFSG_VAL_DEEMBEDDING_TYPE_SCALAR',
                     '25001 (0x61a9)',
-                    'De-embeds the measurement using only the gain term.'
+                    'De-embeds the generation using only the gain term at center frequency.'
                 ],
                 [
                     'NIRFSG_VAL_DEEMBEDDING_TYPE_VECTOR',
                     '25002 (0x61aa)',
-                    'De-embeds the measurement using the gain term and the reflection term.'
+                    'De-embeds the generation using the gain term and the reflection term.'
                 ],
                 [
                     'NIRFSG_VAL_DEEMBEDDING_TYPE_AMPLITUDE_FLATNESS',
                     '25003 (0x61ab)',
-                    'De-embeds the measurement using wideband amplitude flatness correction.'
-                ],
-                [
-                    'NIRFSG_VAL_DEEMBEDDING_TYPE_AMPLITUDE_AND_PHASE_FLATNESS',
-                    '25004 (0x61ac)',
-                    'De-embeds the measurement using wideband amplitude and phase flatness correction.'
+                    'De-embeds the generation using the gain term across the instantaneous bandwidth of the device.'
                 ]
             ],
             'table_header': [
@@ -3406,7 +3413,7 @@ attributes = {
         'access': 'read-write',
         'codegen_method': 'public',
         'documentation': {
-            'description': 'Selects the de-embedding table to apply to the measurements on the specified port.\n\nTo use this attribute, you must use the channelName parameter of the nirfsg_SetAttributeViString function to specify the name of the port to configure for de-embedding.\n\nIf de-embedding is enabled, NI-RFSG uses the specified table to remove the effects of the external network between the instrument and the DUT.\n\nUse the create deembedding sparameter table array function to create tables.\n\n**Supported Devices**: PXIe-5830/5831/5832/5840/5841/5842/5860'
+            'description': 'Selects the de-embedding table to apply on the specified port or calibration plane.\n\nTo use this attribute, you must use the channelName parameter of the nirfsg_SetAttributeViString function to specify the port or calibration plane selector to configure for de-embedding.\n\nIf de-embedding is enabled, NI-RFSG uses the specified table to remove the effects of the external network between the instrument and the DUT.\n\nUse the create deembedding sparameter table array function to create tables.\n\n**Supported Devices**: PXIe-5830/5831/5832/5840/5841/5842/5860'
         },
         'lv_property': 'De-embedding:Selected Table',
         'name': 'DEEMBEDDING_SELECTED_TABLE',
@@ -3521,6 +3528,7 @@ attributes = {
             ]
         },
         'enum': 'WriteWaveformBurstDetection',
+        'grpc_enum': None,
         'lv_property': 'Arb:Write Waveform Burst Detection:Enabled',
         'name': 'WRITE_WAVEFORM_BURST_DETECTION',
         'type': 'ViInt32'
@@ -3595,6 +3603,7 @@ attributes = {
             ]
         },
         'enum': 'RFBlanking',
+        'grpc_enum': None,
         'lv_property': 'Arb:Waveform Attributes:Waveform RF Blanking',
         'name': 'WAVEFORM_RF_BLANKING',
         'supported_rep_caps': [
@@ -3606,13 +3615,10 @@ attributes = {
         'access': 'read only',
         'codegen_method': 'public',
         'documentation': {
-            'description': 'Returns the de-embedding gain applied to compensate for the mismatch on the specified port. If de-embedding is enabled, NI-RFSG uses the returned compensation gain to remove the effects of the external network between the instrument and the DUT.\n\n**Supported Devices**: PXIe-5830/5831/5832/5840/5841/5842/5860'
+            'description': 'Returns the de-embedding gain applied to compensate for the effects of the external network on the selected port. If de-embedding is enabled, NI-RFSG uses the returned compensation gain to remove the effects of the external network between the instrument and the DUT.\n\n**Supported Devices**: PXIe-5830/5831/5832/5840/5841/5842/5860'
         },
         'lv_property': 'De-embedding:Compensation Gain',
         'name': 'DEEMBEDDING_COMPENSATION_GAIN',
-        'supported_rep_caps': [
-            'ports'
-        ],
         'type': 'ViReal64'
     },
     1150290: {
@@ -3723,6 +3729,7 @@ attributes = {
             ]
         },
         'enum': 'WriteWaveformNormalization',
+        'grpc_enum': None,
         'lv_property': 'Arb:Write Waveform Normalization',
         'name': 'WRITE_WAVEFORM_NORMALIZATION',
         'type': 'ViInt32'
@@ -3764,6 +3771,7 @@ attributes = {
             ]
         },
         'enum': 'ScriptTriggerDigitalLevelActiveLevel',
+        'grpc_enum': None,
         'lv_property': 'RF:Advanced:Pulse Modulation Active Level',
         'name': 'PULSE_MODULATION_ACTIVE_LEVEL',
         'type': 'ViInt32'
@@ -3801,6 +3809,7 @@ attributes = {
             ]
         },
         'enum': 'PulseModulationSource',
+        'grpc_enum': None,
         'lv_property': 'Modulation:Pulse:Pulse Modulation Source',
         'name': 'PULSE_MODULATION_SOURCE',
         'type': 'ViString'
@@ -3826,6 +3835,7 @@ attributes = {
             ]
         },
         'enum': 'PulseModulationOutputTerminal',
+        'grpc_enum': None,
         'lv_property': 'Events:Pulse Modulation:Exported Pulse Modulation Event Output Terminal',
         'name': 'EXPORTED_PULSE_MODULATION_EVENT_OUTPUT_TERMINAL',
         'type': 'ViString'
@@ -3854,6 +3864,7 @@ attributes = {
             ]
         },
         'enum': 'ScriptTriggerDigitalLevelActiveLevel',
+        'grpc_enum': None,
         'lv_property': 'Events:Pulse Modulation:Exported Pulse Modulation Event Active Level',
         'name': 'EXPORTED_PULSE_MODULATION_EVENT_ACTIVE_LEVEL',
         'type': 'ViInt32'
@@ -4193,6 +4204,7 @@ attributes = {
             ]
         },
         'enum': 'StartTriggerDigitalEdgeEdge',
+        'grpc_enum': None,
         'lv_property': 'Triggers:Start:Digital Edge',
         'name': 'DIGITAL_EDGE_START_TRIGGER_EDGE',
         'type': 'ViInt32'
